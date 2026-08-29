@@ -1,0 +1,42 @@
+---
+// The <head> every page shares. The SEO tags land here later; for now it's the
+// basics, the fonts, and the theme script that has to run before first paint.
+import { Font } from 'astro:assets'
+import { site } from '../../site'
+import { THEME_KEY } from '../../lib/theme'
+
+interface Props {
+  title: string
+  description?: string
+}
+
+const { title, description = site.description } = Astro.props
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+<Font cssVariable="--font-geist-sans" preload />
+<Font cssVariable="--font-geist-mono" />
+
+<script is:inline define:vars={{ THEME_KEY }}>
+  // Runs before paint, so a light-mode visitor never sees a dark flash.
+  // A stored choice wins, then the OS preference, then dark.
+  let theme = 'dark'
+  try {
+    const stored = localStorage.getItem(THEME_KEY)
+    if (stored === 'light' || stored === 'dark') {
+      theme = stored
+    } else if (matchMedia('(prefers-color-scheme: light)').matches) {
+      theme = 'light'
+    }
+  } catch {
+    // no storage, so no stored choice; dark it is
+  }
+  document.documentElement.dataset.theme = theme
+</script>

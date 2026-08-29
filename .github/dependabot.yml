@@ -1,0 +1,17 @@
+# One grouped PR a month for npm, one for the actions. The old site broke after
+# fifteen months of nobody touching the dependencies; this keeps them moving on
+# purpose instead of by surprise.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      everything:
+        patterns: ['*']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

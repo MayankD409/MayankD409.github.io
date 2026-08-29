@@ -1,16 +1,16 @@
-<div align="center">
-  <img alt="Logo" src="https://raw.githubusercontent.com/MayankD409/MayankD409.github.io/dev/src/images/logo.png" width="100" />
-</div>
-<h1 align="center">
-  My Portfolio Website - mayankd.me
-</h1>
+# mayankd.me
 
-![demo](https://raw.githubusercontent.com/MayankD409/MayankD409.github.io/dev/static/og.png)
+Personal site. Astro 7, fully static, served by GitHub Pages. Deploys from the
+`dev` branch when someone presses the button in the Actions tab.
 
-I will soon update this Readme with the instructions to fork this and host this site on github pages.
+    npm ci           # install exactly what the lockfile says
+    npm run dev      # http://localhost:4321
+    npm run build    # writes dist/
+    npm run check    # types and template errors
 
-Tech Stack: ReactJS, Gatsby, GraphQL, Markdown, Javascript
+Where things live and why: `docs/architecture.md`. The plan behind the rebuild:
+`docs/redesign-plan.html`. Labs live in their own repos; this one only knows
+their URLs.
 
-## Acknowledgment
-
-The template for this website has been adapted from brittany chiang's v4.
+The site before the rebuild (Gatsby, adapted from Brittany Chiang's v4) is frozen
+on the `legacy-gatsby` branch.

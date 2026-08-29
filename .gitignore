@@ -1,11 +1,19 @@
-# Project dependencies
-.cache
-node_modules
-yarn-error.log
-
-# Build directory
-public
-
+# build output
+dist/
+# generated types and the content cache
+.astro/
+# dependencies
+node_modules/
+# lab bundles get downloaded at build time, never committed
+public/labs/
+# test output
+test-results/
+playwright-report/
+coverage/
+# local env
+.env
+.env.*
+# editors and OS
 .DS_Store
-
 .vscode/
+.idea/

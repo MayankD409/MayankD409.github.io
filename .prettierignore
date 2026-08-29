@@ -1,0 +1,9 @@
+dist
+.astro
+node_modules
+public
+package-lock.json
+# content is prose, and the docs are hand-formatted html
+content
+src/content
+docs

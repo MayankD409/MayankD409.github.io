@@ -1,0 +1,48 @@
+---
+// One button. Its label names the action, not the state, so a screen reader
+// hears "switch to light theme" rather than "dark".
+---
+
+<button class="theme-toggle" type="button" aria-label="Switch to light theme">
+  <span aria-hidden="true">◐</span>
+</button>
+
+<script>
+  import { applyTheme, currentTheme } from '../../lib/theme'
+
+  const button = document.querySelector<HTMLButtonElement>('.theme-toggle')
+
+  function labelFor(theme: string) {
+    return theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
+  }
+
+  if (button) {
+    button.setAttribute('aria-label', labelFor(currentTheme()))
+    button.addEventListener('click', () => {
+      const next = currentTheme() === 'dark' ? 'light' : 'dark'
+      applyTheme(next)
+      button.setAttribute('aria-label', labelFor(next))
+    })
+  }
+</script>
+
+<style>
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--card);
+    color: var(--muted);
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+
+  .theme-toggle:hover {
+    color: var(--fg);
+    border-color: var(--faint);
+  }
+</style>

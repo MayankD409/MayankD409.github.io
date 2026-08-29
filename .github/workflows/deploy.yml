@@ -27,31 +27,31 @@ jobs:
       # Pinned to dev so the button always deploys dev, no matter which
       # branch the run was started from.
       - name: Checkout dev
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: dev
 
-      # Node 18 no longer builds this: undici (a transitive dependency) needs the
-      # global File constructor, which only exists from Node 20 onward.
+      # Astro 7 needs Node 22.12 or newer. .nvmrc says which one we actually use.
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
+          cache: npm
 
       # npm ci installs the lockfile exactly and fails if it disagrees with
       # package.json, so a build can no longer change underneath us.
-      # --legacy-peer-deps is required because gatsby-plugin-robots-txt declares
-      # a peer range that excludes the pinned gatsby 3.15.0.
       - name: Install dependencies
-        run: npm ci --legacy-peer-deps
+        run: npm ci
 
-      - name: Build Gatsby site
+      - name: Build the site
         run: npm run build
 
+      # Astro writes to dist/. public/CNAME is copied in as part of the build,
+      # which is what keeps the custom domain attached.
       - name: Upload site artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
-          path: ./public
+          path: ./dist
 
   deploy:
     needs: build
@@ -62,4 +62,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

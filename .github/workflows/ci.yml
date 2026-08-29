@@ -1,0 +1,29 @@
+name: CI
+
+# Every push and every PR: install from the lockfile, check, build. Tests join
+# this list as they arrive. The built site is kept as an artifact so any
+# branch's build can be downloaded and looked at without deploying it.
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+      - run: npm run check
+      - run: npm run format:check
+      - run: npm run build
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist

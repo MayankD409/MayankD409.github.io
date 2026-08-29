@@ -1,0 +1,22 @@
+---
+// The shell every page shares. Nav, footer, social rail and palette get slotted
+// in here as they're built; for now it's the head and a body.
+import Head from '../components/head/Head.astro'
+import '../styles/global.css'
+
+interface Props {
+  title: string
+  description?: string
+}
+
+const { title, description } = Astro.props
+---
+
+<html lang="en" data-theme="dark">
+  <head>
+    <Head title={title} description={description} />
+  </head>
+  <body class="min-h-screen bg-bg font-sans text-fg">
+    <slot />
+  </body>
+</html>

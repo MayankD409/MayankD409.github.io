@@ -1,0 +1,23 @@
+---
+// Placeholder until the real homepage lands. It exists so the scaffold has
+// something to look at in both themes.
+import Base from '../layouts/Base.astro'
+import ThemeToggle from '../components/nav/ThemeToggle.astro'
+import { site } from '../site'
+---
+
+<Base title={site.name}>
+  <main class="mx-auto max-w-wrap px-6 py-16">
+    <div class="flex items-center justify-between">
+      <span class="font-mono text-sm">{site.name.toLowerCase()}</span>
+      <ThemeToggle />
+    </div>
+
+    <p class="mt-24 font-mono text-xs tracking-widest text-accent uppercase">
+      {site.role} · {site.employer.name} · {site.location}
+    </p>
+    <h1 class="mt-4 text-4xl font-bold tracking-tight">{site.name}</h1>
+    <p class="mt-4 max-w-prose text-lg text-muted">{site.description}</p>
+    <p class="mt-8 text-sm text-faint">Scaffold. The real page is on its way.</p>
+  </main>
+</Base>

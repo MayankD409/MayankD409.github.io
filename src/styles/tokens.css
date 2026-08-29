@@ -1,0 +1,83 @@
+/* Every colour on the site, both themes, plus the type scale. Nothing else in
+   the codebase is allowed to contain a hex value. Values are the ones from
+   docs/REDESIGN.md and the scaffold; tune them here, nowhere else. */
+
+:root {
+  --bg: #0b0e14;
+  --card: #111520;
+  --line: #1e2433;
+  --fg: #e6eaf2;
+  --muted: #8a93a6;
+  --faint: #5c6575;
+  --accent: #5b8df5;
+  --accent-hover: #7da5f8;
+  --accent-soft: rgb(91 141 245 / 12%);
+  --spot: rgb(91 141 245 / 8%);
+  --ok: #56d364;
+  --ok-soft: rgb(86 211 100 / 13%);
+
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #fbfbfc;
+  --card: #f3f4f7;
+  --line: #e3e6ec;
+  --fg: #171b26;
+  --muted: #5a6372;
+  --faint: #8b93a2;
+  --accent: #3b6ee0;
+  --accent-hover: #2e5cc5;
+  --accent-soft: rgb(59 110 224 / 10%);
+  --spot: rgb(59 110 224 / 7%);
+  --ok: #168c3c;
+  --ok-soft: rgb(22 140 60 / 12%);
+
+  color-scheme: light;
+}
+
+/* Hand the tokens to Tailwind. `inline` matters: it makes bg-card compile to
+   background: var(--card), which resolves where it's used, so flipping
+   data-theme on <html> re-themes everything with no dark: prefixes anywhere.
+   Wiping --color-* first means the only colour utilities that exist are ours;
+   text-red-500 is a build error, not a review comment. */
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* The scale from the spec: 13 / 14 / 16 / 18 / 22 / 28 / 40 / 56.
+     Body sizes get 1.6 line height, heading sizes 1.15. */
+  --text-*: initial;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.6;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.6;
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.6;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.15;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 1.15;
+  --text-3xl: 2.5rem;
+  --text-3xl--line-height: 1.15;
+  --text-4xl: 3.5rem;
+  --text-4xl--line-height: 1.05;
+
+  /* The page column. 1080px, same as the scaffold. */
+  --container-wrap: 67.5rem;
+}
