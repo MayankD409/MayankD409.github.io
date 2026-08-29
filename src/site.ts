@@ -11,6 +11,9 @@ export const site = {
   location: 'Austin, TX',
   email: 'deshpandemayank5@gmail.com',
   resume: '/resume.pdf',
+  // The four cards at the top of Projects, in this order. Ids are file names in
+  // src/content/projects. Everything else goes in the list under the cards.
+  featuredProjects: ['humanoid-gait', 'visualodom-particle-filter', 'sfm', 'rl-mpc'],
   socials: [
     { name: 'GitHub', url: 'https://github.com/MayankD409' },
     { name: 'LinkedIn', url: 'https://www.linkedin.com/in/msdeshpande04/' },

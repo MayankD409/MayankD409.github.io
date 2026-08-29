@@ -4,8 +4,7 @@ Companion to `redesign-plan.html` (the why and the phases) and `REDESIGN.md` (th
 tokens). This one is about code: where things live, what talks to what, and the
 rules that keep it that way. It should change whenever the code changes shape.
 
-Written 2026-08-28, before the first line of Astro. Status of each part is in
-`learning-log.md`.
+Written 2026-08-28, before the first line of Astro.
 
 ## 0. What moved since the plan was written
 
@@ -445,19 +444,17 @@ The last pass before the swap is a slop hunt over code, comments, and docs.
 
 ## 11. Build order
 
-Small commits on `redesign`, each one green in CI. Checkpoints are where we stop
-and you explain it back before we go on.
+Small commits on `redesign`, each one green in CI.
 
 1. **Scaffold.** Astro 7, Tailwind, tokens, both themes rendering a bare page,
-   fonts, CI. Gatsby deleted. ← *checkpoint: stack and tokens*
-2. **Content.** Schemas, the port, content tests. ← *checkpoint: the data model*
+   fonts, CI. Gatsby deleted.
+2. **Content.** Schemas, the port, content tests.
 3. **Shell.** `Base.astro`, head, nav, theme, footer, rail. Hero and point cloud.
 4. **Sections.** Experience, labs, projects, writing, about.
 5. **Palette.** The React island.
-6. **Pages.** Blog, tags, archive, labs, 404, redirects. ← *checkpoint: components and the JS policy*
+6. **Pages.** Blog, tags, archive, labs, 404, redirects.
 7. **SEO.** Head metas, JSON-LD, analytics, sitemap, robots, llms.txt.
 8. **QA.** Build tests green, e2e, axe, Lighthouse. Five-second test on a stranger.
-   ← *checkpoint: parity and the quality gates*
 9. **Slop pass.** Then a PR from `redesign` to `dev`. You press the button.
 
 The four-weekend cap from the plan still applies. If it hits, ship what's green.

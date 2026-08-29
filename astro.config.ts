@@ -1,8 +1,12 @@
 import { defineConfig, fontProviders } from 'astro/config'
+import mdx from '@astrojs/mdx'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   site: 'https://mayankd.me',
+
+  // Posts can be .md or .mdx. MDX is for the ones with a live widget inside.
+  integrations: [mdx()],
 
   // Astro 7 strips the space between inline elements by default, which turns
   // "<b>cameras</b> and <b>LiDAR</b>" into "camerasand". This keeps HTML-aware

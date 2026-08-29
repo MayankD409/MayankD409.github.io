@@ -1,0 +1,82 @@
+import { getCollection } from 'astro:content'
+import { describe, expect, test } from 'vitest'
+import { site } from '../../src/site'
+
+// Rules the schema can't say on its own, checked against the real content.
+// A failure here names the file to fix.
+
+const kebab = /^[a-z0-9]+(-[a-z0-9]+)*$/
+
+describe('jobs', () => {
+  test('exactly one job is current', async () => {
+    const jobs = await getCollection('jobs')
+    const current = jobs.filter((job) => !job.data.end).map((job) => job.id)
+    expect(current).toEqual(['contoro-robotics'])
+  })
+
+  test('a job ends after it starts', async () => {
+    const jobs = await getCollection('jobs')
+    for (const job of jobs) {
+      if (job.data.end) {
+        expect(job.data.end.getTime(), job.id).toBeGreaterThan(job.data.start.getTime())
+      }
+    }
+  })
+})
+
+describe('projects', () => {
+  test('the featured four exist and are four', async () => {
+    const projects = await getCollection('projects')
+    const ids = projects.map((project) => project.id)
+    expect(site.featuredProjects).toHaveLength(4)
+    expect(new Set(site.featuredProjects).size).toBe(4)
+    for (const id of site.featuredProjects) {
+      expect(ids, `site.featuredProjects lists "${id}"`).toContain(id)
+    }
+  })
+
+  test('every project links somewhere', async () => {
+    const projects = await getCollection('projects')
+    for (const project of projects) {
+      expect(project.data.github ?? project.data.external, project.id).toBeTruthy()
+    }
+  })
+
+  test('ids are kebab-case, since they become URLs and list keys', async () => {
+    const projects = await getCollection('projects')
+    for (const project of projects) {
+      expect(project.id).toMatch(kebab)
+    }
+  })
+
+  test('github links point at the repo, not the .git clone url', async () => {
+    const projects = await getCollection('projects')
+    for (const project of projects) {
+      expect(project.data.github ?? '', project.id).not.toMatch(/\.git$/)
+    }
+  })
+})
+
+describe('posts', () => {
+  test('every post has at least one tag', async () => {
+    const posts = await getCollection('posts')
+    for (const post of posts) {
+      expect(post.data.tags.length, post.id).toBeGreaterThan(0)
+    }
+  })
+
+  test('ids are kebab-case, since they are the /blog/ URLs', async () => {
+    const posts = await getCollection('posts')
+    for (const post of posts) {
+      expect(post.id).toMatch(kebab)
+    }
+  })
+})
+
+describe('labs', () => {
+  test('orders are unique', async () => {
+    const labs = await getCollection('labs')
+    const orders = labs.map((lab) => lab.data.order)
+    expect(new Set(orders).size).toBe(orders.length)
+  })
+})
