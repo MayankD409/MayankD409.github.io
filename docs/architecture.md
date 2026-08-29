@@ -36,7 +36,7 @@ unless `compressHTML: true` is set. We set it.
 ├── .nvmrc                      24
 ├── astro.config.ts
 ├── package.json / package-lock.json / tsconfig.json
-├── vitest.config.ts / playwright.config.ts / lighthouserc.json
+├── vitest.config.ts / playwright.config.ts
 │
 ├── public/                     copied to the site root untouched
 │   ├── CNAME                   mayankd.me. The build has to emit this. Test checks it.
@@ -46,7 +46,7 @@ unless `compressHTML: true` is set. We set it.
 │
 ├── src/
 │   ├── site.ts                 one object: name, role, employer, email, socials,
-│   │                           nav links, the four featured projects, GA id
+│   │                           nav links, the four featured projects, the ids
 │   ├── content.config.ts       the four collection schemas
 │   ├── content/                markdown a human edits. No code.
 │   │   ├── jobs/<company>/index.md
@@ -56,28 +56,33 @@ unless `compressHTML: true` is set. We set it.
 │   ├── assets/fonts/           Geist and Geist Mono, variable woff2, vendored
 │   ├── styles/
 │   │   ├── tokens.css          the only file allowed to contain a hex colour
-│   │   └── global.css          tailwind + tokens + base element styles + prose
+│   │   ├── global.css          tailwind + tokens + base element styles
+│   │   └── prose.css           long-form text: posts and lab writeups
 │   ├── layouts/
 │   │   ├── Base.astro          <html> to </html>: head, nav, footer, rail, palette
-│   │   └── Post.astro          Base plus a prose column
+│   │   └── Post.astro          Base plus a header and a prose column
 │   ├── components/             one folder per section of the page
 │   │   ├── head/               Head.astro, JsonLd.astro, Analytics.astro
 │   │   ├── nav/                Nav.astro, ThemeToggle.astro, active-section.ts
 │   │   ├── hero/               Hero.astro, PointCloud.astro, point-cloud.ts
 │   │   ├── experience/         Timeline.astro, JobRow.astro
-│   │   ├── labs/               LabGrid.astro, LabCard.astro, LabEmbed.astro, embeds.ts
-│   │   ├── projects/           Featured.astro, ProjectCard.astro, ProjectRow.astro
-│   │   ├── writing/            PostList.astro
-│   │   ├── palette/            CommandPalette.tsx, commands.ts     (the one React island)
+│   │   ├── labs/               LabGrid.astro, LabCard.astro, LabEmbed.astro
+│   │   ├── projects/           Projects.astro, ProjectCard.astro, ProjectRow.astro
+│   │   ├── writing/            PostList.astro, PostSummary.astro
+│   │   ├── about/              About.astro, Publications.astro
+│   │   ├── palette/            CommandPalette.tsx, palette.css   (the one React island)
 │   │   ├── ui/                 Card, Chip, Pill, SectionHead, Button
 │   │   ├── icons/              four inline SVGs
 │   │   ├── SocialRail.astro
 │   │   └── Footer.astro
 │   ├── lib/                    plain TypeScript with unit tests
-│   │   ├── content.ts          getJobs(), getProjects(), getFeatured(), getPosts(), getLabs()
-│   │   ├── dates.ts            formatRange(), formatMonthYear()
+│   │   ├── content.ts          getJobs(), getProjects(), getFeaturedProjects(),
+│   │   │                       getHomeProjects(), getPosts(), getTags(), getLabs()
+│   │   ├── commands.ts         buildCommands(): everything the palette can do
+│   │   ├── dates.ts            formatRange(), formatMonthYear(), formatLongDate(), isoDate()
 │   │   ├── slugs.ts            tagSlug()
-│   │   └── seo.ts              personJsonLd(), pageTitle()
+│   │   ├── seo.ts              pageTitle(), canonicalUrl(), personJsonLd(), websiteJsonLd()
+│   │   └── theme.ts            the storage key, applyTheme(), currentTheme()
 │   └── pages/                  one file per URL
 │       ├── index.astro
 │       ├── 404.astro
@@ -89,9 +94,12 @@ unless `compressHTML: true` is set. We set it.
 ├── tests/
 │   ├── unit/                   vitest, for src/lib
 │   ├── content/                vitest, rules every entry has to pass
-│   ├── build/                  vitest, reads dist/ after a build: routes, CNAME, metas
-│   └── e2e/                    playwright: theme, palette, nav, 360px, axe
+│   ├── build/                  vitest, reads dist/ after a build: routes, redirects, metas
+│   ├── e2e/                    playwright: theme, palette, nav, 360px, axe
+│   └── setup/                  puts the synced content where vitest can see it
 ├── scripts/
+│   ├── favicons.mjs            renders favicon.svg into the .ico and apple-touch png
+│   ├── serve-dist.mjs          serves dist/ the way GitHub Pages does, for the tests
 │   └── slop-check.sh           grep for words that have no business here
 └── docs/                       this folder
 ```
@@ -278,8 +286,8 @@ Tailwind v4, but used in a specific way. The raw values are plain CSS variables 
 `inline` matters: it makes `bg-card` compile to `background: var(--card)`, which is
 resolved where it's used, so flipping `data-theme` on `<html>` re-themes everything
 with no `dark:` prefixes anywhere. And `--color-*: initial` means `text-red-500`
-simply doesn't exist. The plan's "one accent" rule is enforced by the compiler,
-not by review.
+doesn't exist. The plan's "one accent" rule is enforced by the compiler, not by
+review.
 
 Theme selection is the inline script from the scaffold, in `<head>`, before paint:
 read `localStorage`, else system preference, else dark. Stored as `data-theme`.
@@ -312,9 +320,9 @@ Astro ships no JavaScript unless a component asks. Here is everything that asks:
 | Command palette | **React island**, `cmdk`, `client:idle` | the one place a library earns its keep |
 | Lab embeds | iframe, or a React island per data lab, `client:visible` | Phase 2+ |
 
-React only loads for the palette. Homepage budget is under 100 KB hydrated;
-expect ~60 KB (React + cmdk) and the rest in small vanilla scripts. Three.js never
-appears outside a lab iframe.
+React only loads for the palette. Homepage budget is under 100 KB hydrated; it
+came in at about 78 KB gzipped (React 56, cmdk and the palette 17) plus 5 KB of
+inline vanilla scripts. Three.js never appears outside a lab iframe.
 
 Deferred, on purpose: `<ClientRouter />` (view transitions) and the Motion library.
 Both are in the plan's stack table and both cost more than they give in Phase 1.
@@ -371,8 +379,10 @@ now — regenerating it is an open question in the plan.
 
 `ci.yml` runs on every push and pull request: install from the lockfile, `astro
 check`, unit and content tests, build, tests against `dist/`, then Playwright
-(with axe) and Lighthouse against `astro preview`. The built `dist/` is uploaded as
-an artifact so you can download and look at any branch's build.
+(with axe) against `scripts/serve-dist.mjs`, a forty-line static server that
+serves `dist/` the way GitHub Pages does (directory index pages, a real 404).
+The built `dist/` is uploaded as an artifact so you can download and look at any
+branch's build.
 
 `deploy.yml` keeps the shape `dev` has now: manual button, checks out `dev`,
 builds, uploads a Pages artifact, deploys. The only change is `./public` becoming
@@ -390,23 +400,26 @@ A static site doesn't need mocks and fixtures. It needs four kinds of checks:
 1. **Unit** (`tests/unit`, vitest): `lib/*`. Date formatting, slugs, the sort and
    filter logic behind each section. Written before the code, as usual.
 2. **Content rules** (`tests/content`, vitest, real content via `astro:content`):
-   every project has a summary under 160 characters; every job has a stack; the
-   four featured projects exist; no two posts share a folder; every `data` lab has
-   a dashboard registered. This is where the old site's "invisible text" class of
-   bug gets caught at commit time instead of in production.
+   every project has a summary under 160 characters and a link; every job has a
+   stack; exactly one job is current; the four featured projects exist; palette
+   labels are unique. This is where the old site's "invisible text" class of bug
+   gets caught at commit time instead of in production.
 3. **Build output** (`tests/build`, vitest after `astro build`): every URL in §6
    exists in `dist/` or is a redirect page; `dist/CNAME` says `mayankd.me`;
    `index.html` has the JSON-LD and the verification meta; every page has a
    distinct `<title>`. This is the plan's "parity QA" as a test that runs on every
    push. Written before the pages exist, so it's red until they do.
-4. **Browser** (`tests/e2e`, playwright): theme toggles and survives reload with
-   no flash; ⌘K opens the palette, typing filters, Enter navigates; nav highlights
-   the section in view; nothing overflows at 360 px; skip link works; reduced
-   motion means a static canvas; axe passes on every page.
+4. **Browser** (`tests/e2e`, playwright, on a desktop and a phone profile): the
+   theme defaults to dark, follows a light OS on first visit, and survives a
+   reload; ⌘K opens the palette, typing filters, Enter navigates, Escape closes;
+   the nav marks the section in view; the phone gets a bottom bar; nothing
+   overflows at 360 px; the skip link works; the old anchors land; axe passes on
+   seven page types in both themes.
 
-Lighthouse CI asserts the plan's definition of done, 95+ on mobile and desktop.
-Coverage is measured on `src/lib`, where 80% means something. Templates are
-covered by 3 and 4.
+Lighthouse stays out of CI, since performance scores wobble on shared runners.
+The README has the command; on 2026-08-28 the homepage scored 96/100/100/100 on
+mobile and 100/100/100/100 on desktop. Templates are covered by 3 and 4;
+`src/lib` by 1 and 2.
 
 ## 10. How code is written here
 
@@ -433,15 +446,13 @@ The rules, so the review can point at a line:
   and press-release voice are not.
 
 The last pass before the swap is a slop hunt over code, comments, and docs.
-`scripts/slop-check.sh` greps for the tells so it's mechanical, not a vibe check:
-
-- words: leverage, utilize, robust, seamless, comprehensive, ensure, delve,
-  streamline, elevate, empower, cutting-edge, journey, landscape, "in order to",
-  "it's worth noting", "note that", "as you can see", "simply", "easily"
-- patterns: comment banners, "This function/component ...", "Handle edge case",
-  "TODO: add error handling", try/catch around code that can't throw, a helper
-  used once, a config object with one field, a barrel `index.ts`, emoji anywhere,
-  three-adjective lists, paragraphs that open with "Additionally" or "Furthermore"
+`scripts/slop-check.sh` greps for the tells so it's mechanical, not a vibe
+check; the word list lives in the script and nowhere else. It catches the
+usual vocabulary, comment banners, docblocks that restate the signature, and
+edge-case comments. The rest is a read-through: try/catch around code that
+can't throw, a helper used once, a config object with one field, a barrel
+`index.ts`, emoji anywhere, three-adjective lists, paragraphs that open with
+a transition word.
 
 ## 11. Build order
 

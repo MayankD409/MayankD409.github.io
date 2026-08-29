@@ -1,7 +1,8 @@
 import { defineConfig, devices } from '@playwright/test'
 
-// Browser tests run against the built site through `astro preview`, so what
-// gets tested is what deploys. Run `npm run build` first.
+// Browser tests run against the built site, served the way GitHub Pages
+// serves it (scripts/serve-dist.mjs), so what gets tested is what deploys.
+// Run `npm run build` first.
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
@@ -13,7 +14,7 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   webServer: {
-    command: 'npm run preview -- --port 4321',
+    command: 'node scripts/serve-dist.mjs 4321',
     url: 'http://localhost:4321/',
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,
