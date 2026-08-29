@@ -12,15 +12,17 @@ import '../styles/global.css'
 interface Props {
   title: string
   description?: string
+  type?: 'website' | 'article'
+  published?: Date
 }
 
-const { title, description } = Astro.props
+const { title, description, type, published } = Astro.props
 const commands = await buildCommands()
 ---
 
 <html lang="en" data-theme="dark">
   <head>
-    <Head title={title} description={description} />
+    <Head title={title} description={description} type={type} published={published} />
   </head>
   <body class="min-h-screen bg-bg font-sans text-fg">
     <a class="skip" href="#main">Skip to content</a>

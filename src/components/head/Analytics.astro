@@ -1,0 +1,25 @@
+---
+// Google Analytics, the same GA4 property the old site had. Only loads on
+// the real domain, and not at all when the browser sends Do Not Track,
+// which is what the old plugin did too.
+import { site } from '../../site'
+
+const id = site.analyticsId
+const host = new URL(site.url).hostname
+---
+
+<script is:inline define:vars={{ id, host }}>
+  if (location.hostname === host && navigator.doNotTrack !== '1') {
+    const tag = document.createElement('script')
+    tag.src = `https://www.googletagmanager.com/gtag/js?id=${id}`
+    tag.async = true
+    document.head.append(tag)
+
+    window.dataLayer = window.dataLayer || []
+    function gtag() {
+      window.dataLayer.push(arguments)
+    }
+    gtag('js', new Date())
+    gtag('config', id, { anonymize_ip: true })
+  }
+</script>

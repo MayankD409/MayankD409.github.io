@@ -15,7 +15,7 @@ const { post } = Astro.props
 const { title, description, date, tags } = post.data
 ---
 
-<Base title={pageTitle(title)} description={description}>
+<Base title={pageTitle(title)} description={description} type="article" published={date}>
   <main class="wrap py-12" id="main">
     <a class="font-mono text-xs" href="/blog">← all posts</a>
 

@@ -1,14 +1,22 @@
 import { defineConfig, fontProviders } from 'astro/config'
 import mdx from '@astrojs/mdx'
 import react from '@astrojs/react'
+import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   site: 'https://mayankd.me',
 
   // Posts can be .md or .mdx. MDX is for the ones with a live widget inside.
-  // React is for the command palette, and later the lab dashboards.
-  integrations: [mdx(), react()],
+  // React is for the command palette, and later the lab dashboards. The
+  // sitemap leaves out the redirect pages, which are noindex anyway.
+  integrations: [
+    mdx(),
+    react(),
+    sitemap({
+      filter: (page) => !page.includes('/pensieve') && !page.includes('/blog-tags'),
+    }),
+  ],
 
   // URLs the old site served that no longer have a page of their own. The
   // pensieve list is the complete set from the last Gatsby build. A static
