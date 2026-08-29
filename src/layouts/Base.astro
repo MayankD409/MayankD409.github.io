@@ -1,9 +1,12 @@
 ---
-// The shell every page shares: head, nav, the page, footer, social rail.
+// The shell every page shares: head, nav, the page, footer, social rail, and
+// the command palette, which is the one React island on the site.
 import Head from '../components/head/Head.astro'
 import Nav from '../components/nav/Nav.astro'
 import Footer from '../components/Footer.astro'
 import SocialRail from '../components/SocialRail.astro'
+import CommandPalette from '../components/palette/CommandPalette'
+import { buildCommands } from '../lib/commands'
 import '../styles/global.css'
 
 interface Props {
@@ -12,6 +15,7 @@ interface Props {
 }
 
 const { title, description } = Astro.props
+const commands = await buildCommands()
 ---
 
 <html lang="en" data-theme="dark">
@@ -24,6 +28,7 @@ const { title, description } = Astro.props
     <slot />
     <Footer />
     <SocialRail />
+    <CommandPalette client:idle commands={commands} />
   </body>
 </html>
 

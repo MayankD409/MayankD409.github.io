@@ -22,7 +22,12 @@ import { site } from '../../site'
     </ul>
 
     <button class="kbd-hint" type="button" id="palette-button" aria-label="Open command palette">
-      <kbd>⌘</kbd><kbd>K</kbd>
+      <span class="hidden gap-1 md:inline-flex"><kbd>⌘</kbd><kbd>K</kbd></span>
+      <svg class="md:hidden" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
+        <path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        ></path>
+      </svg>
     </button>
     <ThemeToggle />
     <a class="resume" href={site.resume} target="_blank" rel="noopener noreferrer">Resume</a>
@@ -43,6 +48,12 @@ import { site } from '../../site'
   import { watchSections } from './active-section'
 
   watchSections([...document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')])
+
+  // The palette island listens for this. Same name as OPEN_EVENT in
+  // CommandPalette.tsx, spelled out here so this script stays tiny.
+  document.querySelector('#palette-button')?.addEventListener('click', () => {
+    document.dispatchEvent(new Event('palette:open'))
+  })
 </script>
 
 <style>
@@ -109,6 +120,12 @@ import { site } from '../../site'
     background: var(--bg);
     font-family: inherit;
     font-size: 0.7rem;
+  }
+
+  /* On phones the button shows a magnifier instead of a shortcut nobody has. */
+  .kbd-hint svg {
+    width: 1rem;
+    height: 1rem;
   }
 
   .resume {

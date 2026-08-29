@@ -12,18 +12,22 @@
 
   const button = document.querySelector<HTMLButtonElement>('.theme-toggle')
 
-  function labelFor(theme: string) {
-    return theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
+  function relabel() {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark'
+    button?.setAttribute('aria-label', `Switch to ${next} theme`)
   }
 
-  if (button) {
-    button.setAttribute('aria-label', labelFor(currentTheme()))
-    button.addEventListener('click', () => {
-      const next = currentTheme() === 'dark' ? 'light' : 'dark'
-      applyTheme(next)
-      button.setAttribute('aria-label', labelFor(next))
-    })
-  }
+  button?.addEventListener('click', () => {
+    applyTheme(currentTheme() === 'dark' ? 'light' : 'dark')
+  })
+
+  // The palette can switch the theme too, so watch the attribute rather than
+  // only our own clicks.
+  new MutationObserver(relabel).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  })
+  relabel()
 </script>
 
 <style>

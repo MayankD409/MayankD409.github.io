@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content'
 import { describe, expect, test } from 'vitest'
+import { buildCommands } from '../../src/lib/commands'
 import { site } from '../../src/site'
 
 // Rules the schema can't say on its own, checked against the real content.
@@ -78,5 +79,14 @@ describe('labs', () => {
     const labs = await getCollection('labs')
     const orders = labs.map((lab) => lab.data.order)
     expect(new Set(orders).size).toBe(orders.length)
+  })
+})
+
+describe('palette', () => {
+  test('command labels are unique, since cmdk matches and selects by them', async () => {
+    const commands = await buildCommands()
+    const labels = commands.map((command) => command.label)
+    const duplicates = labels.filter((label, index) => labels.indexOf(label) !== index)
+    expect(duplicates).toEqual([])
   })
 })
