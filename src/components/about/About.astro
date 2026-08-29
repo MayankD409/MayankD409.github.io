@@ -1,0 +1,32 @@
+---
+// Site voice, short. The football line survives from the old site because
+// it's the most me thing on it.
+import SectionHead from '../ui/SectionHead.astro'
+---
+
+<section class="section about" id="about">
+  <SectionHead title="About" number={6} />
+  <p>
+    I absolutely love talking <b>Football, Finance, and Startups</b> — and honestly, life would've been
+    way more exciting if I was already working in one of those <i>(but hey, I'm getting there!)</i>.
+  </p>
+  <p>
+    I did my Master's in Robotics at Maryland, and these days I'm a <b
+      >Perception Engineer at Contoro Robotics</b
+    >, teaching robots to see inside shipping containers. What hooked me on all of this was a course
+    on <b>Multimodal Foundation Models</b>; that thread runs through everything in the labs above.
+  </p>
+</section>
+
+<style>
+  .about p {
+    max-width: 64ch;
+    margin-bottom: 0.75rem;
+    color: var(--muted);
+  }
+
+  .about b {
+    color: var(--fg);
+    font-weight: 600;
+  }
+</style>

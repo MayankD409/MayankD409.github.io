@@ -11,9 +11,26 @@ export const site = {
   location: 'Austin, TX',
   email: 'deshpandemayank5@gmail.com',
   resume: '/resume.pdf',
+  // Anchors on the homepage. Written as /#id so they work from any page.
+  nav: [
+    { label: 'Experience', href: '/#experience' },
+    { label: 'Labs', href: '/#labs' },
+    { label: 'Projects', href: '/#projects' },
+    { label: 'Writing', href: '/#writing' },
+    { label: 'About', href: '/#about' },
+  ],
   // The four cards at the top of Projects, in this order. Ids are file names in
   // src/content/projects. Everything else goes in the list under the cards.
   featuredProjects: ['humanoid-gait', 'visualodom-particle-filter', 'sfm', 'rl-mpc'],
+  publications: [
+    {
+      title:
+        'Behavioral Analysis of ROS motion planners integrated with Robotics Middleware Framework (RMF)',
+      url: 'https://ieeexplore.ieee.org/document/9989028',
+      venue: 'IEEE',
+      year: 2022,
+    },
+  ],
   socials: [
     { name: 'GitHub', url: 'https://github.com/MayankD409' },
     { name: 'LinkedIn', url: 'https://www.linkedin.com/in/msdeshpande04/' },

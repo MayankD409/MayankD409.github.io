@@ -1,0 +1,42 @@
+---
+// One paper so far. Kept as its own section because /#publications is a URL
+// the old site handed out.
+import SectionHead from '../ui/SectionHead.astro'
+import { site } from '../../site'
+---
+
+<section class="section" id="publications">
+  <SectionHead title="Publications" number={5} />
+  <ul class="flex flex-col gap-3">
+    {
+      site.publications.map((paper) => (
+        <li class="paper">
+          <a href={paper.url} target="_blank" rel="noopener noreferrer">
+            {paper.title}
+          </a>
+          <span class="font-mono text-xs text-faint">
+            {paper.venue} · {paper.year}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .paper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    max-width: 64ch;
+  }
+
+  .paper a {
+    color: var(--fg);
+    font-weight: 500;
+  }
+
+  .paper a:hover {
+    color: var(--accent);
+  }
+</style>

@@ -1,23 +1,34 @@
 ---
-// Placeholder until the real homepage lands. It exists so the scaffold has
-// something to look at in both themes.
+// The homepage. One dense page: hero, then every section in the nav order.
 import Base from '../layouts/Base.astro'
-import ThemeToggle from '../components/nav/ThemeToggle.astro'
+import Hero from '../components/hero/Hero.astro'
+import Timeline from '../components/experience/Timeline.astro'
+import LabGrid from '../components/labs/LabGrid.astro'
+import Projects from '../components/projects/Projects.astro'
+import PostList from '../components/writing/PostList.astro'
+import Publications from '../components/about/Publications.astro'
+import About from '../components/about/About.astro'
 import { site } from '../site'
 ---
 
-<Base title={site.name}>
-  <main class="mx-auto max-w-wrap px-6 py-16">
-    <div class="flex items-center justify-between">
-      <span class="font-mono text-sm">{site.name.toLowerCase()}</span>
-      <ThemeToggle />
-    </div>
-
-    <p class="mt-24 font-mono text-xs tracking-widest text-accent uppercase">
-      {site.role} · {site.employer.name} · {site.location}
-    </p>
-    <h1 class="mt-4 text-4xl font-bold tracking-tight">{site.name}</h1>
-    <p class="mt-4 max-w-prose text-lg text-muted">{site.description}</p>
-    <p class="mt-8 text-sm text-faint">Scaffold. The real page is on its way.</p>
+<Base title={`${site.name} · ${site.role}`}>
+  <Hero />
+  <main class="wrap" id="main">
+    <!-- The old site called this section #jobs; links to it still land here. -->
+    <span id="jobs"></span>
+    <Timeline />
+    <LabGrid />
+    <Projects />
+    <PostList />
+    <Publications />
+    <About />
   </main>
 </Base>
+
+<style is:global>
+  .section {
+    position: relative;
+    padding: 4.5rem 0;
+    border-top: 1px solid var(--line);
+  }
+</style>

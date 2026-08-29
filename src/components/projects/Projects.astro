@@ -1,0 +1,71 @@
+---
+// Four cards, then the rest as rows behind a "show all" button so the page
+// doesn't stretch forever. Without JavaScript the rows are simply visible.
+import ProjectCard from './ProjectCard.astro'
+import ProjectRow from './ProjectRow.astro'
+import SectionHead from '../ui/SectionHead.astro'
+import { getFeaturedProjects, getHomeProjects } from '../../lib/content'
+
+const featured = await getFeaturedProjects()
+const rest = await getHomeProjects()
+---
+
+<section class="section" id="projects">
+  <SectionHead title="Projects" number={3} />
+
+  <div class="grid gap-4 md:grid-cols-2">
+    {featured.map((project) => <ProjectCard project={project} />)}
+  </div>
+
+  <div class="mt-2.5 flex flex-col" id="more-projects">
+    {rest.map((project) => <ProjectRow project={project} />)}
+  </div>
+
+  <div class="mt-4 flex items-center gap-5">
+    <button
+      class="show-all"
+      type="button"
+      hidden
+      aria-expanded="true"
+      aria-controls="more-projects"
+      data-show-all
+    >
+      Show all projects
+    </button>
+    <a class="font-mono text-xs" href="/archive">full archive ↗</a>
+  </div>
+</section>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-show-all]')
+  const rows = document.querySelector<HTMLElement>('#more-projects')
+
+  if (button && rows) {
+    rows.hidden = true
+    button.hidden = false
+    button.setAttribute('aria-expanded', 'false')
+
+    button.addEventListener('click', () => {
+      rows.hidden = !rows.hidden
+      button.setAttribute('aria-expanded', String(!rows.hidden))
+      button.textContent = rows.hidden ? 'Show all projects' : 'Show fewer'
+    })
+  }
+</script>
+
+<style>
+  .show-all {
+    padding: 0.625rem 1.125rem;
+    border: 1px solid var(--line);
+    border-radius: 0.625rem;
+    background: var(--card);
+    color: var(--fg);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .show-all:hover {
+    border-color: var(--faint);
+  }
+</style>

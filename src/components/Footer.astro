@@ -1,0 +1,103 @@
+---
+// Contact lives here. The email is a mailto link that copies itself on click
+// when there's JavaScript, and just opens mail when there isn't.
+import { site } from '../site'
+---
+
+<footer class="site-footer" id="contact">
+  <div class="wrap text-center">
+    <a class="email" href={`mailto:${site.email}`} data-copy-email title="Copy email">
+      {site.email}
+    </a>
+
+    <ul class="my-6 flex justify-center gap-5">
+      {
+        site.socials.map((social) => (
+          <li>
+            <a class="social" href={social.url} target="_blank" rel="noopener noreferrer">
+              {social.name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="colophon">
+      Built with Astro and Geist. Design notes borrowed from eddyhdzg, rauno, brittanychiang and
+      maximeheckel.
+    </p>
+  </div>
+</footer>
+
+<script>
+  const link = document.querySelector<HTMLAnchorElement>('[data-copy-email]')
+
+  function flash(text: string) {
+    if (!link) {
+      return
+    }
+    const original = link.textContent
+    link.textContent = text
+    setTimeout(() => {
+      link.textContent = original
+    }, 1200)
+  }
+
+  link?.addEventListener('click', async (event) => {
+    if (!navigator.clipboard) {
+      return // no clipboard API, so let the mailto happen
+    }
+    event.preventDefault()
+    try {
+      await navigator.clipboard.writeText(link.textContent?.trim() ?? '')
+      flash('copied ✓')
+    } catch {
+      flash("couldn't copy, sorry")
+    }
+  })
+</script>
+
+<style>
+  .site-footer {
+    padding: 3.5rem 0 4rem;
+    border-top: 1px solid var(--line);
+  }
+
+  /* Room for the bottom bar on phones. */
+  @media (width < 48rem) {
+    .site-footer {
+      padding-bottom: 6rem;
+    }
+  }
+
+  .email {
+    display: inline-block;
+    padding: 0.625rem 1.125rem;
+    border: 1px solid var(--line);
+    border-radius: 0.625rem;
+    background: var(--card);
+    color: var(--fg);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+  }
+
+  .email:hover {
+    border-color: var(--faint);
+    color: var(--fg);
+  }
+
+  .social {
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  .social:hover {
+    color: var(--fg);
+  }
+
+  .colophon {
+    color: var(--faint);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+</style>

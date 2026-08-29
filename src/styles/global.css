@@ -1,6 +1,13 @@
 @import 'tailwindcss';
 @import './tokens.css';
 
+/* The page column: 1080px wide, centred, with side padding. */
+@utility wrap {
+  max-width: var(--container-wrap);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
 /* Element defaults on top of Tailwind's reset. Anything a component needs
    beyond this lives in that component's <style>. */
 @layer base {

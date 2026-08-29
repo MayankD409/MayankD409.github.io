@@ -1,0 +1,51 @@
+---
+// A link that looks like a button. `primary` is the filled one; there should
+// be at most one of those on screen at a time.
+interface Props {
+  href: string
+  variant?: 'primary' | 'ghost'
+  external?: boolean
+}
+
+const { href, variant = 'primary', external = false } = Astro.props
+const rel = external ? 'noopener noreferrer' : undefined
+const target = external ? '_blank' : undefined
+---
+
+<a class:list={['btn', variant]} href={href} target={target} rel={rel}>
+  <slot />
+</a>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.125rem;
+    border: 1px solid transparent;
+    border-radius: 0.625rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .primary {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .primary:hover {
+    background: var(--accent-hover);
+    color: #fff;
+  }
+
+  .ghost {
+    border-color: var(--line);
+    background: var(--card);
+    color: var(--fg);
+  }
+
+  .ghost:hover {
+    border-color: var(--faint);
+    color: var(--fg);
+  }
+</style>

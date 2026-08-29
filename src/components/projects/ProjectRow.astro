@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from 'astro:content'
+
+interface Props {
+  project: CollectionEntry<'projects'>
+}
+
+const { project } = Astro.props
+const { title, tech, github, external } = project.data
+const href = external ?? github ?? '/archive'
+---
+
+<a class="row" href={href} target="_blank" rel="noopener noreferrer">
+  <span class="text-sm font-medium">{title}</span>
+  <span class="ml-auto font-mono text-xs whitespace-nowrap text-faint">{tech.join(' · ')}</span>
+</a>
+
+<style>
+  .row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.875rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.625rem;
+    color: var(--fg);
+  }
+
+  .row:hover {
+    background: var(--card);
+    color: var(--fg);
+  }
+
+  @media (width < 40rem) {
+    .row {
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .row span:last-child {
+      margin-left: 0;
+      white-space: normal;
+    }
+  }
+</style>

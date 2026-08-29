@@ -1,0 +1,32 @@
+---
+// A status word: planned, building, live. Colour says which without reading.
+interface Props {
+  status: 'planned' | 'building' | 'live'
+}
+
+const { status } = Astro.props
+---
+
+<span class:list={['pill', status]}>{status}</span>
+
+<style>
+  .pill {
+    padding: 0.125rem 0.55rem;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+
+  .planned {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .building,
+  .live {
+    background: var(--ok-soft);
+    color: var(--ok);
+  }
+</style>

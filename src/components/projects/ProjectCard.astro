@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import Card from '../ui/Card.astro'
+
+interface Props {
+  project: CollectionEntry<'projects'>
+}
+
+const { project } = Astro.props
+const { title, summary, tech, github, external } = project.data
+const href = external ?? github ?? '/archive'
+---
+
+<Card href={href} external>
+  <h3 class="mb-2 flex items-center gap-2.5 text-base font-semibold">
+    {title}
+    <span class="arrow ml-auto font-mono text-sm font-normal" aria-hidden="true">↗</span>
+  </h3>
+  <p class="mb-4 text-sm text-muted">{summary}</p>
+  <p class="font-mono text-xs text-faint">{tech.join(' · ')}</p>
+</Card>
+
+<style>
+  .arrow {
+    color: var(--faint);
+  }
+
+  :global(.card:hover) .arrow {
+    color: var(--accent);
+  }
+</style>

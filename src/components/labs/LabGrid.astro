@@ -1,0 +1,16 @@
+---
+// The labs are why the site exists. Each card is one lab, one honest status,
+// one line on what it is, and the stack in mono.
+import LabCard from './LabCard.astro'
+import SectionHead from '../ui/SectionHead.astro'
+import { getLabs } from '../../lib/content'
+
+const labs = await getLabs()
+---
+
+<section class="section" id="labs">
+  <SectionHead title="Labs" number={2} />
+  <div class="grid gap-4 md:grid-cols-3">
+    {labs.map((lab) => <LabCard lab={lab} />)}
+  </div>
+</section>

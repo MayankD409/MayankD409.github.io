@@ -1,0 +1,157 @@
+---
+// The top bar, plus a bottom bar on phones so the section links stay under
+// the thumb. Both bars share the same links and the same "you are here" mark.
+import ThemeToggle from './ThemeToggle.astro'
+import { site } from '../../site'
+---
+
+<header class="site-header">
+  <nav class="wrap flex h-15 items-center gap-2" aria-label="Main">
+    <a class="home mr-auto font-mono text-sm font-medium" href="/">{site.name.toLowerCase()}</a>
+
+    <ul class="links hidden gap-0.5 md:flex">
+      {
+        site.nav.map((link) => (
+          <li>
+            <a href={link.href} data-nav-link>
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <button class="kbd-hint" type="button" id="palette-button" aria-label="Open command palette">
+      <kbd>⌘</kbd><kbd>K</kbd>
+    </button>
+    <ThemeToggle />
+    <a class="resume" href={site.resume} target="_blank" rel="noopener noreferrer">Resume</a>
+  </nav>
+</header>
+
+<nav class="bottom-bar" aria-label="Sections">
+  {
+    site.nav.map((link) => (
+      <a href={link.href} data-nav-link>
+        {link.label}
+      </a>
+    ))
+  }
+</nav>
+
+<script>
+  import { watchSections } from './active-section'
+
+  watchSections([...document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')])
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .home {
+    color: var(--fg);
+    letter-spacing: 0.01em;
+  }
+
+  .links a,
+  .bottom-bar a {
+    color: var(--muted);
+    font-size: 0.875rem;
+    border-radius: 0.5rem;
+  }
+
+  .links a {
+    display: block;
+    padding: 0.375rem 0.625rem;
+  }
+
+  .links a:hover {
+    color: var(--fg);
+    background: var(--card);
+  }
+
+  .links a[aria-current],
+  .bottom-bar a[aria-current] {
+    color: var(--fg);
+    background: var(--accent-soft);
+  }
+
+  .kbd-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--card);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+
+  .kbd-hint:hover {
+    color: var(--fg);
+    border-color: var(--faint);
+  }
+
+  .kbd-hint kbd {
+    padding: 0 0.25rem;
+    border: 1px solid var(--line);
+    border-radius: 0.25rem;
+    background: var(--bg);
+    font-family: inherit;
+    font-size: 0.7rem;
+  }
+
+  .resume {
+    margin-left: 0.25rem;
+    padding: 0.375rem 0.875rem;
+    border: 1px solid var(--accent);
+    border-radius: 0.5rem;
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  .resume:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  /* Phones: the section links sit at the bottom, where a thumb is. */
+  .bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    display: flex;
+    justify-content: space-around;
+    padding: 0.375rem 0.5rem calc(0.375rem + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line);
+  }
+
+  .bottom-bar a {
+    padding: 0.625rem 0.5rem;
+    min-width: 2.75rem;
+    text-align: center;
+  }
+
+  /* Scoped styles outrank Tailwind's md:hidden, so the breakpoint lives here,
+     after the rule it overrides. */
+  @media (width >= 48rem) {
+    .bottom-bar {
+      display: none;
+    }
+  }
+</style>

@@ -1,7 +1,9 @@
 ---
-// The shell every page shares. Nav, footer, social rail and palette get slotted
-// in here as they're built; for now it's the head and a body.
+// The shell every page shares: head, nav, the page, footer, social rail.
 import Head from '../components/head/Head.astro'
+import Nav from '../components/nav/Nav.astro'
+import Footer from '../components/Footer.astro'
+import SocialRail from '../components/SocialRail.astro'
 import '../styles/global.css'
 
 interface Props {
@@ -17,6 +19,28 @@ const { title, description } = Astro.props
     <Head title={title} description={description} />
   </head>
   <body class="min-h-screen bg-bg font-sans text-fg">
+    <a class="skip" href="#main">Skip to content</a>
+    <Nav />
     <slot />
+    <Footer />
+    <SocialRail />
   </body>
 </html>
+
+<style>
+  /* Off screen until it gets keyboard focus. */
+  .skip {
+    position: absolute;
+    top: 0;
+    left: -999px;
+    z-index: 100;
+    padding: 0.5rem 0.875rem;
+    border-radius: 0 0 0.5rem 0;
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .skip:focus {
+    left: 0;
+  }
+</style>

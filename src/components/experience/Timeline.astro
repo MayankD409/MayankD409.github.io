@@ -1,0 +1,16 @@
+---
+// Rows, not tabs. Each job is one line of what it was and a few chips for
+// the stack; the bullet-level detail is in the resume, one click away.
+import JobRow from './JobRow.astro'
+import SectionHead from '../ui/SectionHead.astro'
+import { getJobs } from '../../lib/content'
+
+const jobs = await getJobs()
+---
+
+<section class="section" id="experience">
+  <SectionHead title="Experience" number={1} />
+  <div class="flex flex-col gap-1.5">
+    {jobs.map((job) => <JobRow job={job} />)}
+  </div>
+</section>
