@@ -1,0 +1,59 @@
+---
+// A blog post: the shell, a header with the date and tags, then the prose.
+import type { CollectionEntry } from 'astro:content'
+import Base from './Base.astro'
+import { formatLongDate, isoDate } from '../lib/dates'
+import { pageTitle } from '../lib/seo'
+import { tagSlug } from '../lib/slugs'
+import '../styles/prose.css'
+
+interface Props {
+  post: CollectionEntry<'posts'>
+}
+
+const { post } = Astro.props
+const { title, description, date, tags } = post.data
+---
+
+<Base title={pageTitle(title)} description={description}>
+  <main class="wrap py-12" id="main">
+    <a class="font-mono text-xs" href="/blog">← all posts</a>
+
+    <header class="mt-6 mb-10 max-w-[68ch]">
+      <h1 class="text-2xl font-bold tracking-tight md:text-3xl">{title}</h1>
+      <p class="mt-3 font-mono text-xs text-faint">
+        <time datetime={isoDate(date)}>{formatLongDate(date)}</time>
+      </p>
+      <ul class="mt-4 flex flex-wrap gap-1.5">
+        {
+          tags.map((tag) => (
+            <li>
+              <a class="tag" href={`/blog/tags/${tagSlug(tag)}`}>
+                #{tag}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </header>
+
+    <article class="prose">
+      <slot />
+    </article>
+  </main>
+</Base>
+
+<style>
+  .tag {
+    padding: 0.2rem 0.625rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+
+  .tag:hover {
+    color: var(--accent-hover);
+  }
+</style>

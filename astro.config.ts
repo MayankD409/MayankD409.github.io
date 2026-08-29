@@ -10,6 +10,19 @@ export default defineConfig({
   // React is for the command palette, and later the lab dashboards.
   integrations: [mdx(), react()],
 
+  // URLs the old site served that no longer have a page of their own. The
+  // pensieve list is the complete set from the last Gatsby build. A static
+  // site can only redirect with a meta refresh, which is fine for six URLs.
+  redirects: {
+    '/blog-tags': '/blog',
+    '/pensieve': '/blog',
+    '/pensieve/tags': '/blog',
+    '/pensieve/tags/ai': '/blog',
+    '/pensieve/tags/machine-learning': '/blog',
+    '/pensieve/tags/reinforcement-learning': '/blog',
+    '/pensieve/tags/traffic-management': '/blog',
+  },
+
   // Astro 7 strips the space between inline elements by default, which turns
   // "<b>cameras</b> and <b>LiDAR</b>" into "camerasand". This keeps HTML-aware
   // whitespace handling.

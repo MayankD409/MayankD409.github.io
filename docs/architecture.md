@@ -245,9 +245,10 @@ Rules that make this hold up:
   Nothing on the site side changes.
 
 For a `data` lab the site does need one bespoke piece: the dashboard component
-that knows what the fund's JSON means. Those live in `components/labs/` and are
-registered by slug in `embeds.ts`. A content test fails if a `data` lab has no
-registered component.
+that knows what the fund's JSON means. Those live in `components/labs/` and get
+a static import and a branch on `lab.id` in `LabEmbed.astro` (Astro can only
+hydrate a component it imported by name). A `data` lab with no branch fails the
+build with a message saying so.
 
 Phase 1 ships the schema, the page, and the `none` and `link` paths. The `data`
 island comes with the fund (Phase 2) and the bundle-fetch script with sensor-lab

@@ -1,0 +1,60 @@
+---
+// /labs/<slug>. Title, status, stack, the lab itself (if it runs yet), then
+// the writeup from the markdown body.
+import { render } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import LabEmbed from '../../components/labs/LabEmbed.astro'
+import Button from '../../components/ui/Button.astro'
+import Chip from '../../components/ui/Chip.astro'
+import Pill from '../../components/ui/Pill.astro'
+import { getLabs } from '../../lib/content'
+import { pageTitle } from '../../lib/seo'
+import '../../styles/prose.css'
+
+export async function getStaticPaths() {
+  const labs = await getLabs()
+  return labs.map((lab) => ({ params: { slug: lab.id }, props: { lab } }))
+}
+
+const { lab } = Astro.props
+const { title, summary, status, stack, repo } = lab.data
+const { Content } = await render(lab)
+---
+
+<Base title={pageTitle(title)} description={summary}>
+  <main class="wrap py-12" id="main">
+    <a class="font-mono text-xs" href="/labs">← all labs</a>
+
+    <header class="mt-6 mb-8 max-w-[68ch]">
+      <h1 class="flex flex-wrap items-center gap-3 text-2xl font-bold tracking-tight md:text-3xl">
+        {title}
+        <Pill status={status} />
+      </h1>
+      <p class="mt-3 text-lg text-muted">{summary}</p>
+      <ul class="mt-4 flex flex-wrap gap-1.5">
+        {
+          stack.map((item) => (
+            <li>
+              <Chip>{item}</Chip>
+            </li>
+          ))
+        }
+      </ul>
+      {
+        repo && (
+          <div class="mt-5">
+            <Button href={repo} variant="ghost" external>
+              Source on GitHub ↗
+            </Button>
+          </div>
+        )
+      }
+    </header>
+
+    <LabEmbed lab={lab} />
+
+    <article class="prose mt-10">
+      <Content />
+    </article>
+  </main>
+</Base>

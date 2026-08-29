@@ -1,0 +1,71 @@
+---
+// Renders a lab according to its embed kind. See docs/architecture.md §3.
+//
+//   none    nothing runs yet; say so
+//   link    the lab is a site somewhere else; link to it
+//   bundle  a built app unpacked into public/labs/<id>/app/ at build time,
+//           shown in an iframe. Same origin, so the app can read the theme
+//           from parent.document.documentElement.dataset.theme.
+//   data    a dashboard island that fetches the lab's JSON. None exist yet;
+//           when the first one does, import it here and branch on lab.id
+//           (Astro needs a static import to hydrate a component).
+import type { CollectionEntry } from 'astro:content'
+import Button from '../ui/Button.astro'
+
+interface Props {
+  lab: CollectionEntry<'labs'>
+}
+
+const { lab } = Astro.props
+const { embed } = lab.data
+
+if (embed.kind === 'data') {
+  throw new Error(`${lab.id} is a data lab, but no dashboard is wired up for it in LabEmbed.astro`)
+}
+
+const appUrl = `/labs/${lab.id}/app/`
+---
+
+{
+  embed.kind === 'none' && (
+    <p class="coming">Nothing to run yet. The writeup below says what's coming.</p>
+  )
+}
+
+{
+  embed.kind === 'link' && (
+    <Button href={embed.url} external>
+      Open the lab ↗
+    </Button>
+  )
+}
+
+{
+  embed.kind === 'bundle' && (
+    <div>
+      <iframe class="frame" src={appUrl} title={lab.data.title} loading="lazy" allow="camera" />
+      <a class="mt-2 inline-block font-mono text-xs" href={appUrl} target="_blank" rel="noopener">
+        open full screen ↗
+      </a>
+    </div>
+  )
+}
+
+<style>
+  .coming {
+    max-width: 68ch;
+    padding: 0.875rem 1rem;
+    border: 1px dashed var(--line);
+    border-radius: 0.625rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .frame {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--line);
+    border-radius: 0.875rem;
+    background: var(--card);
+  }
+</style>

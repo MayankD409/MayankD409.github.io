@@ -1,0 +1,109 @@
+---
+// /archive. Every project, newest first, in a table. Same page the old site
+// had, kept because people link to it.
+import Base from '../layouts/Base.astro'
+import { getProjects } from '../lib/content'
+import { year } from '../lib/dates'
+import { pageTitle } from '../lib/seo'
+
+const projects = await getProjects()
+---
+
+<Base title={pageTitle('Archive')} description="Every project, in one table.">
+  <main class="wrap py-12" id="main">
+    <header class="mb-8">
+      <h1 class="text-2xl font-bold tracking-tight md:text-3xl">Archive</h1>
+      <p class="mt-3 text-muted">Everything I've built that has a repo, newest first.</p>
+    </header>
+
+    <div class="overflow-x-auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th>Title</th>
+            <th class="wide">Made at</th>
+            <th class="wide">Built with</th>
+            <th>Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            projects.map((project) => {
+              const { title, date, madeAt, tech, github, external } = project.data
+              return (
+                <tr>
+                  <td class="font-mono text-xs text-faint">{year(date)}</td>
+                  <td class="title">{title}</td>
+                  <td class="wide text-sm text-muted">{madeAt ?? '—'}</td>
+                  <td class="wide font-mono text-xs text-faint">{tech.join(' · ')}</td>
+                  <td class="links">
+                    {github && (
+                      <a href={github} target="_blank" rel="noopener noreferrer">
+                        github
+                      </a>
+                    )}
+                    {external && (
+                      <a href={external} target="_blank" rel="noopener noreferrer">
+                        site
+                      </a>
+                    )}
+                  </td>
+                </tr>
+              )
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+  </main>
+</Base>
+
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th {
+    padding: 0.625rem 0.75rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--faint);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 0.8rem 0.75rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  tbody tr:hover {
+    background: var(--card);
+  }
+
+  .title {
+    font-weight: 500;
+  }
+
+  .links {
+    display: flex;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  /* Two columns too many for a phone. */
+  @media (width < 48rem) {
+    .wide {
+      display: none;
+    }
+  }
+</style>

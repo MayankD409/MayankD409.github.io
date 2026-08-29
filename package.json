@@ -13,7 +13,8 @@
     "check": "astro check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "astro sync && vitest run"
+    "test": "astro sync && vitest run --exclude tests/build",
+    "test:build": "vitest run tests/build"
   },
   "allowScripts": {
     "esbuild": true
