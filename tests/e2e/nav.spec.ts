@@ -1,0 +1,67 @@
+import { expect, test } from '@playwright/test'
+
+test('the nav marks the section in view', async ({ page }) => {
+  await page.goto('/')
+  await page.evaluate(() => {
+    document.getElementById('labs')?.scrollIntoView({ block: 'center' })
+  })
+  const current = page.locator('[data-nav-link][aria-current="location"]')
+  await expect(current.first()).toHaveText('Labs')
+})
+
+test('section links sit at the bottom on a phone, inline on a desktop', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto('/')
+  const bottomBar = page.getByRole('navigation', { name: 'Sections' })
+  const inlineLinks = page.getByRole('navigation', { name: 'Main' }).locator('.links')
+  if (isMobile) {
+    await expect(bottomBar).toBeVisible()
+    await expect(inlineLinks).toBeHidden()
+  } else {
+    await expect(bottomBar).toBeHidden()
+    await expect(inlineLinks).toBeVisible()
+  }
+})
+
+test('nothing scrolls sideways at 360px', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 })
+  for (const path of [
+    '/',
+    '/blog',
+    '/blog/multi-agent-rl-traffic-management',
+    '/archive',
+    '/labs/fund-of-one',
+  ]) {
+    await page.goto(path)
+    const width = await page.evaluate(() => document.documentElement.scrollWidth)
+    expect(width, path).toBeLessThanOrEqual(360)
+  }
+})
+
+test('the skip link is the first tab stop and lands on the content', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'no tab key on a phone')
+  await page.goto('/')
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/#main$/)
+})
+
+test('the anchors the old site handed out still land somewhere', async ({ page }) => {
+  for (const hash of ['#about', '#jobs', '#projects', '#publications', '#contact']) {
+    await page.goto(`/${hash}`)
+    const scrolled = await page.evaluate(() => window.scrollY)
+    expect(scrolled, hash).toBeGreaterThan(0)
+  }
+})
+
+test('show all projects reveals the rest', async ({ page }) => {
+  await page.goto('/')
+  const rows = page.locator('#more-projects')
+  await expect(rows).toBeHidden()
+  await page.getByRole('button', { name: 'Show all projects' }).click()
+  await expect(rows).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Show fewer' })).toBeVisible()
+})

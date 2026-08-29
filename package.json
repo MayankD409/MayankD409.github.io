@@ -14,7 +14,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "astro sync && vitest run --exclude tests/build",
-    "test:build": "vitest run tests/build"
+    "test:build": "vitest run tests/build",
+    "test:e2e": "playwright test"
   },
   "allowScripts": {
     "esbuild": true

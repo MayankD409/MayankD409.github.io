@@ -1,6 +1,7 @@
 /* Every colour on the site, both themes, plus the type scale. Nothing else in
-   the codebase is allowed to contain a hex value. Values are the ones from
-   docs/REDESIGN.md and the scaffold; tune them here, nowhere else. */
+   the codebase is allowed to contain a hex value. Values started from
+   docs/REDESIGN.md and the scaffold; a few moved to clear 4.5:1 against
+   every surface they sit on (axe checks this on every build). */
 
 :root {
   --bg: #0b0e14;
@@ -8,9 +9,13 @@
   --line: #1e2433;
   --fg: #e6eaf2;
   --muted: #8a93a6;
-  --faint: #5c6575;
+  /* Was #5c6575, which is 3.3:1 on the page. This is 5.1:1, 4.8:1 on a card. */
+  --faint: #7a8497;
   --accent: #5b8df5;
   --accent-hover: #7da5f8;
+  /* Accent for small text sitting on --accent-soft, where plain --accent
+     lands at 3.6:1. */
+  --accent-ink: #7da5f8;
   --accent-soft: rgb(91 141 245 / 12%);
   --spot: rgb(91 141 245 / 8%);
   --ok: #56d364;
@@ -25,12 +30,15 @@
   --line: #e3e6ec;
   --fg: #171b26;
   --muted: #5a6372;
-  --faint: #8b93a2;
+  /* Was #8b93a2, 3.0:1 on the page. This is 5.3:1, 4.9:1 on a card. */
+  --faint: #626a7b;
   --accent: #3b6ee0;
   --accent-hover: #2e5cc5;
+  --accent-ink: #2e5cc5;
   --accent-soft: rgb(59 110 224 / 10%);
   --spot: rgb(59 110 224 / 7%);
-  --ok: #168c3c;
+  /* Was #168c3c, 3.6:1 on its tint. */
+  --ok: #0f6b2e;
   --ok-soft: rgb(22 140 60 / 12%);
 
   color-scheme: light;
@@ -51,6 +59,7 @@
   --color-faint: var(--faint);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
   --color-ok: var(--ok);
   --color-ok-soft: var(--ok-soft);

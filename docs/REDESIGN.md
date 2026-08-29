@@ -51,6 +51,10 @@ Tune in one file: `src/styles/tokens.css` via Tailwind v4 `@theme`.
 
 - Contrast floor: 4.5:1 body text, 3:1 large text/UI — checked in review, not
   assumed. (The old site shipped 1.08:1 text twice; never again.)
+  2026-08-28: axe now runs on every page in CI. It moved `--faint` (dark
+  `#7A8497`, light `#626A7B`), the light `--ok`, and added `--accent-ink` for
+  small accent text on tinted backgrounds. `src/styles/tokens.css` is the
+  source of truth for the values.
 - One accent color. No gradients except the single hero glow.
 - Radius 8px. Shadows subtle, two levels max.
 - Motion: 150–250ms, ease-out. Everything honors `prefers-reduced-motion`.

@@ -63,9 +63,19 @@ const { title, company, url, start, end, summary, stack } = job.data
     font-weight: 600;
   }
 
+  /* Underlined because colour alone doesn't separate it from the role text
+     next to it (2.6:1 between the two). */
   .at {
     color: var(--accent);
     font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    text-underline-offset: 3px;
+  }
+
+  .at:hover {
+    text-decoration-color: currentColor;
   }
 
   .summary {

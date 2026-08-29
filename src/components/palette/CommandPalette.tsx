@@ -77,10 +77,19 @@ export default function CommandPalette({ commands }: Props) {
       }
     }
     function onOpenEvent() {
+      delete document.querySelector<HTMLElement>('#palette-button')?.dataset.clicked
       setOpen(true)
     }
     document.addEventListener('keydown', onKeyDown)
     document.addEventListener(OPEN_EVENT, onOpenEvent)
+
+    // Someone clicked the nav button before this island was ready.
+    const button = document.querySelector<HTMLElement>('#palette-button')
+    if (button?.dataset.clicked) {
+      delete button.dataset.clicked
+      setOpen(true)
+    }
+
     return () => {
       document.removeEventListener('keydown', onKeyDown)
       document.removeEventListener(OPEN_EVENT, onOpenEvent)

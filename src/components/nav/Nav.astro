@@ -50,8 +50,12 @@ import { site } from '../../site'
   watchSections([...document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')])
 
   // The palette island listens for this. Same name as OPEN_EVENT in
-  // CommandPalette.tsx, spelled out here so this script stays tiny.
-  document.querySelector('#palette-button')?.addEventListener('click', () => {
+  // CommandPalette.tsx, spelled out here so this script stays tiny. The
+  // attribute covers a click that lands before the island has hydrated: the
+  // island checks for it when it mounts.
+  const paletteButton = document.querySelector<HTMLButtonElement>('#palette-button')
+  paletteButton?.addEventListener('click', () => {
+    paletteButton.dataset.clicked = 'true'
     document.dispatchEvent(new Event('palette:open'))
   })
 </script>

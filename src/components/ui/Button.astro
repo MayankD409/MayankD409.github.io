@@ -28,14 +28,16 @@ const target = external ? '_blank' : undefined
     font-weight: 500;
   }
 
+  /* Page-background text on the accent: 6:1 in dark, 4.6:1 in light. White
+     on the dark accent was 3.2:1. */
   .primary {
     background: var(--accent);
-    color: #fff;
+    color: var(--bg);
   }
 
   .primary:hover {
     background: var(--accent-hover);
-    color: #fff;
+    color: var(--bg);
   }
 
   .ghost {
