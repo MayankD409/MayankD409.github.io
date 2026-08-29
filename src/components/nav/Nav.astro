@@ -21,7 +21,10 @@ import { site } from '../../site'
       }
     </ul>
 
-    <button class="kbd-hint" type="button" id="palette-button" aria-label="Open command palette">
+    <!-- The visible text (⌘K) has to be part of the accessible name, so the
+         label is hidden text next to it rather than an aria-label over it. -->
+    <button class="kbd-hint" type="button" id="palette-button">
+      <span class="sr-only">Open the command palette,</span>
       <span class="hidden gap-1 md:inline-flex"><kbd>⌘</kbd><kbd>K</kbd></span>
       <svg class="md:hidden" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>

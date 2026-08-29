@@ -34,7 +34,7 @@ test('Escape closes it', async ({ page, isMobile }) => {
 
 test('the nav button opens it, even when clicked before the island is ready', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: 'Open command palette' }).click()
+  await page.getByRole('button', { name: /command palette/i }).click()
   await expect(dialog(page)).toBeVisible()
   await expect(page.locator('[cmdk-input]')).toBeFocused()
 })
