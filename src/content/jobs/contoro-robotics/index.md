@@ -3,7 +3,7 @@ company: Contoro Robotics
 title: Robotics Perception Engineer
 location: Austin, TX
 url: https://contoro.com/
-start: 2025-10-01
+start: 2025-07-01
 summary: Own the perception stack for a fleet of autonomous box-unloading robots. RGB-D and LiDAR sensing, segmentation models, 6-DoF grasp poses, calibration, and the training loop that keeps it all working in the field.
 stack: [PyTorch, Detectron2, ROS, C++, Point Clouds, ONNX]
 ---

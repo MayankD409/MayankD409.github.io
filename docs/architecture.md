@@ -129,7 +129,7 @@ company: Contoro Robotics
 title: Robotics Perception Engineer
 location: Austin, TX
 url: https://contoro.com/
-start: 2025-10-01
+start: 2025-07-01
 end:                      # missing means "now"
 summary: Own the perception stack for a fleet of box-unloading robots ...
 stack: [PyTorch, Detectron2, ROS, C++, Point Clouds, ONNX]
@@ -137,7 +137,7 @@ stack: [PyTorch, Detectron2, ROS, C++, Point Clouds, ONNX]
 
 The body keeps the bullet list. The homepage doesn't render it (the timeline row
 shows `summary` and `stack`, the resume has the rest), but it is the place the
-bullets live. `start`/`end` replace the old `date` + `range: 'Oct 2025 - Present'`
+bullets live. `start`/`end` replace the old `date` + `range: 'July 2025 - Present'`
 pair, so the "2025 — now" label is derived and can't drift from the sort order.
 
 **projects** — one file per project. This replaces both `featured/` and
