@@ -3,15 +3,15 @@
 # text, and fails if it finds any. This is the word list docs/architecture.md
 # §10 points at; there is no second copy.
 #
-# Content under src/content is left out: the job bullets are resume lines
-# Mayank wrote, and they aren't rendered on the site anyway.
+# Content under src/content is left out, except the jobs: their write-ups
+# open on the homepage, so they get held to the same list.
 set -u
 
 words='leverage|leverages|leveraging|utilize|utilizes|utilizing|robust|seamless|seamlessly|comprehensive|ensure|ensures|ensuring|delve|delves|streamline|streamlines|elevate|empower|empowers|cutting-edge|state-of-the-art|journey|landscape|in order to|worth noting|note that|as you can see|simply|easily|additionally|furthermore|moreover'
 patterns='^[[:space:]]*(//|/\*|#)[[:space:]]*[=#*-]{5,}|This (function|component|file|module|script|helper) |[Hh]andle edge case|TODO: add error handling'
 
 # The plan and the spec in docs/ are Mayank's own writing and stay out of it.
-paths=(src tests scripts docs/architecture.md README.md CLAUDE.md)
+paths=(src tests scripts src/content/jobs docs/architecture.md README.md CLAUDE.md)
 include=(--include='*.ts' --include='*.tsx' --include='*.astro' --include='*.css' --include='*.md' --include='*.mjs' --include='*.sh' --include='*.yml')
 skip=(--exclude-dir=content --exclude=slop-check.sh)
 

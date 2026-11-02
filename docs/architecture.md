@@ -49,7 +49,7 @@ unless `compressHTML: true` is set. We set it.
 │   │                           nav links, the four featured projects, the ids
 │   ├── content.config.ts       the four collection schemas
 │   ├── content/                markdown a human edits. No code.
-│   │   ├── jobs/<company>/index.md
+│   │   ├── jobs/<company>/index.md + logo.png
 │   │   ├── projects/*.md       + covers/
 │   │   ├── posts/<slug>/index.md or .mdx   + images/
 │   │   └── labs/*.md           the site-side card for each lab (see §3)
@@ -65,7 +65,7 @@ unless `compressHTML: true` is set. We set it.
 │   │   ├── head/               Head.astro, JsonLd.astro, Analytics.astro
 │   │   ├── nav/                Nav.astro, ThemeToggle.astro, active-section.ts
 │   │   ├── hero/               Hero.astro, PointCloud.astro, point-cloud.ts
-│   │   ├── experience/         Timeline.astro, JobRow.astro
+│   │   ├── experience/         Timeline.astro, JobRow.astro, CompanyLogo.astro
 │   │   ├── labs/               LabGrid.astro, LabCard.astro, LabEmbed.astro
 │   │   ├── projects/           Projects.astro, ProjectCard.astro, ProjectRow.astro
 │   │   ├── writing/            PostList.astro, PostSummary.astro
@@ -131,13 +131,15 @@ location: Austin, TX
 url: https://contoro.com/
 start: 2025-07-01
 end:                      # missing means "now"
-summary: Own the perception stack for a fleet of box-unloading robots ...
-stack: [PyTorch, Detectron2, ROS, C++, Point Clouds, ONNX]
+logo: ./logo.png          # sits next to index.md, validated to exist
+summary: Sole perception engineer for a fleet of autonomous robots ...
+stack: [PyTorch, Detectron2, Point Clouds, Calibration, TensorRT, C++, ROS]
 ```
 
-The body keeps the bullet list. The homepage doesn't render it (the timeline row
-shows `summary` and `stack`, the resume has the rest), but it is the place the
-bullets live. `start`/`end` replace the old `date` + `range: 'July 2025 - Present'`
+The body is a short list of points, in site voice; the summary is the
+headline, in more technical terms. On the homepage each job is a
+`<details>`: closed, it shows the logo, `summary` and `stack`; click it and the
+body opens underneath. No JavaScript involved. `start`/`end` replace the old `date` + `range: 'July 2025 - Present'`
 pair, so the "2025 — now" label is derived and can't drift from the sort order.
 
 **projects** — one file per project. This replaces both `featured/` and
@@ -414,7 +416,7 @@ A static site doesn't need mocks and fixtures. It needs four kinds of checks:
    reload; ⌘K opens the palette, typing filters, Enter navigates, Escape closes;
    the nav marks the section in view; the phone gets a bottom bar; nothing
    overflows at 360 px; the skip link works; the old anchors land; axe passes on
-   seven page types in both themes.
+   seven page types in both themes; a job opens and closes.
 
 Lighthouse stays out of CI, since performance scores wobble on shared runners.
 The README has the command; on 2026-08-28 the homepage scored 96/100/100/100 on
@@ -478,7 +480,7 @@ Each is a default, not a law. Say the word and it changes.
 1. Astro 7 / Node 24 / TypeScript 5.9 — forced by what's on npm.
 2. One `projects` collection instead of `featured` + `projects`.
 3. The featured four are a list in `site.ts` (the scaffold's four).
-4. Jobs get `summary` + `stack`; the bullets stay in the file but not on the page.
+4. Jobs get `summary` + `stack` + `logo`; the body opens under the row on click.
    All four jobs render, including Codelattice, which the scaffold left out.
 5. Content moves to `src/content/`, the Astro convention.
 6. Fonts vendored, not fetched at build.

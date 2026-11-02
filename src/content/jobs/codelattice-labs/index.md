@@ -5,10 +5,11 @@ location: Bangalore, IN
 url: https://www.codelattice.com/
 start: 2022-05-01
 end: 2023-07-01
-summary: Navigation for indoor robots. Faster localization through submap fusion, ESP32 firmware for a weighing scale that reports to the cloud, and RL-based intersection management in sim.
-stack: [ROS, C++, ESP32, Reinforcement Learning]
+logo: ./logo.png
+summary: Robotics software for indoor mobile robots. Multi-robot localization with submap fusion, real-time C++ firmware for ESP32 under embedded constraints, and multi-agent RL for intersection coordination.
+stack: [C++, ROS, Localization, ESP32, Reinforcement Learning]
 ---
 
-- Improved the performance of robot navigation stack by utilizing submap fusion to decrease the latency of localization.
-- Developed C++ firmware for automating the robots weighing scale to send weight data to the IoT platform using Esp32 Node-MCU.
-- Simulated robust multi-agent coordination algorithms based on reinforcement learning for intelligent intersection management and realized multiple trajectory tracking methods for constrained robots.
+- Improved multi-robot localization accuracy in production and cut system latency by about 5% with submap fusion, stitching smaller local maps together instead of relying on one large one.
+- Wrote real-time C++ firmware for ESP32 microcontrollers, including the firmware that automated the robot's weighing scale and reported readings to the company's IoT platform.
+- Built multi-agent RL for intersection coordination and trajectory tracking for motion-constrained robots. Simulated intersection collisions dropped 30%.

@@ -8,19 +8,23 @@ import { z } from 'astro/zod'
 
 const jobs = defineCollection({
   loader: glob({ pattern: '*/index.md', base: './src/content/jobs' }),
-  schema: z.object({
-    company: z.string(),
-    title: z.string(),
-    location: z.string(),
-    url: z.url(),
-    start: z.coerce.date(),
-    // No end means "still there".
-    end: z.coerce.date().optional(),
-    // The one line under the role on the homepage. The bullets in the body are
-    // the long version, and the resume has them too.
-    summary: z.string().max(220),
-    stack: z.array(z.string()).min(1),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      company: z.string(),
+      title: z.string(),
+      location: z.string(),
+      url: z.url(),
+      start: z.coerce.date(),
+      // No end means "still there".
+      end: z.coerce.date().optional(),
+      // Sits next to index.md. Square marks look best; a wordmark gets fitted
+      // into the same tile.
+      logo: image(),
+      // The headline you see before clicking: the role in technical terms.
+      // The body, a list of points, is what opens underneath.
+      summary: z.string().max(320),
+      stack: z.array(z.string()).min(1),
+    }),
 })
 
 const projects = defineCollection({

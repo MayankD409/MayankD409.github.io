@@ -57,6 +57,19 @@ test('the anchors the old site handed out still land somewhere', async ({ page }
   }
 })
 
+test('a job opens into its write-up and closes again', async ({ page }) => {
+  await page.goto('/')
+  const job = page.locator('[data-job="contoro-robotics"]')
+  const writeUp = job.locator('.more')
+  await expect(job.locator('img')).toBeVisible()
+  await expect(writeUp).toBeHidden()
+  await job.locator('summary').click()
+  await expect(writeUp).toBeVisible()
+  await expect(writeUp.getByRole('link', { name: /contoro\.com/ })).toBeVisible()
+  await job.locator('summary').click()
+  await expect(writeUp).toBeHidden()
+})
+
 test('show all projects reveals the rest', async ({ page }) => {
   await page.goto('/')
   const rows = page.locator('#more-projects')

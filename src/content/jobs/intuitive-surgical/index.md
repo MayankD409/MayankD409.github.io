@@ -5,12 +5,12 @@ location: Sunnyvale, CA
 url: https://www.intuitive.com/en-us/products-and-services/ion
 start: 2024-05-01
 end: 2024-12-01
-summary: Optical flow for endoscope motion verification, and automation of the robot life-test pipeline.
-stack: [RAFT, Python, MATLAB, Computer Vision]
+logo: ./logo.png
+summary: Computer vision on Ion, Intuitive's robotic platform for lung biopsy. Fine-tuned RAFT optical flow on kinematics-labeled endoscope data for visual-motion verification, and automated the robot's life-test pipeline and analysis.
+stack: [Optical Flow, RAFT, Python, MATLAB]
 ---
 
-- Achieved 95% automation of the simulated testing pipeline, covering vision, Range of Motion, and wear tests for the Ion Endoluminal robot, significantly reducing the time for each simulated test by over 20%.
-- Utilized MATLAB extensively to develop automation scripts that streamline complex testing procedures, eliminating manual intervention and enhancing overall testing efficiency.
-- Engineered a solution to maintain intuitive video feed orientation by compensating for mechanical camera rotation inside the robot catheter, ensuring consistent user experience during operation.
-- Implemented optical flow algorithms using both classical and deep learning approaches to accurately detect video stream movement and align the feed with user control inputs.
-- Collaborated closely with cross-functional teams to ensure the automated testing framework met rigorous performance and reliability standards, enabling more consistent testing outcomes.
+- Fine-tuned RAFT on a custom dataset labeled with the robot's own high-precision kinematics, improving optical flow accuracy by over 40% in low-texture endoscope video.
+- Used that flow to verify the video moves the way the robot says it moved.
+- Compensated for mechanical camera rotation inside the catheter, using classical and deep optical flow, so the image stays aligned with the doctor's controls.
+- Automated about 95% of the simulated life-test pipeline (vision, range of motion, wear) and its data analysis in Python and MATLAB. Tests ran over 20% faster, around 15 hours a week of manual checking went away, and failures showed up early in the data.

@@ -20,6 +20,9 @@
   --spot: rgb(91 141 245 / 8%);
   --ok: #56d364;
   --ok-soft: rgb(86 211 100 / 13%);
+  /* Behind company logos. White in both themes, since that's what logos are
+     drawn for. */
+  --logo-tile: #fff;
 
   color-scheme: dark;
 }
