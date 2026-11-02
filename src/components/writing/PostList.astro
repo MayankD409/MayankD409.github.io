@@ -1,18 +1,14 @@
 ---
-// Published posts as links; drafts show up as "planned" so the section is
-// honest about what exists and what's coming.
-import { getCollection } from 'astro:content'
-import Pill from '../ui/Pill.astro'
+// Published posts as links. Drafts stay off the page until they're out.
 import SectionHead from '../ui/SectionHead.astro'
 import { getPosts } from '../../lib/content'
 import { formatMonthYear, isoDate } from '../../lib/dates'
 
 const posts = await getPosts()
-const drafts = await getCollection('posts', ({ data }) => data.draft)
 ---
 
 <section class="section" id="writing">
-  <SectionHead title="Writing" number={4} />
+  <SectionHead title="Writing" number={3} />
   <div class="flex flex-col">
     {
       posts.map((post) => (
@@ -22,17 +18,6 @@ const drafts = await getCollection('posts', ({ data }) => data.draft)
             {formatMonthYear(post.data.date)}
           </time>
         </a>
-      ))
-    }
-    {
-      drafts.map((draft) => (
-        <div class="post">
-          <span class="flex items-center gap-2 text-[0.97rem] text-muted">
-            {draft.data.title}
-            <Pill status="planned" />
-          </span>
-          <span class="date">—</span>
-        </div>
       ))
     }
   </div>
@@ -49,7 +34,7 @@ const drafts = await getCollection('posts', ({ data }) => data.draft)
     color: var(--fg);
   }
 
-  a.post:hover {
+  .post:hover {
     background: var(--card);
     color: var(--fg);
   }

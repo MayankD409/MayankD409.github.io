@@ -40,7 +40,6 @@ export async function buildCommands(): Promise<PaletteCommand[]> {
 
   const pages = [
     { group: 'Pages', label: 'All posts', hint: '/blog', action: go('/blog') },
-    { group: 'Pages', label: 'All labs', hint: '/labs', action: go('/labs') },
     { group: 'Pages', label: 'Project archive', hint: '/archive', action: go('/archive') },
   ]
 

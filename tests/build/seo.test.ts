@@ -17,8 +17,6 @@ const pages = [
   'blog/index.html',
   'blog/multi-agent-rl-traffic-management/index.html',
   'blog/tags/ai/index.html',
-  'labs/index.html',
-  'labs/fund-of-one/index.html',
   '404.html',
 ]
 
@@ -95,6 +93,6 @@ describe('crawl files', () => {
     const text = read('llms.txt')
     expect(text).toContain('# Mayank Deshpande')
     expect(text).toContain('Multi-Agent RL Approach to Traffic Management')
-    expect(text).toContain('Fund-of-One')
+    expect(text).not.toContain('Fund-of-One')
   })
 })

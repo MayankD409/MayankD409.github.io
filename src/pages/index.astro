@@ -9,6 +9,10 @@ import PostList from '../components/writing/PostList.astro'
 import Publications from '../components/about/Publications.astro'
 import About from '../components/about/About.astro'
 import { site } from '../site'
+import { getLabs } from '../lib/content'
+
+// No section for labs until one is live.
+const labs = await getLabs()
 ---
 
 <Base title={`${site.name} · ${site.role}`}>
@@ -17,7 +21,7 @@ import { site } from '../site'
     <!-- The old site called this section #jobs; links to it still land here. -->
     <span id="jobs"></span>
     <Timeline />
-    <LabGrid />
+    {labs.length > 0 && <LabGrid />}
     <Projects />
     <PostList />
     <Publications />

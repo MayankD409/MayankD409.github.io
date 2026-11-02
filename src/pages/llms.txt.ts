@@ -6,6 +6,17 @@ import { site } from '../site'
 import { getJobs, getLabs, getPosts, getProjects } from '../lib/content'
 import { formatRange, isoDate } from '../lib/dates'
 
+// Only live labs make it here, and no heading at all while there are none.
+function labSection(labs: Awaited<ReturnType<typeof getLabs>>): string[] {
+  if (labs.length === 0) {
+    return []
+  }
+  const lines = labs.map(
+    (lab) => `- [${lab.data.title}](${site.url}/labs/${lab.id}/): ${lab.data.summary}`,
+  )
+  return ['## Labs', ...lines, '']
+}
+
 export const GET: APIRoute = async () => {
   const jobs = await getJobs()
   const labs = await getLabs()
@@ -25,12 +36,7 @@ export const GET: APIRoute = async () => {
         `- [${job.data.title} at ${job.data.company}](${job.data.url}) (${formatRange(job.data.start, job.data.end)}): ${job.data.summary}`,
     ),
     '',
-    '## Labs',
-    ...labs.map(
-      (lab) =>
-        `- [${lab.data.title}](${site.url}/labs/${lab.id}/) (${lab.data.status}): ${lab.data.summary}`,
-    ),
-    '',
+    ...labSection(labs),
     '## Writing',
     ...posts.map(
       (post) =>

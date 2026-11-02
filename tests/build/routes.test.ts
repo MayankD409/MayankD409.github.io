@@ -20,10 +20,6 @@ const pages = [
   'blog/tags/machine-learning/index.html',
   'blog/tags/reinforcement-learning/index.html',
   'blog/tags/traffic-management/index.html',
-  'labs/index.html',
-  'labs/fund-of-one/index.html',
-  'labs/sensor-lab/index.html',
-  'labs/mini-unloader/index.html',
   '404.html',
 ]
 
@@ -59,6 +55,30 @@ describe('pages', () => {
 
   test.each(anchors)('the homepage still has #%s', (id) => {
     expect(read('index.html')).toContain(`id="${id}"`)
+  })
+})
+
+// Nothing unfinished gets a page. A lab shows up once it's live, a post once
+// it's out of draft.
+const unfinished = [
+  'labs/index.html',
+  'labs/fund-of-one/index.html',
+  'labs/sensor-lab/index.html',
+  'labs/mini-unloader/index.html',
+  'blog/why-depth-cameras-lie/index.html',
+  'blog/how-the-sensor-lab-works/index.html',
+]
+
+describe('unfinished work', () => {
+  test.each(unfinished)('%s is not built', (page) => {
+    expect(existsSync(`${dist}/${page}`)).toBe(false)
+  })
+
+  test('the homepage has no labs section and no draft posts', () => {
+    const home = read('index.html')
+    expect(home).not.toContain('id="labs"')
+    expect(home).not.toContain('Why depth cameras lie')
+    expect(home).not.toContain('How the sensor lab works')
   })
 })
 

@@ -57,8 +57,9 @@ export async function getTags() {
   return tags.toSorted((a, b) => a.tag.localeCompare(b.tag))
 }
 
-// In the order the frontmatter says.
+// Live labs only, in the order the frontmatter says. Planned and building
+// labs keep their files but don't show anywhere until a visitor can use them.
 export async function getLabs() {
-  const labs = await getCollection('labs')
+  const labs = await getCollection('labs', ({ data }) => data.status === 'live')
   return labs.toSorted((a, b) => a.data.order - b.data.order)
 }

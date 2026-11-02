@@ -88,7 +88,7 @@ unless `compressHTML: true` is set. We set it.
 │       ├── 404.astro
 │       ├── archive.astro
 │       ├── blog/index.astro, blog/[slug].astro, blog/tags/[tag].astro
-│       ├── labs/index.astro, labs/[slug].astro
+│       ├── labs/[slug].astro     one page per live lab
 │       └── llms.txt.ts
 │
 ├── tests/
@@ -265,6 +265,14 @@ island comes with the fund (Phase 2) and the bundle-fetch script with sensor-lab
 (Phase 3), because writing a downloader with nothing to download is how you get
 untested code.
 
+Only `live` labs show anywhere. `getLabs()` filters on status, so a planned or
+building lab keeps its markdown file but gets no page, no homepage card, no
+palette entry and no line in llms.txt. With none live (November 2026), the
+homepage has no Labs section at all. When the first one goes live, three things
+come back by hand: the `Labs` entry in `site.nav`, the hero's second button, and
+an index page if one card on the homepage stops being enough. The section numbers
+on the homepage shift by one at that point too.
+
 ## 4. Styling and theming
 
 Tailwind v4, but used in a specific way. The raw values are plain CSS variables in
@@ -340,14 +348,14 @@ reads `dist/` and checks this list; the swap does not happen with a red test.
 
 | URL | Now | Note |
 |---|---|---|
-| `/` | `pages/index.astro` | anchors `#about #experience #jobs #labs #projects #publications #writing #contact`; `#jobs` stays as an alias |
+| `/` | `pages/index.astro` | anchors `#about #experience #jobs #projects #publications #writing #contact` (`#labs` once a lab is live); `#jobs` stays as an alias |
 | `/archive` | `pages/archive.astro` | every project, table |
 | `/blog` | `pages/blog/index.astro` | |
 | `/blog/<slug>` | `pages/blog/[slug].astro` | slug = folder name, unchanged |
 | `/blog/tags/<tag>` | `pages/blog/tags/[tag].astro` | same kebab-case as before |
 | `/blog-tags` | redirect → `/blog` | |
 | `/pensieve`, `/pensieve/tags`, `/pensieve/tags/<4 tags>` | redirect → `/blog` | six static redirects in `astro.config`; the full list is known from the old build |
-| `/labs`, `/labs/<slug>` | new | |
+| `/labs/<slug>` | new, live labs only | none yet |
 | `/resume.pdf` | `public/` | same path |
 | `/sitemap-index.xml` | `@astrojs/sitemap` | the old one was at `/sitemap/sitemap-index.xml`; robots.txt gets the new path |
 | `/llms.txt` | `pages/llms.txt.ts` | generated from content |
@@ -416,7 +424,7 @@ A static site doesn't need mocks and fixtures. It needs four kinds of checks:
    reload; ⌘K opens the palette, typing filters, Enter navigates, Escape closes;
    the nav marks the section in view; the phone gets a bottom bar; nothing
    overflows at 360 px; the skip link works; the old anchors land; axe passes on
-   seven page types in both themes; a job opens and closes.
+   every page type in both themes; a job opens and closes.
 
 Lighthouse stays out of CI, since performance scores wobble on shared runners.
 The README has the command; on 2026-08-28 the homepage scored 96/100/100/100 on
@@ -464,7 +472,7 @@ Small commits on `redesign`, each one green in CI.
    fonts, CI. Gatsby deleted.
 2. **Content.** Schemas, the port, content tests.
 3. **Shell.** `Base.astro`, head, nav, theme, footer, rail. Hero and point cloud.
-4. **Sections.** Experience, labs, projects, writing, about.
+4. **Sections.** Experience, projects, writing, about. Labs once one is live.
 5. **Palette.** The React island.
 6. **Pages.** Blog, tags, archive, labs, 404, redirects.
 7. **SEO.** Head metas, JSON-LD, analytics, sitemap, robots, llms.txt.

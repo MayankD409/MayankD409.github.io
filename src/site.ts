@@ -6,7 +6,7 @@ export const site = {
   name: 'Mayank Deshpande',
   url: 'https://mayankd.me',
   description:
-    'Mayank Deshpande is a robotics perception engineer at Contoro Robotics in Austin: cameras, LiDAR, segmentation models, and a lot of 3D geometry. Projects, labs, and writing.',
+    'Mayank Deshpande is a robotics perception engineer at Contoro Robotics in Austin: cameras, LiDAR, segmentation models, and a lot of 3D geometry. Projects and writing.',
   role: 'Robotics Perception Engineer',
   employer: { name: 'Contoro Robotics', url: 'https://contoro.com/' },
   location: 'Austin, TX',
@@ -18,7 +18,6 @@ export const site = {
   // Anchors on the homepage. Written as /#id so they work from any page.
   nav: [
     { label: 'Experience', href: '/#experience' },
-    { label: 'Labs', href: '/#labs' },
     { label: 'Projects', href: '/#projects' },
     { label: 'Writing', href: '/#writing' },
     { label: 'About', href: '/#about' },

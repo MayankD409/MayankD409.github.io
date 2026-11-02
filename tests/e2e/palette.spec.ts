@@ -15,11 +15,11 @@ test('⌘K opens it, typing filters, Enter goes there', async ({ page, isMobile 
   await page.keyboard.press('ControlOrMeta+k')
   await expect(dialog(page)).toBeVisible()
 
-  await page.keyboard.type('sensor')
-  await expect(page.locator('[cmdk-item]').first()).toContainText('Live Sensor Lab')
+  await page.keyboard.type('traffic')
+  await expect(page.locator('[cmdk-item]').first()).toContainText('Traffic Management')
 
   await page.keyboard.press('Enter')
-  await expect(page).toHaveURL(/\/labs\/sensor-lab/)
+  await expect(page).toHaveURL(/\/blog\/multi-agent-rl-traffic-management/)
 })
 
 test('Escape closes it', async ({ page, isMobile }) => {
