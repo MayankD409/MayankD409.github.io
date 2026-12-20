@@ -14,6 +14,9 @@
   /* Anything raised: the project preview, code blocks, the palette. */
   --card: #ffffff;
   --shadow: rgb(0 0 0 / 18%);
+  /* Behind company logos. White in both themes, since that's what logos are
+     drawn for. */
+  --logo-tile: #ffffff;
 
   color-scheme: light;
 }

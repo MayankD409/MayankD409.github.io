@@ -45,6 +45,7 @@ test('a job opens into its write-up and closes again', async ({ page }) => {
   await page.goto('/')
   const job = page.locator('[data-job="contoro-robotics"]')
   const writeUp = job.locator('.more')
+  await expect(job.locator('summary img')).toBeVisible()
   await expect(writeUp).toBeHidden()
   await job.locator('summary').click()
   await expect(writeUp).toBeVisible()

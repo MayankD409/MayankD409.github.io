@@ -64,11 +64,11 @@
   box-shadow: 0 0 0 1px var(--line);
 }
 
-/* An italic-only paragraph right after an image is a caption. */
-.prose p > em:only-child {
+/* An italic-only paragraph right after an image is its caption. Markdown
+   wraps an image in a <p>, hence the :has. */
+.prose p:has(> img) + p > em:only-child {
   color: var(--muted);
   font-size: var(--text-sm);
-  font-style: normal;
 }
 
 .prose blockquote {
