@@ -1,7 +1,9 @@
 ---
-title: Temporal Coherence in Video-Language Models
+title: "Temporal coherence in VLMs"
+blurb: "do they actually understand time?"
+showOnHome: true
 summary: Do video-language models understand time? A metric (CLIPGain) and runs on TOMATO and MSR-VTT to find out.
-date: 2024-04-05
+date: 2024-12-14
 tech: [Python, PyTorch, CLIP, BERT, HuggingFace]
 github: https://github.com/MayankD409/Video-Temporal-Consistency-Analysis
 madeAt: UMD

@@ -1,5 +1,5 @@
 ---
-title: ABU Robocon 2022 Shooter Robot
+title: "Robocon 2022 shooter robot"
 summary: Our team's design for Robocon 2022, a ball shooter and receiver. Fourth in the Asia-Pacific round.
 date: 2022-02-01
 tech: [SolidWorks, Python]

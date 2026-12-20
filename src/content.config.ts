@@ -17,31 +17,59 @@ const jobs = defineCollection({
       start: z.coerce.date(),
       // No end means "still there".
       end: z.coerce.date().optional(),
-      // Sits next to index.md. Square marks look best; a wordmark gets fitted
-      // into the same tile.
+      // The company's mark, sitting next to index.md.
       logo: image(),
-      // The headline you see before clicking: the role in technical terms.
-      // The body, a list of points, is what opens underneath.
+      // How the homepage row says it: "Contoro Robotics, perception engineer".
+      role: z.string().max(40),
+      // The role in technical terms, for llms.txt and anything that wants a
+      // one-paragraph version. The body, a list of points, is what opens
+      // under the row on the homepage.
       summary: z.string().max(320),
       stack: z.array(z.string()).min(1),
     }),
 })
 
+// The homepage gives each project one line: "Title, blurb" next to the year.
+// At the column's width that's about 62 characters before it wraps.
+const HOME_LINE = 62
+
+function homeLine(project: { title: string; blurb?: string }): number {
+  return project.blurb ? `${project.title}, ${project.blurb}`.length : project.title.length
+}
+
 const projects = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/projects' }),
   schema: ({ image }) =>
-    z.object({
-      title: z.string(),
-      summary: z.string().max(160),
-      date: z.coerce.date(),
-      tech: z.array(z.string()).min(1),
-      github: z.url().optional(),
-      external: z.url().optional(),
-      madeAt: z.string().optional(),
-      // false keeps a project off the homepage list. The archive shows everything.
-      showOnHome: z.boolean().default(true),
-      cover: image().optional(),
-    }),
+    z
+      .object({
+        // Short enough to sit on one line of the homepage list.
+        title: z.string().max(36),
+        // The few words after the title on the homepage: "Humanoid gait,
+        // walking learned from motion capture".
+        blurb: z.string().max(48).optional(),
+        summary: z.string().max(160),
+        date: z.coerce.date(),
+        tech: z.array(z.string()).min(1),
+        github: z.url().optional(),
+        external: z.url().optional(),
+        // Work with no public code, like the projects only the resume has.
+        // Saying so out loud is what lets a project go without a link.
+        unpublished: z.boolean().default(false),
+        madeAt: z.string().optional(),
+        // false keeps a project off the homepage list. The archive shows everything.
+        showOnHome: z.boolean().default(true),
+        // Shown on hover on the homepage, at its own shape, never cropped.
+        cover: image().optional(),
+      })
+      .refine((project) => project.unpublished || project.github || project.external, {
+        error: 'a project needs a github or external link, or unpublished: true',
+      })
+      .refine((project) => !project.showOnHome || project.blurb, {
+        error: 'a project on the homepage needs a blurb',
+      })
+      .refine((project) => homeLine(project) <= HOME_LINE, {
+        error: `title and blurb together run past one homepage line (${HOME_LINE} characters)`,
+      }),
 })
 
 const posts = defineCollection({

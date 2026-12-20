@@ -1,5 +1,7 @@
 ---
-title: Quadruped Gait Simulation
+title: "Quadruped gait"
+blurb: "ROS2 and Gazebo, driven by a gamepad"
+showOnHome: true
 summary: A quadruped in ROS2 and Gazebo, URDF straight out of SolidWorks. Trots and crawls on a gamepad.
 date: 2023-11-12
 tech: [C++, ROS2, Gazebo, URDF, SolidWorks]

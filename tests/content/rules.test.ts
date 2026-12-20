@@ -1,7 +1,6 @@
 import { getCollection } from 'astro:content'
 import { describe, expect, test } from 'vitest'
 import { buildCommands } from '../../src/lib/commands'
-import { site } from '../../src/site'
 
 // Rules the schema can't say on its own, checked against the real content.
 // A failure here names the file to fix.
@@ -26,20 +25,27 @@ describe('jobs', () => {
 })
 
 describe('projects', () => {
-  test('the featured four exist and are four', async () => {
+  test('the homepage has projects on it, each with a blurb for its line', async () => {
     const projects = await getCollection('projects')
-    const ids = projects.map((project) => project.id)
-    expect(site.featuredProjects).toHaveLength(4)
-    expect(new Set(site.featuredProjects).size).toBe(4)
-    for (const id of site.featuredProjects) {
-      expect(ids, `site.featuredProjects lists "${id}"`).toContain(id)
+    const home = projects.filter((project) => project.data.showOnHome)
+    expect(home.length).toBeGreaterThan(0)
+    for (const project of home) {
+      expect(project.data.blurb, project.id).toBeTruthy()
     }
   })
 
-  test('every project links somewhere', async () => {
+  test('a project links somewhere unless it says it has no public code', async () => {
     const projects = await getCollection('projects')
     for (const project of projects) {
-      expect(project.data.github ?? project.data.external, project.id).toBeTruthy()
+      const { github, external, unpublished } = project.data
+      expect(Boolean(github ?? external) || unpublished, project.id).toBe(true)
+    }
+  })
+
+  test('a project with no public code has no link pretending otherwise', async () => {
+    const projects = await getCollection('projects')
+    for (const project of projects.filter((candidate) => candidate.data.unpublished)) {
+      expect(project.data.github ?? project.data.external, project.id).toBeUndefined()
     }
   })
 

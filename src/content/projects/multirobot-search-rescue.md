@@ -1,7 +1,9 @@
 ---
-title: MultiRobot Search and Rescue
+title: "Multi-robot search and rescue"
+blurb: "a ROS2 swarm with YOLOv5 eyes"
+showOnHome: true
 summary: A swarm of ROS2 robots searching a Gazebo world with YOLOv5 eyes, spawned from a config file and planned with Nav2.
-date: 2024-12-04
+date: 2023-12-04
 tech: [C++, ROS2, OpenCV, YOLOv5, GoogleTest]
 github: https://github.com/MayankD409/MultiRobot_Search_and_Rescue
 madeAt: UMD

@@ -58,25 +58,25 @@ const imageUrl = new URL(image, site.url).href
 <link rel="icon" href="/favicon.ico" sizes="32x32" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-<Font cssVariable="--font-geist-sans" preload />
+<Font cssVariable="--font-instrument-sans" preload />
 <Font cssVariable="--font-geist-mono" />
 
 <JsonLd home={Astro.url.pathname === '/'} />
 <Analytics />
 
 <script is:inline define:vars={{ THEME_KEY }}>
-  // Runs before paint, so a light-mode visitor never sees a dark flash.
-  // A stored choice wins, then the OS preference, then dark.
-  let theme = 'dark'
+  // Runs before paint, so a dark-mode visitor never sees a light flash.
+  // A stored choice wins, then the OS preference, then light.
+  let theme = 'light'
   try {
     const stored = localStorage.getItem(THEME_KEY)
     if (stored === 'light' || stored === 'dark') {
       theme = stored
-    } else if (matchMedia('(prefers-color-scheme: light)').matches) {
-      theme = 'light'
+    } else if (matchMedia('(prefers-color-scheme: dark)').matches) {
+      theme = 'dark'
     }
   } catch {
-    // no storage, so no stored choice; dark it is
+    // no storage, so no stored choice; light it is
   }
   document.documentElement.dataset.theme = theme
 </script>

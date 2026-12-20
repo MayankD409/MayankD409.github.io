@@ -1,0 +1,48 @@
+---
+// One block of the ledger: a grey label in the gutter, rows to its right. On a
+// phone the label sits on top instead. `order` is the block's place in the
+// fade-in on first load.
+interface Props {
+  id: string
+  label: string
+  order?: number
+}
+
+const { id, label, order = 0 } = Astro.props
+---
+
+<section class="ledger rise" id={id} aria-labelledby={`${id}-label`} style={`--i: ${order}`}>
+  <h2 class="label" id={`${id}-label`}>{label}</h2>
+  <div class="rows">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .ledger {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    margin-top: 4rem;
+  }
+
+  .label {
+    color: var(--muted);
+    font-size: inherit;
+    font-weight: 400;
+  }
+
+  .rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4375rem;
+    min-width: 0;
+  }
+
+  @media (width < 40rem) {
+    .ledger {
+      grid-template-columns: 1fr;
+      row-gap: 0.625rem;
+      margin-top: 3rem;
+    }
+  }
+</style>

@@ -7,7 +7,7 @@ export const THEME_KEY = 'theme'
 export type Theme = 'dark' | 'light'
 
 export function currentTheme(): Theme {
-  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
 }
 
 export function applyTheme(theme: Theme) {

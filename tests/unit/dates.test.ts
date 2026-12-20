@@ -7,15 +7,15 @@ process.env.TZ = 'America/Chicago'
 
 describe('formatRange', () => {
   test('no end date means still there', () => {
-    expect(formatRange(new Date('2025-10-01'))).toBe('2025 — now')
+    expect(formatRange(new Date('2025-10-01'))).toBe('2025 – now')
   })
 
   test('start and end in the same year collapse to one year', () => {
     expect(formatRange(new Date('2024-05-01'), new Date('2024-12-01'))).toBe('2024')
   })
 
-  test('different years get a dash', () => {
-    expect(formatRange(new Date('2022-05-01'), new Date('2023-07-01'))).toBe('2022 — 2023')
+  test('different years get an en dash', () => {
+    expect(formatRange(new Date('2022-05-01'), new Date('2023-07-01'))).toBe('2022 – 2023')
   })
 
   test('January 1 stays in its own year west of Greenwich', () => {

@@ -1,7 +1,8 @@
 ---
 company: Codelattice Labs
 title: Robotics Software Engineer
-location: Bangalore, IN
+role: "robotics software engineer"
+location: Bengaluru, IN
 url: https://www.codelattice.com/
 start: 2022-05-01
 end: 2023-07-01

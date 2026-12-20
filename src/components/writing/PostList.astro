@@ -1,49 +1,25 @@
 ---
-// Published posts as links. Drafts stay off the page until they're out.
-import SectionHead from '../ui/SectionHead.astro'
+// Published posts on the homepage, newest first. Drafts stay off the page
+// until they're out.
+import Row from '../ui/Row.astro'
+import Section from '../ui/Section.astro'
 import { getPosts } from '../../lib/content'
 import { formatMonthYear, isoDate } from '../../lib/dates'
 
+interface Props {
+  order: number
+}
+
+const { order } = Astro.props
 const posts = await getPosts()
 ---
 
-<section class="section" id="writing">
-  <SectionHead title="Writing" number={3} />
-  <div class="flex flex-col">
-    {
-      posts.map((post) => (
-        <a class="post" href={`/blog/${post.id}`}>
-          <span class="text-[0.97rem] font-medium">{post.data.title}</span>
-          <time class="date" datetime={isoDate(post.data.date)}>
-            {formatMonthYear(post.data.date)}
-          </time>
-        </a>
-      ))
-    }
-  </div>
-  <a class="mt-4 inline-block font-mono text-xs" href="/blog">all posts ↗</a>
-</section>
-
-<style>
-  .post {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
-    padding: 0.9rem 1rem;
-    border-radius: 0.75rem;
-    color: var(--fg);
+<Section id="writing" label="Writing" order={order}>
+  {
+    posts.map((post) => (
+      <Row when={formatMonthYear(post.data.date)} datetime={isoDate(post.data.date)}>
+        <a href={`/blog/${post.id}`}>{post.data.title}</a>
+      </Row>
+    ))
   }
-
-  .post:hover {
-    background: var(--card);
-    color: var(--fg);
-  }
-
-  .date {
-    margin-left: auto;
-    color: var(--faint);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    white-space: nowrap;
-  }
-</style>
+</Section>

@@ -1,0 +1,43 @@
+---
+// The mark: a box drawn the way a depth camera sees one, as points along its
+// edges, plus a few stray points off to the side. Finding boxes in point
+// clouds is the day job. The stray points are flying pixels.
+interface Props {
+  size?: number
+}
+
+const { size = 30 } = Astro.props
+---
+
+<svg
+  class="mark"
+  width={size}
+  height={size}
+  viewBox="0 0 28 28"
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path
+    d="M14 3 L24 8.5 L14 14 L4 8.5 Z M4 8.5 V19.5 L14 25 L24 19.5 V8.5 M14 14 V25"
+    stroke="currentColor"
+    stroke-width="1.5"
+    stroke-linecap="round"
+    stroke-dasharray="0 2.75"></path>
+  <g class="strays" fill="currentColor">
+    <circle cx="26.5" cy="3.5" r="0.8"></circle>
+    <circle cx="1.8" cy="24.5" r="0.8"></circle>
+    <circle cx="20.5" cy="26.8" r="0.8"></circle>
+  </g>
+</svg>
+
+<style>
+  .mark {
+    flex-shrink: 0;
+    color: var(--fg);
+  }
+
+  .strays {
+    color: var(--muted);
+  }
+</style>

@@ -1,7 +1,7 @@
 ---
-title: This Website
-summary: The site you're reading. Astro, one accent colour, and a point cloud that keeps finding boxes.
-date: 2026-08-28
+title: "This website"
+summary: "The site you're reading. Astro, one typeface, two greys, and no accent colour anywhere."
+date: 2026-12-19
 tech: [Astro, TypeScript, Tailwind CSS]
 github: https://github.com/MayankD409/MayankD409.github.io
 external: https://mayankd.me

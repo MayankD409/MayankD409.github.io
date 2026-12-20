@@ -1,6 +1,7 @@
 ---
 company: Contoro Robotics
 title: Robotics Perception Engineer
+role: "perception engineer"
 location: Austin, TX
 url: https://contoro.com/
 start: 2025-07-01

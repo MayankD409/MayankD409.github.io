@@ -34,10 +34,10 @@ export function personJsonLd() {
       name: site.employer.name,
       url: site.employer.url,
     },
-    alumniOf: {
+    alumniOf: site.education.map((school) => ({
       '@type': 'CollegeOrUniversity',
-      name: site.alumniOf,
-    },
+      name: school.school,
+    })),
     knowsAbout: site.knowsAbout,
     sameAs: site.socials.map((social) => social.url),
   }

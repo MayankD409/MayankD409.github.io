@@ -1,36 +1,39 @@
 /* The palette dialog and cmdk's parts. cmdk marks its elements with
-   cmdk-* attributes, which is what the selectors below hang off. */
+   cmdk-* attributes, which is what the selectors below hang off. Same two
+   greys as the page, on a raised card. */
 
 .palette {
-  width: min(560px, calc(100vw - 2rem));
+  width: min(32rem, calc(100vw - 2rem));
   margin: 14vh auto 0;
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 0.875rem;
+  border: 0;
+  border-radius: 0.75rem;
   background: var(--card);
   color: var(--fg);
-  box-shadow: 0 24px 60px rgb(0 0 0 / 45%);
+  font-size: var(--text-sm);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 24px 60px -12px var(--shadow);
   overflow: hidden;
 }
 
 .palette::backdrop {
-  background: rgb(0 0 0 / 50%);
+  background: rgb(0 0 0 / 28%);
 }
 
 .palette [cmdk-input] {
   width: 100%;
-  padding: 1rem 1.125rem;
+  padding: 0.875rem 1rem;
   border: 0;
   border-bottom: 1px solid var(--line);
   background: transparent;
   color: var(--fg);
   font: inherit;
-  font-size: 0.97rem;
   outline: 0;
 }
 
 .palette [cmdk-input]::placeholder {
-  color: var(--faint);
+  color: var(--muted);
 }
 
 .palette [cmdk-list] {
@@ -41,37 +44,32 @@
 }
 
 .palette [cmdk-group-heading] {
-  padding: 0.5rem 0.75rem 0.25rem;
-  color: var(--faint);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  padding: 0.5rem 0.625rem 0.25rem;
+  color: var(--muted);
+  font-size: var(--text-xs);
 }
 
 .palette [cmdk-item] {
   display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  padding: 0.625rem 0.75rem;
-  border-radius: 0.55rem;
-  font-size: 0.9rem;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.375rem;
   cursor: pointer;
 }
 
 .palette [cmdk-item][data-selected='true'] {
-  background: var(--accent-soft);
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--line);
 }
 
 .palette [cmdk-item] .hint {
   margin-left: auto;
-  color: var(--faint);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  color: var(--muted);
+  font-size: var(--text-xs);
 }
 
 .palette [cmdk-empty] {
-  padding: 0.875rem;
-  color: var(--faint);
-  font-size: 0.875rem;
+  padding: 0.875rem 0.625rem;
+  color: var(--muted);
 }

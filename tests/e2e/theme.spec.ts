@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test'
 
-test('dark by default; the toggle flips it and the choice survives a reload', async ({ page }) => {
+test('a dark OS gets dark; the toggle flips it and the choice survives a reload', async ({
+  page,
+}) => {
   await page.goto('/')
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
 

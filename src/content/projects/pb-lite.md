@@ -1,7 +1,7 @@
 ---
-title: Pb-Lite Edge Detection
+title: "Pb-Lite edge detection"
 summary: Probability-of-boundary edges, then the same task with DenseNet and ResNeXt to see what deep learning buys you.
-date: 2024-04-07
+date: 2024-02-06
 tech: [Python, OpenCV, PyTorch]
 github: https://github.com/MayankD409/Pb_lite_Edge_Detection
 madeAt: UMD

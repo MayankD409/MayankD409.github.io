@@ -1,0 +1,71 @@
+---
+// The top of the homepage, in two greys: the words that matter are in the
+// text colour, the rest of the sentence in grey. No bold, no headline. This
+// is the old About section and the old hero in one.
+import { site } from '../../site'
+
+interface Props {
+  order: number
+}
+
+const { order } = Astro.props
+---
+
+<section class="intro rise" id="about" aria-label="About" style={`--i: ${order}`}>
+  <p class="lede">
+    I build the stack that lets robots <em>actually see what they're picking up</em>:
+    <em>cameras, LiDAR, segmentation models</em> and a whole lot of <em>3D geometry</em>. These days
+    that means a fleet of robots unloading trailers and shipping containers at <a
+      href={site.employer.url}
+      target="_blank"
+      rel="noopener noreferrer">{site.employer.name}</a
+    >, in Austin.
+  </p>
+  <p class="more">
+    Before that, a Master's in Robotics at Maryland, where a course on multimodal foundation models
+    is what hooked me on all of this. Off the clock my head is in embodied AI, weekend RAG projects
+    and the markets. I also absolutely love talking football, finance and startups, and life
+    would've been way more exciting if I was already working in one of those (but hey, I'm getting
+    there!).
+  </p>
+</section>
+
+<style>
+  .intro {
+    margin-top: 4.5rem;
+  }
+
+  /* The two-tone sentence: grey by default, the important words in the text
+     colour. em is the right element for that; it just isn't italic here. */
+  .lede {
+    max-width: 34rem;
+    color: var(--muted);
+    font-size: var(--text-lg);
+    line-height: 1.5;
+    letter-spacing: -0.012em;
+    text-wrap: pretty;
+  }
+
+  .lede em,
+  .lede a {
+    color: var(--fg);
+    font-style: normal;
+  }
+
+  .more {
+    max-width: 34rem;
+    margin-top: 1rem;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  @media (width < 40rem) {
+    .intro {
+      margin-top: 3rem;
+    }
+
+    .lede {
+      font-size: 1.125rem;
+    }
+  }
+</style>

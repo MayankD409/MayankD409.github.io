@@ -1,5 +1,7 @@
 ---
-title: VisualOdom Particle Filter
+title: "VisualOdom particle filter"
+blurb: "drone localization without GPS"
+showOnHome: true
 summary: Drone localization with a particle filter over learned visual encoders, closed-loop in Gazebo.
 date: 2024-05-12
 tech: [Python, ROS2, OpenCV, PyTorch, Particle Filter]

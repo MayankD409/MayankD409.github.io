@@ -1,7 +1,9 @@
 ---
-title: Adaptive RL-MPC Lane Changing
+title: "RL-MPC lane changing"
+blurb: "RL picks the moment, MPC drives it"
+showOnHome: true
 summary: RL decides when to change lanes, MPC executes the move. 25% fewer collisions in SUMO traffic.
-date: 2024-04-04
+date: 2024-12-15
 tech: [Python, SUMO, SAC/PPO/TD3, MPC, TraCI]
 github: https://github.com/MayankD409/RL_MPC
 madeAt: UMD

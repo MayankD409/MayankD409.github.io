@@ -1,10 +1,10 @@
 ---
-// The shell every page shares: head, nav, the page, footer, social rail, and
-// the command palette, which is the one React island on the site.
+// The shell every page shares: head, header, the page, footer, and the
+// command palette, which is the one React island on the site. Pages bring
+// their own <main id="main">.
 import Head from '../components/head/Head.astro'
-import Nav from '../components/nav/Nav.astro'
+import Header from '../components/nav/Header.astro'
 import Footer from '../components/Footer.astro'
-import SocialRail from '../components/SocialRail.astro'
 import CommandPalette from '../components/palette/CommandPalette'
 import { buildCommands } from '../lib/commands'
 import '../styles/global.css'
@@ -14,27 +14,43 @@ interface Props {
   description?: string
   type?: 'website' | 'article'
   published?: Date
+  home?: boolean
 }
 
-const { title, description, type, published } = Astro.props
+const { title, description, type, published, home = false } = Astro.props
 const commands = await buildCommands()
 ---
 
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <Head title={title} description={description} type={type} published={published} />
   </head>
-  <body class="min-h-screen bg-bg font-sans text-fg">
+  <body>
     <a class="skip" href="#main">Skip to content</a>
-    <Nav />
-    <slot />
-    <Footer />
-    <SocialRail />
+    <div class="wrap page">
+      <div class="rise" style="--i: 0">
+        <Header home={home} />
+      </div>
+      <slot />
+      <Footer />
+    </div>
     <CommandPalette client:idle commands={commands} />
   </body>
 </html>
 
 <style>
+  .page {
+    padding-top: 7rem;
+    padding-bottom: 5.5rem;
+  }
+
+  @media (width < 40rem) {
+    .page {
+      padding-top: 3rem;
+      padding-bottom: 3.5rem;
+    }
+  }
+
   /* Off screen until it gets keyboard focus. */
   .skip {
     position: absolute;
@@ -42,9 +58,10 @@ const commands = await buildCommands()
     left: -999px;
     z-index: 100;
     padding: 0.5rem 0.875rem;
-    border-radius: 0 0 0.5rem 0;
-    background: var(--accent);
+    border-radius: 0 0 0.375rem 0;
+    background: var(--fg);
     color: var(--bg);
+    text-decoration: none;
   }
 
   .skip:focus {

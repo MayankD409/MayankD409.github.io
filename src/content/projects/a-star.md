@@ -1,7 +1,7 @@
 ---
-title: A* for a Rigid Robot
+title: "A* for a rigid robot"
 summary: A* path planning for a robot with a real footprint, drawn live in Pygame.
-date: 2024-09-02
+date: 2024-03-22
 tech: [Python, Pygame, OpenCV, NumPy]
 github: https://github.com/MayankD409/A_star_algorithm_on_rigid_robot
 madeAt: UMD

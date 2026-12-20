@@ -1,5 +1,5 @@
 ---
-title: Fast Marching Method Planner
+title: "Fast marching planner"
 summary: A Fast Marching Method planner for a TurtleBot3, run in a custom Gazebo world.
 date: 2024-04-06
 tech: [ROS2, Python, Gazebo]

@@ -32,7 +32,7 @@ export async function buildCommands(): Promise<PaletteCommand[]> {
   const labs = await getLabs()
   const projects = await getProjects()
 
-  const sections = site.nav.map((link) => ({
+  const sections = site.sections.map((link) => ({
     group: 'Sections',
     label: link.label,
     action: go(link.href),
@@ -75,13 +75,18 @@ export async function buildCommands(): Promise<PaletteCommand[]> {
     action: go(`/labs/${lab.id}`),
   }))
 
-  const projectCommands = projects.map((project) => ({
-    group: 'Projects',
-    label: project.data.title,
-    hint: project.data.external ? 'site' : 'github',
-    keywords: project.data.tech,
-    action: open(project.data.external ?? project.data.github ?? '/archive'),
-  }))
+  const projectCommands = projects.map((project) => {
+    const { title, tech, github, external } = project.data
+    const href = external ?? github
+    return {
+      group: 'Projects',
+      label: title,
+      hint: external ? 'site' : github ? 'github' : 'archive',
+      keywords: tech,
+      // Work with no public code has nowhere to go but its line in the archive.
+      action: href ? open(href) : go('/archive'),
+    }
+  })
 
   const socials = site.socials.map((social) => ({
     group: 'Socials',

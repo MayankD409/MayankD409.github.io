@@ -1,5 +1,6 @@
 ---
-title: AutoCalib
+title: "AutoCalib"
+showOnHome: false
 summary: Zhang's camera calibration from scratch. Find the checkerboard, solve for the intrinsics, refine.
 date: 2024-02-07
 tech: [Python, OpenCV, NumPy]

@@ -1,15 +1,10 @@
 ---
-// One job. Closed, it's the date, the logo, the role, one line and the stack.
-// Click anywhere on it and the write-up opens underneath. It's a plain
-// <details>, so it works without JavaScript and the browser handles the
-// keyboard and the open/closed state for screen readers.
-//
-// <summary> only allows headings and inline content, which is why the
-// pieces inside it are spans styled as blocks.
+// One job. Closed, it's one line: "Contoro Robotics, perception engineer",
+// and the years. Click it and the write-up from the markdown body opens
+// underneath. It's a plain <details>, so it works without JavaScript and the
+// browser handles the keyboard and the open/closed state for screen readers.
 import type { CollectionEntry } from 'astro:content'
 import { render } from 'astro:content'
-import Chip from '../ui/Chip.astro'
-import CompanyLogo from './CompanyLogo.astro'
 import { formatRange } from '../../lib/dates'
 
 interface Props {
@@ -17,25 +12,20 @@ interface Props {
 }
 
 const { job } = Astro.props
-const { title, company, location, url, start, end, logo, summary, stack } = job.data
+const { company, role, location, url, start, end } = job.data
 const { Content } = await render(job)
-const site = new URL(url).hostname.replace(/^www\./, '')
+const host = new URL(url).hostname.replace(/^www\./, '')
 ---
 
 <details class="job" data-job={job.id}>
-  <summary class="row">
-    <span class="when">{formatRange(start, end)}</span>
-    <span class="main">
-      <CompanyLogo src={logo} />
-      <span class="text">
-        <h3 class="role">{title} <span class="at">@ {company}</span></h3>
-        <span class="summary">{summary}</span>
-        <span class="chips">{stack.map((item) => <Chip>{item}</Chip>)}</span>
-      </span>
-      <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-        <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"></path>
-      </svg>
+  <summary class="line">
+    <span class="what">
+      <span class="company">{company}</span><span class="text-muted">, {role}</span>
     </span>
+    <span class="when">{formatRange(start, end)}</span>
+    <svg class="toggle" width="9" height="9" viewBox="0 0 9 9" aria-hidden="true" focusable="false">
+      <path d="M4.5 0.5 V8.5 M0.5 4.5 H8.5" stroke="currentColor" stroke-width="1.2"></path>
+    </svg>
   </summary>
 
   <div class="more">
@@ -43,21 +33,65 @@ const site = new URL(url).hostname.replace(/^www\./, '')
       <Content />
     </div>
     <p class="where">
-      {location} ·
-      <a href={url} target="_blank" rel="noopener noreferrer">{site} ↗</a>
+      {location} · <a href={url} target="_blank" rel="noopener noreferrer">{host}</a>
     </p>
   </div>
 </details>
 
 <style>
   .job {
-    border-radius: 0.75rem;
     interpolate-size: allow-keywords;
   }
 
-  .job:hover,
-  .job[open] {
-    background: var(--card);
+  .line {
+    display: flex;
+    align-items: baseline;
+    gap: 0.625rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .line::-webkit-details-marker {
+    display: none;
+  }
+
+  .what {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Dotted, not solid: it opens something here rather than going somewhere. */
+  .company {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: var(--underline);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.15s ease;
+  }
+
+  .line:hover .company,
+  .job[open] .company {
+    text-decoration-color: currentColor;
+  }
+
+  .when {
+    flex-shrink: 0;
+    margin-left: 0.625rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .toggle {
+    flex-shrink: 0;
+    align-self: center;
+    color: var(--muted);
+    transition: transform 0.2s ease;
+  }
+
+  .job[open] .toggle {
+    transform: rotate(45deg);
   }
 
   /* Browsers that can animate the open get a short slide; the rest just open. */
@@ -65,8 +99,8 @@ const site = new URL(url).hostname.replace(/^www\./, '')
     block-size: 0;
     overflow: hidden;
     transition:
-      block-size 200ms ease-out,
-      content-visibility 200ms allow-discrete;
+      block-size 0.2s ease-out,
+      content-visibility 0.2s allow-discrete;
   }
 
   .job[open]::details-content {
@@ -74,186 +108,42 @@ const site = new URL(url).hostname.replace(/^www\./, '')
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .job::details-content {
+    .job::details-content,
+    .toggle {
       transition: none;
     }
   }
 
-  .row,
   .more {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.25rem;
-    padding: 1.125rem 1rem;
-  }
-
-  @media (width >= 40rem) {
-    .row,
-    .more {
-      grid-template-columns: 9.5rem 1fr;
-      gap: 1.125rem;
-    }
-
-    .more > * {
-      grid-column: 2;
-    }
-  }
-
-  .row {
-    cursor: pointer;
-    list-style: none;
-  }
-
-  .row::-webkit-details-marker {
-    display: none;
-  }
-
-  .row:focus-visible {
-    border-radius: 0.75rem;
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-
-  .when {
-    padding-top: 0.2rem;
-    color: var(--faint);
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-  }
-
-  .main {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.875rem;
-  }
-
-  .text {
-    display: block;
-    flex: 1;
-    min-width: 0;
-  }
-
-  .role {
-    font-size: 1rem;
-    font-weight: 600;
-  }
-
-  .at {
-    color: var(--accent);
-  }
-
-  .summary {
-    display: block;
-    max-width: 62ch;
-    margin: 0.25rem 0 0.625rem;
+    padding: 0.5rem 0 0.875rem 1.375rem;
     color: var(--muted);
-    font-size: 0.9rem;
   }
 
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.375rem;
-  }
-
-  .chevron {
-    flex-shrink: 0;
-    width: 1rem;
-    height: 1rem;
-    margin-top: 0.25rem;
-    color: var(--faint);
-    transition: transform 200ms ease-out;
-  }
-
-  .job:hover .chevron {
-    color: var(--fg);
-  }
-
-  .job[open] .chevron {
-    transform: rotate(180deg);
-  }
-
-  .more {
-    padding-top: 0;
-  }
-
-  /* Lines up with the role text, past the logo tile. */
-  .body,
-  .where {
-    max-width: 66ch;
-    padding-left: 3.625rem;
-  }
-
-  .body {
-    color: var(--muted);
-    font-size: 0.92rem;
-    line-height: 1.7;
-  }
-
+  /* The write-up's list, drawn as little elbows hanging off the row. */
   .body :global(ul) {
-    padding-left: 1.1rem;
-    list-style: disc;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
   }
 
-  .body :global(li + li) {
-    margin-top: 0.5em;
+  .body :global(li) {
+    position: relative;
+    padding-left: 1.25rem;
   }
 
-  .body :global(li::marker) {
-    color: var(--faint);
+  .body :global(li::before) {
+    content: '';
+    position: absolute;
+    top: 0.1em;
+    left: 0.125rem;
+    width: 0.5rem;
+    height: 0.7em;
+    border-bottom: 1px solid var(--underline);
+    border-left: 1px solid var(--underline);
   }
 
   .where {
     margin-top: 0.75rem;
-    color: var(--faint);
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-  }
-
-  .where a {
-    color: var(--accent-ink);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  /* On a phone the logo, date and chevron share the top line so the text gets
-     the full width instead of a strip beside the logo. */
-  @media (width < 40rem) {
-    .row {
-      grid-template-areas:
-        'logo when chevron'
-        'text text text';
-      grid-template-columns: auto 1fr auto;
-      align-items: center;
-      column-gap: 0.75rem;
-      row-gap: 0.625rem;
-    }
-
-    .main {
-      display: contents;
-    }
-
-    .main > :global(:first-child) {
-      grid-area: logo;
-    }
-
-    .when {
-      grid-area: when;
-      padding-top: 0;
-    }
-
-    .text {
-      grid-area: text;
-    }
-
-    .chevron {
-      grid-area: chevron;
-      margin-top: 0;
-    }
-
-    .body,
-    .where {
-      padding-left: 0;
-    }
+    padding-left: 1.25rem;
   }
 </style>

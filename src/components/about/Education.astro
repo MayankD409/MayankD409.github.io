@@ -1,0 +1,23 @@
+---
+// Where I studied, same facts as the resume.
+import Row from '../ui/Row.astro'
+import Section from '../ui/Section.astro'
+import { site } from '../../site'
+
+interface Props {
+  order: number
+}
+
+const { order } = Astro.props
+---
+
+<Section id="education" label="Studied" order={order}>
+  {
+    site.education.map((school) => (
+      <Row when={school.years}>
+        {/* prettier-ignore */}
+        <span>{school.short}</span><span class="text-muted">, {school.degree}</span>
+      </Row>
+    ))
+  }
+</Section>

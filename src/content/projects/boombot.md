@@ -1,5 +1,5 @@
 ---
-title: Autonomous Differential-Drive Robot
+title: "Differential-drive robot"
 summary: A LiDAR mapping robot built from scratch. Arduino and a Jetson Nano underneath, ROS on top.
 date: 2023-02-04
 tech: [ROS, C++, Embedded C, LiDAR]

@@ -1,8 +1,11 @@
 ---
 // /blog/tags/<tag>. Same slugs the old site used, so old links keep working.
 import Base from '../../../layouts/Base.astro'
-import PostSummary from '../../../components/writing/PostSummary.astro'
+import PageHead from '../../../components/ui/PageHead.astro'
+import Row from '../../../components/ui/Row.astro'
+import Section from '../../../components/ui/Section.astro'
 import { getPosts, getTags } from '../../../lib/content'
+import { formatMonthYear, isoDate } from '../../../lib/dates'
 import { pageTitle } from '../../../lib/seo'
 
 export async function getStaticPaths() {
@@ -10,24 +13,26 @@ export async function getStaticPaths() {
   const posts = await getPosts()
   return tags.map(({ tag, slug }) => ({
     params: { tag: slug },
-    props: { tag, posts: posts.filter((post) => post.data.tags.includes(tag)) },
+    props: { tag, slug, posts: posts.filter((post) => post.data.tags.includes(tag)) },
   }))
 }
 
-const { tag, posts } = Astro.props
+const { tag, slug, posts } = Astro.props
+const count = posts.length === 1 ? 'One post' : `${posts.length} posts`
 ---
 
-<Base title={pageTitle(`#${tag}`)} description={`Posts tagged ${tag}.`}>
-  <main class="wrap py-12" id="main">
-    <a class="font-mono text-xs" href="/blog">← all posts</a>
-    <header class="mt-6 mb-10">
-      <h1 class="text-2xl font-bold tracking-tight md:text-3xl">#{tag}</h1>
-      <p class="mt-3 text-muted">
-        {posts.length === 1 ? 'One post' : `${posts.length} posts`} with this tag.
-      </p>
-    </header>
-    <div class="flex flex-col">
-      {posts.map((post) => <PostSummary post={post} />)}
-    </div>
+<Base title={pageTitle(tag)} description={`Posts tagged ${tag}.`}>
+  <main id="main">
+    <PageHead title={tag}>{count} tagged {tag}. <a href="/blog">All writing</a></PageHead>
+
+    <Section id={`tag-${slug}`} label="Posts" order={2}>
+      {
+        posts.map((post) => (
+          <Row when={formatMonthYear(post.data.date)} datetime={isoDate(post.data.date)}>
+            <a href={`/blog/${post.id}`}>{post.data.title}</a>
+          </Row>
+        ))
+      }
+    </Section>
   </main>
 </Base>

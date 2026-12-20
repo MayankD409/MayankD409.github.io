@@ -1,6 +1,7 @@
 ---
 company: GAMMA Lab, UMD
 title: Research Assistant
+role: "research assistant"
 location: College Park, MD
 url: https://gamma.umd.edu/
 start: 2024-01-01

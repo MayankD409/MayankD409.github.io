@@ -10,7 +10,6 @@
 //           when the first one does, import it here and branch on lab.id
 //           (Astro needs a static import to hydrate a component).
 import type { CollectionEntry } from 'astro:content'
-import Button from '../ui/Button.astro'
 
 interface Props {
   lab: CollectionEntry<'labs'>
@@ -34,9 +33,11 @@ const appUrl = `/labs/${lab.id}/app/`
 
 {
   embed.kind === 'link' && (
-    <Button href={embed.url} external>
-      Open the lab ↗
-    </Button>
+    <p>
+      <a href={embed.url} target="_blank" rel="noopener noreferrer">
+        Open the lab
+      </a>
+    </p>
   )
 }
 
@@ -44,28 +45,30 @@ const appUrl = `/labs/${lab.id}/app/`
   embed.kind === 'bundle' && (
     <div>
       <iframe class="frame" src={appUrl} title={lab.data.title} loading="lazy" allow="camera" />
-      <a class="mt-2 inline-block font-mono text-xs" href={appUrl} target="_blank" rel="noopener">
-        open full screen ↗
-      </a>
+      <p class="full">
+        <a href={appUrl} target="_blank" rel="noopener">
+          Open it full screen
+        </a>
+      </p>
     </div>
   )
 }
 
 <style>
-  .coming {
-    max-width: 68ch;
-    padding: 0.875rem 1rem;
-    border: 1px dashed var(--line);
-    border-radius: 0.625rem;
+  .coming,
+  .full {
     color: var(--muted);
-    font-size: 0.9rem;
   }
 
   .frame {
     width: 100%;
     aspect-ratio: 16 / 10;
-    border: 1px solid var(--line);
-    border-radius: 0.875rem;
+    border-radius: 0.5rem;
     background: var(--card);
+    box-shadow: 0 0 0 1px var(--line);
+  }
+
+  .full {
+    margin-top: 0.5rem;
   }
 </style>

@@ -1,16 +1,25 @@
 ---
-// The labs are why the site exists. Each card is one lab, one honest status,
-// one line on what it is, and the stack in mono.
-import LabCard from './LabCard.astro'
-import SectionHead from '../ui/SectionHead.astro'
+// Live labs, once there are any: one line each, like everything else on the
+// homepage. The homepage leaves this out entirely while none are live.
+import Row from '../ui/Row.astro'
+import Section from '../ui/Section.astro'
 import { getLabs } from '../../lib/content'
 
+interface Props {
+  order: number
+}
+
+const { order } = Astro.props
 const labs = await getLabs()
 ---
 
-<section class="section" id="labs">
-  <SectionHead title="Labs" number={2} />
-  <div class="grid gap-4 md:grid-cols-3">
-    {labs.map((lab) => <LabCard lab={lab} />)}
-  </div>
-</section>
+<Section id="labs" label="Labs" order={order}>
+  {
+    labs.map((lab) => (
+      <Row>
+        {/* prettier-ignore */}
+        <a href={`/labs/${lab.id}`}>{lab.data.title}</a><span class="text-muted">, {lab.data.summary}</span>
+      </Row>
+    ))
+  }
+</Section>

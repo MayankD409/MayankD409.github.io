@@ -1,7 +1,8 @@
 ---
-title: AutoPano
+title: "AutoPano"
+showOnHome: false
 summary: Panorama stitching two ways. The classical pipeline first, then HomographyNet trained supervised and unsupervised.
-date: 2023-05-13
+date: 2024-03-10
 tech: [Python, OpenCV, PyTorch]
 github: https://github.com/MayankD409/AutoPano
 madeAt: UMD

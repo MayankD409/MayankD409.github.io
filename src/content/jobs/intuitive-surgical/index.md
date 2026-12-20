@@ -1,6 +1,7 @@
 ---
 company: Intuitive Surgical
 title: System Software Engineer Co-op
+role: "system software engineer co-op"
 location: Sunnyvale, CA
 url: https://www.intuitive.com/en-us/products-and-services/ion
 start: 2024-05-01

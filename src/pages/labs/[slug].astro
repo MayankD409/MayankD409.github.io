@@ -1,12 +1,10 @@
 ---
-// /labs/<slug>. Title, status, stack, the lab itself (if it runs yet), then
+// /labs/<slug>. Title and what it is, the lab itself (if it runs yet), then
 // the writeup from the markdown body.
 import { render } from 'astro:content'
 import Base from '../../layouts/Base.astro'
 import LabEmbed from '../../components/labs/LabEmbed.astro'
-import Button from '../../components/ui/Button.astro'
-import Chip from '../../components/ui/Chip.astro'
-import Pill from '../../components/ui/Pill.astro'
+import PageHead from '../../components/ui/PageHead.astro'
 import { getLabs } from '../../lib/content'
 import { pageTitle } from '../../lib/seo'
 import '../../styles/prose.css'
@@ -17,44 +15,48 @@ export async function getStaticPaths() {
 }
 
 const { lab } = Astro.props
-const { title, summary, status, stack, repo } = lab.data
+const { title, summary, stack, repo } = lab.data
 const { Content } = await render(lab)
 ---
 
 <Base title={pageTitle(title)} description={summary}>
-  <main class="wrap py-12" id="main">
-    <a class="font-mono text-xs" href="/#labs">← all labs</a>
-
-    <header class="mt-6 mb-8 max-w-[68ch]">
-      <h1 class="flex flex-wrap items-center gap-3 text-2xl font-bold tracking-tight md:text-3xl">
-        {title}
-        <Pill status={status} />
-      </h1>
-      <p class="mt-3 text-lg text-muted">{summary}</p>
-      <ul class="mt-4 flex flex-wrap gap-1.5">
-        {
-          stack.map((item) => (
-            <li>
-              <Chip>{item}</Chip>
-            </li>
-          ))
-        }
-      </ul>
+  <main id="main">
+    <PageHead title={title}>{summary}</PageHead>
+    <p class="meta rise" style="--i: 2">
+      {stack.join(', ')}
       {
         repo && (
-          <div class="mt-5">
-            <Button href={repo} variant="ghost" external>
-              Source on GitHub ↗
-            </Button>
-          </div>
+          <>
+            {' · '}
+            <a href={repo} target="_blank" rel="noopener noreferrer">
+              Source
+            </a>
+          </>
         )
       }
-    </header>
+    </p>
 
-    <LabEmbed lab={lab} />
+    <div class="embed rise" style="--i: 3">
+      <LabEmbed lab={lab} />
+    </div>
 
-    <article class="prose mt-10">
+    <article class="prose rise" style="--i: 4">
       <Content />
     </article>
   </main>
 </Base>
+
+<style>
+  .meta {
+    margin-top: 0.375rem;
+    color: var(--muted);
+  }
+
+  .embed {
+    margin-top: 2.5rem;
+  }
+
+  .prose {
+    margin-top: 2.5rem;
+  }
+</style>

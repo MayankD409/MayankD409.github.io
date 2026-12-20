@@ -1,109 +1,65 @@
 ---
-// /archive. Every project, newest first, in a table. Same page the old site
-// had, kept because people link to it.
+// /archive. Every project, newest first, grouped by year down the gutter.
+// Same page the old site had, kept because people link to it.
 import Base from '../layouts/Base.astro'
+import PageHead from '../components/ui/PageHead.astro'
+import Row from '../components/ui/Row.astro'
+import Section from '../components/ui/Section.astro'
 import { getProjects } from '../lib/content'
 import { year } from '../lib/dates'
 import { pageTitle } from '../lib/seo'
 
 const projects = await getProjects()
+const years = [...new Set(projects.map((project) => year(project.data.date)))]
 ---
 
-<Base title={pageTitle('Archive')} description="Every project, in one table.">
-  <main class="wrap py-12" id="main">
-    <header class="mb-8">
-      <h1 class="text-2xl font-bold tracking-tight md:text-3xl">Archive</h1>
-      <p class="mt-3 text-muted">Everything I've built that has a repo, newest first.</p>
-    </header>
+<Base title={pageTitle('Archive')} description="Every project, newest first.">
+  <main id="main">
+    <PageHead title="Archive">
+      Everything I've built, newest first. Most of it has code you can read; the two that don't are
+      marked.
+    </PageHead>
 
-    <div class="overflow-x-auto">
-      <table>
-        <thead>
-          <tr>
-            <th>Year</th>
-            <th>Title</th>
-            <th class="wide">Made at</th>
-            <th class="wide">Built with</th>
-            <th>Link</th>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            projects.map((project) => {
-              const { title, date, madeAt, tech, github, external } = project.data
+    {
+      years.map((when, index) => (
+        <Section id={`y${when}`} label={String(when)} order={index + 2}>
+          {projects
+            .filter((project) => year(project.data.date) === when)
+            .map((project) => {
+              const { title, summary, tech, github, external, madeAt, unpublished } = project.data
+              const href = external ?? github
               return (
-                <tr>
-                  <td class="font-mono text-xs text-faint">{year(date)}</td>
-                  <td class="title">{title}</td>
-                  <td class="wide text-sm text-muted">{madeAt ?? '—'}</td>
-                  <td class="wide font-mono text-xs text-faint">{tech.join(' · ')}</td>
-                  <td class="links">
-                    {github && (
-                      <a href={github} target="_blank" rel="noopener noreferrer">
-                        github
-                      </a>
-                    )}
-                    {external && (
-                      <a href={external} target="_blank" rel="noopener noreferrer">
-                        site
-                      </a>
-                    )}
-                  </td>
-                </tr>
+                <Row when={madeAt}>
+                  {/* prettier-ignore */}
+                  {href ? <a href={href} target="_blank" rel="noopener noreferrer">{title}</a> : <span>{title}</span>}
+                  <span class="detail">
+                    {summary}
+                    {unpublished && ' No public code.'}
+                  </span>
+                  <span class="detail stack">{tech.join(', ')}</span>
+                </Row>
               )
-            })
-          }
-        </tbody>
-      </table>
-    </div>
+            })}
+        </Section>
+      ))
+    }
   </main>
 </Base>
 
 <style>
-  table {
-    width: 100%;
-    border-collapse: collapse;
+  .detail {
+    display: block;
+    margin-top: 0.125rem;
+    color: var(--muted);
+    text-wrap: pretty;
   }
 
-  th {
-    padding: 0.625rem 0.75rem;
-    border-bottom: 1px solid var(--line);
-    color: var(--faint);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-align: left;
-    text-transform: uppercase;
-    white-space: nowrap;
+  .stack {
+    font-size: var(--text-xs);
   }
 
-  td {
-    padding: 0.8rem 0.75rem;
-    border-bottom: 1px solid var(--line);
-    vertical-align: top;
-  }
-
-  tbody tr:hover {
-    background: var(--card);
-  }
-
-  .title {
-    font-weight: 500;
-  }
-
-  .links {
-    display: flex;
-    gap: 0.75rem;
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    white-space: nowrap;
-  }
-
-  /* Two columns too many for a phone. */
-  @media (width < 48rem) {
-    .wide {
-      display: none;
-    }
+  /* Rows here are a few lines tall, so they need more air between them. */
+  main :global(.rows) {
+    gap: 1.125rem;
   }
 </style>

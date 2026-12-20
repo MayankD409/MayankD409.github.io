@@ -1,38 +1,32 @@
 ---
-// The homepage. One dense page: hero, then every section in the nav order.
+// The homepage: who I am in two paragraphs, then everything else as one
+// ledger, label on the left, one line per thing on the right.
 import Base from '../layouts/Base.astro'
-import Hero from '../components/hero/Hero.astro'
-import Timeline from '../components/experience/Timeline.astro'
+import Intro from '../components/about/Intro.astro'
+import Work from '../components/experience/Work.astro'
 import LabGrid from '../components/labs/LabGrid.astro'
 import Projects from '../components/projects/Projects.astro'
 import PostList from '../components/writing/PostList.astro'
 import Publications from '../components/about/Publications.astro'
-import About from '../components/about/About.astro'
-import { site } from '../site'
+import Education from '../components/about/Education.astro'
+import Elsewhere from '../components/about/Elsewhere.astro'
+import { pageTitle } from '../lib/seo'
 import { getLabs } from '../lib/content'
 
 // No section for labs until one is live.
 const labs = await getLabs()
+const hasLabs = labs.length > 0
 ---
 
-<Base title={`${site.name} · ${site.role}`}>
-  <Hero />
-  <main class="wrap" id="main">
-    <!-- The old site called this section #jobs; links to it still land here. -->
-    <span id="jobs"></span>
-    <Timeline />
-    {labs.length > 0 && <LabGrid />}
-    <Projects />
-    <PostList />
-    <Publications />
-    <About />
+<Base title={pageTitle()} home>
+  <main id="main">
+    <Intro order={1} />
+    <Work order={2} />
+    {hasLabs && <LabGrid order={3} />}
+    <Projects order={3} />
+    <PostList order={4} />
+    <Publications order={5} />
+    <Education order={6} />
+    <Elsewhere order={7} />
   </main>
 </Base>
-
-<style is:global>
-  .section {
-    position: relative;
-    padding: 4.5rem 0;
-    border-top: 1px solid var(--line);
-  }
-</style>

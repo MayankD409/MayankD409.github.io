@@ -36,21 +36,26 @@ export default defineConfig({
   // whitespace handling.
   compressHTML: true,
 
-  // Geist, self-hosted. The woff2 files live in src/assets/fonts; Astro copies
+  // Self-hosted fonts. The woff2 files live in src/assets/fonts; Astro copies
   // them into the build, writes the @font-face rules, and exposes each family
   // as the CSS variable named here. Tailwind picks those up in tokens.css.
+  // Instrument Sans is the whole site; Geist Mono only turns up in code.
   fonts: [
     {
       provider: fontProviders.local(),
-      name: 'Geist',
-      cssVariable: '--font-geist-sans',
+      name: 'Instrument Sans',
+      cssVariable: '--font-instrument-sans',
       fallbacks: ['ui-sans-serif', 'system-ui', 'sans-serif'],
       options: {
         variants: [
-          { src: ['./src/assets/fonts/geist-latin.woff2'], weight: '100 900', style: 'normal' },
           {
-            src: ['./src/assets/fonts/geist-latin-italic.woff2'],
-            weight: '100 900',
+            src: ['./src/assets/fonts/instrument-sans-latin.woff2'],
+            weight: '400 700',
+            style: 'normal',
+          },
+          {
+            src: ['./src/assets/fonts/instrument-sans-latin-italic.woff2'],
+            weight: '400 700',
             style: 'italic',
           },
         ],

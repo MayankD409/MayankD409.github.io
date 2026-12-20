@@ -1,11 +1,29 @@
 @import 'tailwindcss';
 @import './tokens.css';
 
-/* The page column: 1080px wide, centred, with side padding. */
+/* The column: 600px of text, centred, with breathing room on a phone. */
 @utility wrap {
-  max-width: var(--container-wrap);
+  max-width: calc(var(--container-wrap) + 3rem);
   margin-inline: auto;
   padding-inline: 1.5rem;
+}
+
+/* The one bit of motion on the site: blocks fade up in order on first load.
+   Each block sets --i to its place in the queue. */
+@utility rise {
+  animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
 }
 
 /* Element defaults on top of Tailwind's reset. Anything a component needs
@@ -25,6 +43,7 @@
     background: var(--bg);
     color: var(--fg);
     font-family: var(--font-sans);
+    font-size: var(--text-sm);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     transition:
@@ -32,17 +51,29 @@
       color 0.2s ease;
   }
 
+  /* A link is the same colour as the words around it. The underline is what
+     says "link", and it darkens on hover. */
   a {
-    color: var(--accent);
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: var(--underline);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.15s ease;
   }
 
   a:hover {
-    color: var(--accent-hover);
+    text-decoration-color: currentColor;
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--fg);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 3px;
+  }
+
+  ::selection {
+    background: var(--fg);
+    color: var(--bg);
   }
 }

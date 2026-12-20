@@ -1,56 +1,52 @@
 ---
-// /blog. Every published post, newest first, with the tags up top.
+// /blog. Every published post, newest first, grouped by year the same way
+// the homepage groups everything, then the tags.
 import Base from '../../layouts/Base.astro'
-import PostSummary from '../../components/writing/PostSummary.astro'
+import PageHead from '../../components/ui/PageHead.astro'
+import Row from '../../components/ui/Row.astro'
+import Section from '../../components/ui/Section.astro'
 import { getPosts, getTags } from '../../lib/content'
+import { formatMonthYear, isoDate, year } from '../../lib/dates'
 import { pageTitle } from '../../lib/seo'
 
 const posts = await getPosts()
 const tags = await getTags()
+const years = [...new Set(posts.map((post) => year(post.data.date)))]
 ---
 
 <Base
   title={pageTitle('Writing')}
   description="Long-form posts by Mayank Deshpande on robotics, perception, and reinforcement learning."
 >
-  <main class="wrap py-12" id="main">
-    <header class="mb-10">
-      <h1 class="text-2xl font-bold tracking-tight md:text-3xl">Writing</h1>
-      <p class="mt-3 max-w-[60ch] text-muted">
-        Long-form stuff on robotics, perception, and learning.
-      </p>
-      <ul class="mt-5 flex flex-wrap gap-2">
+  <main id="main">
+    <PageHead title="Writing">Long-form stuff on robotics, perception, and learning.</PageHead>
+
+    {
+      years.map((when, index) => (
+        <Section id={`y${when}`} label={String(when)} order={index + 2}>
+          {posts
+            .filter((post) => year(post.data.date) === when)
+            .map((post) => (
+              <Row when={formatMonthYear(post.data.date)} datetime={isoDate(post.data.date)}>
+                <a href={`/blog/${post.id}`}>{post.data.title}</a>
+              </Row>
+            ))}
+        </Section>
+      ))
+    }
+
+    <Section id="tags" label="Tags" order={years.length + 2}>
+      <p>
         {
-          tags.map(({ tag, slug, count }) => (
-            <li>
-              <a class="tag" href={`/blog/tags/${slug}`}>
-                #{tag} <span class="text-faint">{count}</span>
-              </a>
-            </li>
+          tags.map(({ tag, slug, count }, index) => (
+            <>
+              <a href={`/blog/tags/${slug}`}>{tag}</a>
+              <span class="text-muted"> {count}</span>
+              {index < tags.length - 1 && <span class="text-muted">, </span>}
+            </>
           ))
         }
-      </ul>
-    </header>
-
-    <div class="flex flex-col">
-      {posts.map((post) => <PostSummary post={post} />)}
-    </div>
+      </p>
+    </Section>
   </main>
 </Base>
-
-<style>
-  .tag {
-    display: inline-block;
-    padding: 0.25rem 0.7rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-  }
-
-  .tag:hover {
-    border-color: var(--faint);
-    color: var(--fg);
-  }
-</style>

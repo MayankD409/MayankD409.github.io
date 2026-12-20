@@ -1,0 +1,41 @@
+---
+// One line of the ledger: what it is on the left, when on the right. Pass
+// `datetime` and the date becomes a real <time>. Anything in the "aside" slot
+// hangs off the row, like a project's hover preview.
+interface Props {
+  when?: string
+  datetime?: string
+  class?: string
+}
+
+const { when, datetime, class: className } = Astro.props
+const When = datetime ? 'time' : 'span'
+---
+
+<div class:list={['row', className]}>
+  <span class="what"><slot /></span>
+  {/* prettier-ignore */}
+  {when && <When class="when" datetime={datetime}>{when}</When>}
+  <slot name="aside" />
+</div>
+
+<style>
+  .row {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .what {
+    min-width: 0;
+  }
+
+  .when {
+    flex-shrink: 0;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+</style>

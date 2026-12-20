@@ -19,14 +19,14 @@ export function year(date: Date): number {
   return date.getUTCFullYear()
 }
 
-// "2025 — now", "2024", "2022 — 2023". No end date means still there.
+// "2025 – now", "2024", "2022 – 2023". No end date means still there.
 export function formatRange(start: Date, end?: Date): string {
   const from = year(start)
   if (!end) {
-    return `${from} — now`
+    return `${from} – now`
   }
   const to = year(end)
-  return from === to ? String(from) : `${from} — ${to}`
+  return from === to ? String(from) : `${from} – ${to}`
 }
 
 // "Oct 2024"

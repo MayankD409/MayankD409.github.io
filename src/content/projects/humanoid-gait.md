@@ -1,5 +1,7 @@
 ---
-title: Humanoid Gait via Imitation Learning
+title: "Humanoid gait"
+blurb: "walking learned from motion capture"
+showOnHome: true
 summary: Taught a simulated humanoid to walk from retargeted Human3.6M motion capture. PPO with imitation rewards, in PyBullet.
 date: 2025-04-11
 tech: [Python, PyBullet, PPO, Imitation Learning, Stable-Baselines3]

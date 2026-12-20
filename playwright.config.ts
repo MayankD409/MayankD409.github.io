@@ -11,6 +11,10 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:4321',
     colorScheme: 'dark',
+    // The page fades in on load. Tests click and hover things, and a row that
+    // is still sliding up can slip out from under the pointer, so they run
+    // with motion off. motion.spec.ts checks the fade itself.
+    contextOptions: { reducedMotion: 'reduce' },
     trace: 'retain-on-failure',
   },
   webServer: {

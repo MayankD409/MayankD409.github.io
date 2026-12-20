@@ -1,31 +1,30 @@
 // Everything about the site that isn't content: who it's about, where it lives,
-// what's in the nav and footer, the search-console and analytics ids. One
-// object so there is one place to change any of it.
+// the homepage sections the palette jumps to, the search-console and
+// analytics ids. One object so there is one place to change any of it.
 
 export const site = {
   name: 'Mayank Deshpande',
   url: 'https://mayankd.me',
   description:
     'Mayank Deshpande is a robotics perception engineer at Contoro Robotics in Austin: cameras, LiDAR, segmentation models, and a lot of 3D geometry. Projects and writing.',
+  // The job title as structured data wants it, and as the header says it.
   role: 'Robotics Perception Engineer',
+  roleLine: 'Robotics perception engineer',
   employer: { name: 'Contoro Robotics', url: 'https://contoro.com/' },
   location: 'Austin, TX',
-  alumniOf: 'University of Maryland, College Park',
   email: 'deshpandemayank5@gmail.com',
   twitter: '@Mayank_D04',
   resume: '/resume.pdf',
 
-  // Anchors on the homepage. Written as /#id so they work from any page.
-  nav: [
-    { label: 'Experience', href: '/#experience' },
+  // Homepage sections, for the palette. Written as /#id so they work from
+  // any page.
+  sections: [
+    { label: 'Work', href: '/#experience' },
     { label: 'Projects', href: '/#projects' },
     { label: 'Writing', href: '/#writing' },
     { label: 'About', href: '/#about' },
+    { label: 'Contact', href: '/#contact' },
   ],
-
-  // The four cards at the top of Projects, in this order. Ids are file names in
-  // src/content/projects. Everything else goes in the list under the cards.
-  featuredProjects: ['humanoid-gait', 'visualodom-particle-filter', 'sfm', 'rl-mpc'],
 
   publications: [
     {
@@ -37,11 +36,27 @@ export const site = {
     },
   ],
 
+  // Newest first. Same facts as the resume.
+  education: [
+    {
+      school: 'University of Maryland, College Park',
+      short: 'University of Maryland',
+      degree: 'M.Eng. in Robotics',
+      years: '2023 – 2025',
+    },
+    {
+      school: 'Ramdeobaba College of Engineering and Management',
+      short: 'Ramdeobaba College',
+      degree: 'B.E. in Mechanical Engineering',
+      years: '2019 – 2023',
+    },
+  ],
+
   socials: [
-    { name: 'GitHub', url: 'https://github.com/MayankD409' },
-    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/msdeshpande04/' },
-    { name: 'X', url: 'https://x.com/Mayank_D04' },
-    { name: 'Medium', url: 'https://medium.com/@deshpandemayank5' },
+    { name: 'GitHub', handle: '@MayankD409', url: 'https://github.com/MayankD409' },
+    { name: 'LinkedIn', handle: 'msdeshpande04', url: 'https://www.linkedin.com/in/msdeshpande04/' },
+    { name: 'X', handle: '@Mayank_D04', url: 'https://x.com/Mayank_D04' },
+    { name: 'Medium', handle: '@deshpandemayank5', url: 'https://medium.com/@deshpandemayank5' },
   ],
 
   // For the meta tags and the structured data. Same facts the old site sent.

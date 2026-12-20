@@ -4,7 +4,14 @@ import { expect, test } from '@playwright/test'
 // axe on every kind of page, in both themes. This is the contrast check the
 // plan asks for on every colour pair, run by a machine instead of by eye.
 
-const pages = ['/', '/blog', '/blog/multi-agent-rl-traffic-management', '/archive', '/nope']
+const pages = [
+  '/',
+  '/blog',
+  '/blog/multi-agent-rl-traffic-management',
+  '/blog/tags/ai',
+  '/archive',
+  '/nope',
+]
 
 for (const path of pages) {
   for (const theme of ['dark', 'light']) {

@@ -1,5 +1,5 @@
 ---
-title: Path Planning for a Point Robot
+title: "Path planning for a point robot"
 summary: Dijkstra, Bi-RRT and Bi-RRT* side by side, animated in Pygame.
 date: 2024-03-05
 tech: [Python, Pygame, OpenCV, NumPy]
