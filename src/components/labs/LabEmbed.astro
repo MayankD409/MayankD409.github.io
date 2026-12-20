@@ -27,16 +27,15 @@ const appUrl = `/labs/${lab.id}/app/`
 
 {
   embed.kind === 'none' && (
-    <p class="coming">Nothing to run yet. The writeup below says what's coming.</p>
+    <p class="coming">Nothing to run yet. The writeup below says what’s coming.</p>
   )
 }
 
 {
   embed.kind === 'link' && (
     <p>
-      <a href={embed.url} target="_blank" rel="noopener noreferrer">
-        Open the lab
-      </a>
+      {/* prettier-ignore */}
+      <a href={embed.url} target="_blank" rel="noopener noreferrer">Open the lab</a>
     </p>
   )
 }
@@ -46,9 +45,8 @@ const appUrl = `/labs/${lab.id}/app/`
     <div>
       <iframe class="frame" src={appUrl} title={lab.data.title} loading="lazy" allow="camera" />
       <p class="full">
-        <a href={appUrl} target="_blank" rel="noopener">
-          Open it full screen
-        </a>
+        {/* prettier-ignore */}
+        <a href={appUrl} target="_blank" rel="noopener">Open it full screen</a>
       </p>
     </div>
   )

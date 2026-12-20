@@ -52,7 +52,7 @@ const { order } = Astro.props
       await navigator.clipboard.writeText(link.textContent?.trim() ?? '')
       say('copied')
     } catch {
-      say("couldn't copy, sorry")
+      say("couldn’t copy, sorry")
     }
   })
 </script>

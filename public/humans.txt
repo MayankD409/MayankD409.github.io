@@ -9,6 +9,6 @@ X: @Mayank_D04
 
 /* TECHNOLOGY */
 Built with: Astro, TypeScript, Tailwind CSS
-Type: Geist, Geist Mono
+Type: Instrument Sans, Geist Mono for code
 Hosting: GitHub Pages
-Last updated: 2026-08
+Last updated: 2026-12
