@@ -45,4 +45,11 @@ const { id, label, order = 0 } = Astro.props
       margin-top: 3rem;
     }
   }
+
+  /* Paper needs less air than a screen. */
+  @media print {
+    .ledger {
+      margin-top: 2rem;
+    }
+  }
 </style>

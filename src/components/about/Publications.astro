@@ -18,7 +18,7 @@ const label = site.publications.length === 1 ? 'Paper' : 'Papers'
     site.publications.map((paper) => (
       <Row when={String(paper.year)}>
         {/* prettier-ignore */}
-        <a href={paper.url} target="_blank" rel="noopener noreferrer">{paper.title}</a><span class="text-muted">, {paper.venue}</span>
+        <a class="print-address" href={paper.url} target="_blank" rel="noopener noreferrer">{paper.title}</a><span class="text-muted">, {paper.venue}</span>
       </Row>
     ))
   }

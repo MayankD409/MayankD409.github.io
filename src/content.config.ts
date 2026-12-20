@@ -74,13 +74,17 @@ const projects = defineCollection({
 
 const posts = defineCollection({
   loader: glob({ pattern: '*/index.{md,mdx}', base: './src/content/posts' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string().max(200),
-    date: z.coerce.date(),
-    tags: z.array(z.string()).default([]),
-    draft: z.boolean().default(false),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string().max(200),
+      date: z.coerce.date(),
+      tags: z.array(z.string()).default([]),
+      draft: z.boolean().default(false),
+      // The figure that floats beside the post's line in lists, like a
+      // project's cover. Usually one of the post's own images.
+      cover: image().optional(),
+    }),
 })
 
 // How a lab shows up on its page. The site never imports lab code; it knows a

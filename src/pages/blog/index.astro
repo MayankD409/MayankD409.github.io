@@ -3,10 +3,10 @@
 // the homepage groups everything, then the tags.
 import Base from '../../layouts/Base.astro'
 import PageHead from '../../components/ui/PageHead.astro'
-import Row from '../../components/ui/Row.astro'
+import PostRow from '../../components/writing/PostRow.astro'
 import Section from '../../components/ui/Section.astro'
 import { getPosts, getTags } from '../../lib/content'
-import { formatMonthYear, isoDate, year } from '../../lib/dates'
+import { year } from '../../lib/dates'
 import { pageTitle } from '../../lib/seo'
 
 const posts = await getPosts()
@@ -27,9 +27,7 @@ const years = [...new Set(posts.map((post) => year(post.data.date)))]
           {posts
             .filter((post) => year(post.data.date) === when)
             .map((post) => (
-              <Row when={formatMonthYear(post.data.date)} datetime={isoDate(post.data.date)}>
-                <a href={`/blog/${post.id}`}>{post.data.title}</a>
-              </Row>
+              <PostRow post={post} />
             ))}
         </Section>
       ))

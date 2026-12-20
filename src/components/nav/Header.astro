@@ -12,6 +12,8 @@ interface Props {
 
 const { home = false } = Astro.props
 const NameTag = home ? 'h1' : 'p'
+const host = new URL(site.url).host
+const github = site.socials.find((social) => social.name === 'GitHub')?.url.replace('https://', '')
 ---
 
 <header class="site-header">
@@ -22,6 +24,11 @@ const NameTag = home ? 'h1' : 'p'
       <p class="role">{site.roleLine}</p>
     </div>
   </div>
+
+  <!-- Only on paper, where the buttons below mean nothing. -->
+  <p class="contact">
+    {site.email} · {host} · {github}
+  </p>
 
   <nav class="actions" aria-label="Site">
     <a class="resume" href={site.resume} target="_blank" rel="noopener noreferrer">Resume</a>
@@ -179,6 +186,21 @@ const NameTag = home ? 'h1' : 'p'
 
   .keys {
     font-family: inherit;
+  }
+
+  .contact {
+    display: none;
+    color: var(--muted);
+  }
+
+  @media print {
+    .actions {
+      display: none;
+    }
+
+    .contact {
+      display: block;
+    }
   }
 
   /* A phone has no ⌘, so it gets a word instead. */

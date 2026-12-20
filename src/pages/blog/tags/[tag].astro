@@ -2,10 +2,9 @@
 // /blog/tags/<tag>. Same slugs the old site used, so old links keep working.
 import Base from '../../../layouts/Base.astro'
 import PageHead from '../../../components/ui/PageHead.astro'
-import Row from '../../../components/ui/Row.astro'
+import PostRow from '../../../components/writing/PostRow.astro'
 import Section from '../../../components/ui/Section.astro'
 import { getPosts, getTags } from '../../../lib/content'
-import { formatMonthYear, isoDate } from '../../../lib/dates'
 import { pageTitle } from '../../../lib/seo'
 
 export async function getStaticPaths() {
@@ -26,13 +25,7 @@ const count = posts.length === 1 ? 'One post' : `${posts.length} posts`
     <PageHead title={tag}>{count} tagged {tag}. <a href="/blog">All writing</a></PageHead>
 
     <Section id={`tag-${slug}`} label="Posts" order={2}>
-      {
-        posts.map((post) => (
-          <Row when={formatMonthYear(post.data.date)} datetime={isoDate(post.data.date)}>
-            <a href={`/blog/${post.id}`}>{post.data.title}</a>
-          </Row>
-        ))
-      }
+      {posts.map((post) => <PostRow post={post} />)}
     </Section>
   </main>
 </Base>

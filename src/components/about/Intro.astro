@@ -59,6 +59,12 @@ const { order } = Astro.props
     text-wrap: pretty;
   }
 
+  @media print {
+    .intro {
+      margin-top: 2rem;
+    }
+  }
+
   @media (width < 40rem) {
     .intro {
       margin-top: 3rem;

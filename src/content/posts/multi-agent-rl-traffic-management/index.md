@@ -3,6 +3,7 @@ title: 'Multi-Agent RL Approach to Traffic Management'
 description: 'Traffic lights and cars that learn together: what multi-agent RL brings to traffic control, and how MA2C, MAPPO and MADDPG go about it.'
 date: '2024-10-15'
 draft: false
+cover: ./images/multi-agent-system.png
 tags:
   - Reinforcement Learning
   - Traffic Management

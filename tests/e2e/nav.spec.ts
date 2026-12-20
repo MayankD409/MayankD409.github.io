@@ -65,6 +65,17 @@ test('a project shows its cover when you hover it on a wide screen', async ({ pa
   await expect.poll(() => preview.evaluate((el) => getComputedStyle(el).opacity)).toBe('1')
 })
 
+test('a post shows its figure when you hover it on a wide screen', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'no hover on a phone, so no preview either')
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/')
+  const row = page.locator('#writing .post', { hasText: 'Traffic Management' })
+  const preview = row.locator('.preview')
+  await expect.poll(() => preview.evaluate((el) => getComputedStyle(el).opacity)).toBe('0')
+  await row.getByRole('link').hover()
+  await expect.poll(() => preview.evaluate((el) => getComputedStyle(el).opacity)).toBe('1')
+})
+
 test('the project list ends in a link to every project', async ({ page }) => {
   await page.goto('/')
   await page.locator('#projects').getByRole('link', { name: /^All \d+ projects$/ }).click()

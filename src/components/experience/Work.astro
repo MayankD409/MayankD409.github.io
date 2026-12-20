@@ -18,3 +18,22 @@ const jobs = await getJobs()
 <Section id="experience" label="Work" order={order}>
   {jobs.map((job) => <JobRow job={job} />)}
 </Section>
+
+<script>
+  // Printing opens every job, then puts each one back the way it was.
+  const jobs = [...document.querySelectorAll<HTMLDetailsElement>('details.job')]
+  let wasOpen: boolean[] = []
+
+  addEventListener('beforeprint', () => {
+    wasOpen = jobs.map((job) => job.open)
+    for (const job of jobs) {
+      job.open = true
+    }
+  })
+
+  addEventListener('afterprint', () => {
+    jobs.forEach((job, index) => {
+      job.open = wasOpen[index] ?? false
+    })
+  })
+</script>

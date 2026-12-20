@@ -1,10 +1,9 @@
 ---
 // Published posts on the homepage, newest first. Drafts stay off the page
 // until they're out.
-import Row from '../ui/Row.astro'
+import PostRow from './PostRow.astro'
 import Section from '../ui/Section.astro'
 import { getPosts } from '../../lib/content'
-import { formatMonthYear, isoDate } from '../../lib/dates'
 
 interface Props {
   order: number
@@ -15,11 +14,5 @@ const posts = await getPosts()
 ---
 
 <Section id="writing" label="Writing" order={order}>
-  {
-    posts.map((post) => (
-      <Row when={formatMonthYear(post.data.date)} datetime={isoDate(post.data.date)}>
-        <a href={`/blog/${post.id}`}>{post.data.title}</a>
-      </Row>
-    ))
-  }
+  {posts.map((post) => <PostRow post={post} />)}
 </Section>

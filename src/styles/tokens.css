@@ -34,6 +34,21 @@
   color-scheme: dark;
 }
 
+/* Paper is white whatever the screen was. The grey goes a little darker so
+   it survives a laser printer. */
+@media print {
+  :root,
+  [data-theme='dark'] {
+    --bg: #ffffff;
+    --fg: #000000;
+    --muted: #55554f;
+    --line: #d9d9d3;
+    --underline: #b3b3ab;
+
+    color-scheme: light;
+  }
+}
+
 /* Hand the tokens to Tailwind. `inline` matters: it makes bg-card compile to
    background: var(--card), which resolves where it's used, so flipping
    data-theme on <html> re-themes everything with no dark: prefixes anywhere.

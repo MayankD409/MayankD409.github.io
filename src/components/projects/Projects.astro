@@ -24,4 +24,10 @@ const all = await getProjects()
     margin-top: 0.25rem;
     color: var(--muted);
   }
+
+  @media print {
+    .archive {
+      display: none;
+    }
+  }
 </style>

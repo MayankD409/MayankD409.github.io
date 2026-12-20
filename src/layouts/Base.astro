@@ -51,6 +51,13 @@ const commands = await buildCommands()
     }
   }
 
+  @media print {
+    .page {
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+  }
+
   /* Off screen until it gets keyboard focus. */
   .skip {
     position: absolute;

@@ -162,4 +162,17 @@ const host = new URL(url).hostname.replace(/^www\./, '')
     margin-top: 0.75rem;
     padding-left: 1.25rem;
   }
+
+  /* On paper every write-up is open. Browsers without ::details-content get
+     the same from the beforeprint handler in Work.astro. */
+  @media print {
+    .job::details-content {
+      block-size: auto;
+      content-visibility: visible;
+    }
+
+    .toggle {
+      display: none;
+    }
+  }
 </style>

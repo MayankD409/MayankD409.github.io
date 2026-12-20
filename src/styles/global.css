@@ -77,3 +77,41 @@
     color: var(--bg);
   }
 }
+
+/* Printed (or saved as a PDF), the homepage is a résumé: contact details up
+   top, every job's write-up open, and nothing that only makes sense on a
+   screen. Links stay clickable in a PDF; on paper, the header's line says
+   where to find the rest. */
+@media print {
+  @page {
+    margin: 14mm 16mm;
+  }
+
+  html {
+    font-size: 13px;
+  }
+
+  /* No fading in, and no theme fade either: paper gets the final colours. */
+  .rise {
+    animation: none;
+  }
+
+  body {
+    transition: none;
+  }
+
+  /* A line or a bullet never splits across pages; a job can. */
+  .row,
+  li {
+    break-inside: avoid;
+  }
+
+  /* The one address worth printing: the paper's, which its title doesn't give
+     away. */
+  .print-address::after {
+    content: ' ' attr(href);
+    color: var(--muted);
+    font-size: 0.85em;
+    word-break: break-all;
+  }
+}
