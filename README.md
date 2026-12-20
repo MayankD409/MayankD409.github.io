@@ -18,8 +18,9 @@ by hand against `npm run preview`:
     npx lighthouse http://localhost:4321/ --preset=desktop --view  # desktop
 
 Without Chrome installed, point `CHROME_PATH` at Playwright's Chromium first.
-Numbers on 2026-08-28: mobile 96 / 100 / 100 / 100, desktop 100 / 100 / 100 / 100
-(performance, accessibility, best practices, SEO).
+Numbers on 2026-12-20: mobile 93 / 100 / 100 / 100, desktop 100 / 100 / 100 / 100
+(performance, accessibility, best practices, SEO). On mobile the gap is the
+web font arriving over simulated slow 4G; the page itself does no work.
 
 Where things live and why: `docs/architecture.md`. The plan behind the rebuild:
 `docs/redesign-plan.html`. Labs live in their own repos; this one only knows

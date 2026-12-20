@@ -1,7 +1,7 @@
 # How the new site is put together
 
 Companion to `redesign-plan.html` (the why and the phases) and `REDESIGN.md` (the
-tokens). This one is about code: where things live, what talks to what, and the
+first spec). This one is about code: where things live, what talks to what, and the
 rules that keep it that way. It should change whenever the code changes shape.
 
 Written 2026-08-28, before the first line of Astro.
@@ -22,7 +22,20 @@ depends on a version, but a few things follow from being on 7:
 
 Two Astro 7 defaults worth knowing because they bite silently: the compiler no
 longer forgives unclosed tags, and it strips whitespace between inline elements
-unless `compressHTML: true` is set. We set it.
+unless `compressHTML: true` is set. We set it. The flip side: a line break inside
+a link is a space inside the link, underline and all, so links whose text sits
+right before a comma are written on one line.
+
+### December 2026: the look changed
+
+The blue-black developer template (Geist, an accent colour, cards, chips, numbered
+sections, a social rail, a point-cloud hero) is gone. It read like everyone else's
+engineer site. The site now takes after product designers' sites: one 600px
+column, Instrument Sans, two greys and no accent, and every section laid out as a
+ledger, a grey label in the gutter and one line per thing. The four directions it
+was picked from, and the eleven portfolios they came out of, are on the design
+canvas: https://claude.ai/artifact/3pe8BiKoXjiFMQBgxh8AJt. The architecture below
+didn't change shape; the components and the tokens did.
 
 ## 1. The shape of the repo
 
@@ -40,44 +53,42 @@ unless `compressHTML: true` is set. We set it.
 │
 ├── public/                     copied to the site root untouched
 │   ├── CNAME                   mayankd.me. The build has to emit this. Test checks it.
-│   ├── resume.pdf              same path as before, linked from nav, palette, footer
-│   ├── og.png, robots.txt, humans.txt, favicons
+│   ├── resume.pdf              same path as before, linked from the header and palette
+│   ├── og.png                  the share card; scripts/og.mjs renders it
+│   ├── robots.txt, humans.txt, favicons
 │   └── labs/                   gitignored. Lab bundles get unpacked here at build time.
 │
 ├── src/
 │   ├── site.ts                 one object: name, role, employer, email, socials,
-│   │                           nav links, the four featured projects, the ids
+│   │                           education, the paper, the palette's sections, the ids
 │   ├── content.config.ts       the four collection schemas
 │   ├── content/                markdown a human edits. No code.
 │   │   ├── jobs/<company>/index.md + logo.png
 │   │   ├── projects/*.md       + covers/
 │   │   ├── posts/<slug>/index.md or .mdx   + images/
 │   │   └── labs/*.md           the site-side card for each lab (see §3)
-│   ├── assets/fonts/           Geist and Geist Mono, variable woff2, vendored
+│   ├── assets/fonts/           Instrument Sans (and Geist Mono, for code), vendored
 │   ├── styles/
 │   │   ├── tokens.css          the only file allowed to contain a hex colour
 │   │   ├── global.css          tailwind + tokens + base element styles
 │   │   └── prose.css           long-form text: posts and lab writeups
 │   ├── layouts/
-│   │   ├── Base.astro          <html> to </html>: head, nav, footer, rail, palette
+│   │   ├── Base.astro          <html> to </html>: head, header, footer, palette
 │   │   └── Post.astro          Base plus a header and a prose column
 │   ├── components/             one folder per section of the page
 │   │   ├── head/               Head.astro, JsonLd.astro, Analytics.astro
-│   │   ├── nav/                Nav.astro, ThemeToggle.astro, active-section.ts
-│   │   ├── hero/               Hero.astro, PointCloud.astro, point-cloud.ts
-│   │   ├── experience/         Timeline.astro, JobRow.astro, CompanyLogo.astro
-│   │   ├── labs/               LabGrid.astro, LabCard.astro, LabEmbed.astro
-│   │   ├── projects/           Projects.astro, ProjectCard.astro, ProjectRow.astro
-│   │   ├── writing/            PostList.astro, PostSummary.astro
-│   │   ├── about/              About.astro, Publications.astro
+│   │   ├── nav/                Header.astro, Mark.astro, ThemeToggle.astro
+│   │   ├── about/              Intro, Publications, Education, Elsewhere
+│   │   ├── experience/         Work.astro, JobRow.astro
+│   │   ├── projects/           Projects.astro, ProjectRow.astro (the hover preview)
+│   │   ├── writing/            PostList.astro
+│   │   ├── labs/               LabGrid.astro, LabEmbed.astro
 │   │   ├── palette/            CommandPalette.tsx, palette.css   (the one React island)
-│   │   ├── ui/                 Card, Chip, Pill, SectionHead, Button
-│   │   ├── icons/              four inline SVGs
-│   │   ├── SocialRail.astro
+│   │   ├── ui/                 Section, Row, PageHead: the ledger every page uses
 │   │   └── Footer.astro
 │   ├── lib/                    plain TypeScript with unit tests
-│   │   ├── content.ts          getJobs(), getProjects(), getFeaturedProjects(),
-│   │   │                       getHomeProjects(), getPosts(), getTags(), getLabs()
+│   │   ├── content.ts          getJobs(), getProjects(), getHomeProjects(),
+│   │   │                       getPosts(), getTags(), getLabs()
 │   │   ├── commands.ts         buildCommands(): everything the palette can do
 │   │   ├── dates.ts            formatRange(), formatMonthYear(), formatLongDate(), isoDate()
 │   │   ├── slugs.ts            tagSlug()
@@ -95,10 +106,11 @@ unless `compressHTML: true` is set. We set it.
 │   ├── unit/                   vitest, for src/lib
 │   ├── content/                vitest, rules every entry has to pass
 │   ├── build/                  vitest, reads dist/ after a build: routes, redirects, metas
-│   ├── e2e/                    playwright: theme, palette, nav, 360px, axe
+│   ├── e2e/                    playwright: theme, palette, nav, motion, 360px, axe
 │   └── setup/                  puts the synced content where vitest can see it
 ├── scripts/
 │   ├── favicons.mjs            renders favicon.svg into the .ico and apple-touch png
+│   ├── og.mjs                  renders the share card from the mark, font and tokens
 │   ├── serve-dist.mjs          serves dist/ the way GitHub Pages does, for the tests
 │   └── slop-check.sh           grep for words that have no business here
 └── docs/                       this folder
@@ -131,16 +143,18 @@ location: Austin, TX
 url: https://contoro.com/
 start: 2025-07-01
 end:                      # missing means "now"
+role: perception engineer # how the homepage line says it
 logo: ./logo.png          # sits next to index.md, validated to exist
 summary: Sole perception engineer for a fleet of autonomous robots ...
 stack: [PyTorch, Detectron2, Point Clouds, Calibration, TensorRT, C++, ROS]
 ```
 
-The body is a short list of points, in site voice; the summary is the
-headline, in more technical terms. On the homepage each job is a
-`<details>`: closed, it shows the logo, `summary` and `stack`; click it and the
-body opens underneath. No JavaScript involved. `start`/`end` replace the old `date` + `range: 'July 2025 - Present'`
-pair, so the "2025 — now" label is derived and can't drift from the sort order.
+The body is a short list of points, in site voice; the summary is the role in
+more technical terms, for llms.txt. On the homepage each job is a `<details>`:
+closed, it's one line, the logo, "Contoro Robotics, perception engineer" and the
+years; click it and the body opens underneath. No JavaScript involved.
+`start`/`end` replace the old `date` + `range: 'July 2025 - Present'` pair, so
+the "2025 – now" label is derived and can't drift from the sort order.
 
 **projects** — one file per project. This replaces both `featured/` and
 `projects/`, which held the same eight projects twice with `showInProjects: false`
@@ -148,19 +162,26 @@ as the dedupe. One collection, one file each.
 
 ```yaml
 title: Structure from Motion
-summary: The classic pipeline, written from scratch ...   # one line, site voice
-date: 2024-05-11
+blurb: the classic pipeline, from scratch    # after the title on the homepage
+summary: The classic pipeline, written from scratch ...   # one sentence, site voice
+date: 2024-03-15
 tech: [Python, OpenCV, Open3D]
 github: https://github.com/MayankD409/Structure-From-Motion
 external:                 # optional
+unpublished: false        # true for work with no public code; then no link is fine
 madeAt: UMD               # optional
 showOnHome: true          # false keeps it archive-only
 cover: ./covers/sfm.png   # optional, validated to exist
 ```
 
-Which four are featured is a list in `site.ts`, in display order. A test checks
-that all four exist. Doing it as a number in each file would let two files claim
-the same slot; a list can't.
+The homepage shows the `showOnHome` projects newest first, one line each:
+"Structure from Motion, the classic pipeline, from scratch", and the year. The
+schema refuses a homepage project without a blurb, and a title and blurb that
+together run past one line (62 characters). A project needs a link unless it says
+`unpublished: true`, which is how the two resume-only projects get in honestly.
+The cover isn't on the page until you hover the row on a wide screen; then it
+floats in the margin at its own shape, never cropped, since half the covers are
+figures with text in them.
 
 **posts** — one folder per post, `index.md` or `index.mdx`, images alongside. The
 URL is `/blog/<folder name>`, full stop. The old frontmatter carried a `slug` field
@@ -276,19 +297,19 @@ on the homepage shift by one at that point too.
 ## 4. Styling and theming
 
 Tailwind v4, but used in a specific way. The raw values are plain CSS variables in
-`tokens.css`, dark on `:root`, light under `[data-theme="light"]`. Then:
+`tokens.css`, light on `:root`, dark under `[data-theme="dark"]`. There are only
+two colours that carry meaning, the text and the grey; the rest are the page, a
+hairline, a link underline, a raised card and its shadow. No accent at all. Then:
 
 ```css
 @theme inline {
   --color-*: initial;             /* kill Tailwind's palette; only ours exists */
   --color-bg: var(--bg);
-  --color-card: var(--card);
-  --color-line: var(--border);
-  --color-fg: var(--text);
+  --color-fg: var(--fg);
   --color-muted: var(--muted);
-  --color-faint: var(--faint);
-  --color-accent: var(--accent);
-  --font-sans: var(--font-geist-sans);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --font-sans: var(--font-instrument-sans);
   --font-mono: var(--font-geist-mono);
 }
 ```
@@ -296,21 +317,33 @@ Tailwind v4, but used in a specific way. The raw values are plain CSS variables 
 `inline` matters: it makes `bg-card` compile to `background: var(--card)`, which is
 resolved where it's used, so flipping `data-theme` on `<html>` re-themes everything
 with no `dark:` prefixes anywhere. And `--color-*: initial` means `text-red-500`
-doesn't exist. The plan's "one accent" rule is enforced by the compiler, not by
-review.
+doesn't exist, and neither does an accent: "no accent" is enforced by the
+compiler, not by review.
 
 Theme selection is the inline script from the scaffold, in `<head>`, before paint:
-read `localStorage`, else system preference, else dark. Stored as `data-theme`.
+read `localStorage`, else system preference, else light. Stored as `data-theme`.
+
+Hierarchy is grey, not size or weight. Nearly everything is 14.5px; the intro and
+page titles are 20px; posts read at 16px. The intro is two-tone, grey with the
+words that matter in the text colour (an `em` that isn't italic), which does what
+bold keywords used to without shouting.
 
 The readability rule, because utility strings get long fast: **layout in
 utilities, looks in classes.** `class="flex items-center gap-3"` is fine. A card's
 appearance is `.card { }` in the component's `<style>` block, using the tokens.
 If a class attribute needs a line break, it wanted to be a named class.
 
-Type: Geist for text, Geist Mono for labels, dates, chips, code. Vendored as two
-variable woff2 files and served through Astro's fonts API (`fontProviders.local`),
-which handles preload and `font-display: swap`. Vendored rather than fetched at
-build time so a CI run never depends on a font CDN being up.
+Type: Instrument Sans for everything, Geist Mono for code in posts. Vendored as
+variable woff2 files (OFL, licences alongside) and served through Astro's fonts
+API (`fontProviders.local`), which handles preload and `font-display: swap`.
+Vendored rather than fetched at build time so a CI run never depends on a font
+CDN being up.
+
+Motion: the blocks of a page fade up in order on first load (the `rise` utility,
+each block's place in the queue in `--i`), and the mark's points crawl along the
+box while you point at the name. Both are CSS and both are off under reduced
+motion. The browser tests run with motion off, so a row still sliding up can't
+slip out from under a click; `motion.spec.ts` checks the fade itself.
 
 Contrast: `@axe-core/playwright` runs on every page in CI and fails the build on a
 pair under 4.5:1. The old site's chronic disease, now a failing test.
@@ -322,17 +355,21 @@ Astro ships no JavaScript unless a component asks. Here is everything that asks:
 | Piece | How it runs | Why not more |
 |---|---|---|
 | Theme: pre-paint + toggle | inline script in head; ten lines in `ThemeToggle.astro` | has to run before first paint; nothing to share |
-| Active-section highlight | `<script>` in Nav, IntersectionObserver | no state |
-| Card spotlight hover | `<script>` sets `--mx/--my`; CSS draws it | |
-| Copy email | `<script>` in Footer | |
-| Show all projects | `<script>` toggles `hidden`. Rows are in the HTML; no JS means you see all of them | progressive enhancement |
-| Point cloud | `<script>` importing `point-cloud.ts`; paused offscreen; static scatter under reduced motion | < 15 KB, canvas 2D, no library |
+| Copy email | `<script>` in Elsewhere | without it, the address is a plain mailto |
+| Palette button | five lines in Header; works even before the island loads | |
 | Command palette | **React island**, `cmdk`, `client:idle` | the one place a library earns its keep |
 | Lab embeds | iframe, or a React island per data lab, `client:visible` | Phase 2+ |
 
-React only loads for the palette. Homepage budget is under 100 KB hydrated; it
-came in at about 78 KB gzipped (React 56, cmdk and the palette 17) plus 5 KB of
-inline vanilla scripts. Three.js never appears outside a lab iframe.
+And what looks like it runs but doesn't: jobs open with `<details>`, the project
+preview is `:hover` and `:focus-within`, the fade-in and the scanning mark are CSS
+animations. None of it needs a script.
+
+The old table had more rows. The point cloud, the active-section highlight, the
+card spotlight and "show all projects" went with the old look.
+
+React only loads for the palette. Homepage budget is under 100 KB hydrated; it's
+React and cmdk plus a few hundred bytes of inline scripts, now that the point
+cloud is gone. Three.js never appears outside a lab iframe.
 
 Deferred, on purpose: `<ClientRouter />` (view transitions) and the Motion library.
 Both are in the plan's stack table and both cost more than they give in Phase 1.
@@ -348,7 +385,7 @@ reads `dist/` and checks this list; the swap does not happen with a red test.
 
 | URL | Now | Note |
 |---|---|---|
-| `/` | `pages/index.astro` | anchors `#about #experience #jobs #projects #publications #writing #contact` (`#labs` once a lab is live); `#jobs` stays as an alias |
+| `/` | `pages/index.astro` | anchors `#about #experience #jobs #projects #writing #publications #education #contact` (`#labs` once a lab is live); `#jobs` stays as an alias |
 | `/archive` | `pages/archive.astro` | every project, table |
 | `/blog` | `pages/blog/index.astro` | |
 | `/blog/<slug>` | `pages/blog/[slug].astro` | slug = folder name, unchanged |
@@ -419,12 +456,14 @@ A static site doesn't need mocks and fixtures. It needs four kinds of checks:
    `index.html` has the JSON-LD and the verification meta; every page has a
    distinct `<title>`. This is the plan's "parity QA" as a test that runs on every
    push. Written before the pages exist, so it's red until they do.
-4. **Browser** (`tests/e2e`, playwright, on a desktop and a phone profile): the
-   theme defaults to dark, follows a light OS on first visit, and survives a
-   reload; ⌘K opens the palette, typing filters, Enter navigates, Escape closes;
-   the nav marks the section in view; the phone gets a bottom bar; nothing
-   overflows at 360 px; the skip link works; the old anchors land; axe passes on
-   every page type in both themes; a job opens and closes.
+4. **Browser** (`tests/e2e`, playwright, on a desktop and a phone profile, motion
+   off): the theme follows the OS on first visit and the toggle's choice
+   survives a reload; ⌘K opens the palette, typing filters, Enter navigates,
+   Escape closes; nothing overflows at 360 px; the skip link works; the old
+   anchors land; axe passes on every page type in both themes; a job opens and
+   closes; hovering a project on a wide screen shows its cover; the project list
+   ends in a link to the archive; the page fades in, and doesn't under reduced
+   motion.
 
 Lighthouse stays out of CI, since performance scores wobble on shared runners.
 The README has the command; on 2026-08-28 the homepage scored 96/100/100/100 on
@@ -478,6 +517,9 @@ Small commits on `redesign`, each one green in CI.
 7. **SEO.** Head metas, JSON-LD, analytics, sitemap, robots, llms.txt.
 8. **QA.** Build tests green, e2e, axe, Lighthouse. Five-second test on a stranger.
 9. **Slop pass.** Then a PR from `redesign` to `dev`. You press the button.
+10. **The Index look** (December). New tokens and font, every component
+    rewritten as a ledger, facts rechecked against the resume and git history,
+    a second slop pass. Then the PR.
 
 The four-weekend cap from the plan still applies. If it hits, ship what's green.
 
@@ -487,14 +529,15 @@ Each is a default, not a law. Say the word and it changes.
 
 1. Astro 7 / Node 24 / TypeScript 5.9 — forced by what's on npm.
 2. One `projects` collection instead of `featured` + `projects`.
-3. The featured four are a list in `site.ts` (the scaffold's four).
+3. ~~The featured four are a list in `site.ts`.~~ Gone with the old look: the
+   homepage lists the `showOnHome` projects, newest first, one line each.
 4. Jobs get `summary` + `stack` + `logo`; the body opens under the row on click.
    All four jobs render, including Codelattice, which the scaffold left out.
 5. Content moves to `src/content/`, the Astro convention.
 6. Fonts vendored, not fetched at build.
 7. Tailwind's default palette disabled so only tokens exist.
-8. Deferred: view transitions, Motion, shadcn, og.png regeneration, the bundle
-   downloader.
+8. Deferred: view transitions, Motion, shadcn, the bundle downloader. og.png
+   got regenerated in December, by `scripts/og.mjs`.
 9. Palette in React with cmdk, per the plan, even though the scaffold's vanilla
    version works. It also sets up React for the fund dashboard later.
 10. GA stays, DNT respected. The manual deploy button stays.

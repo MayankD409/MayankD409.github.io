@@ -1,5 +1,10 @@
 # mayankd.me — full redesign spec
 
+> December 2026: the look in this spec (dark default, the blue accent, Geist) was
+> replaced by the Index look. The decisions below about the stack, routes, SEO and
+> labs still hold; for colours and type, `src/styles/tokens.css` and
+> `docs/architecture.md` §4 are the source of truth.
+
 Decisions locked 2026-08-07. This document is the single source of truth for the
 rebuild. The current Gatsby site keeps deploying untouched until Phase 4 swap.
 
