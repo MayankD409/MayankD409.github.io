@@ -61,7 +61,9 @@ const imageUrl = new URL(image, site.url).href
 <link rel="icon" href="/favicon.ico" sizes="32x32" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-<Font cssVariable="--font-instrument-sans" preload />
+<!-- Only the upright face is worth a preload: italic turns up in posts, and
+     code (Geist Mono) only in posts with code. Both load when they're used. -->
+<Font cssVariable="--font-instrument-sans" preload={[{ style: 'normal' }]} />
 <Font cssVariable="--font-geist-mono" />
 
 <JsonLd home={Astro.url.pathname === '/'} />
