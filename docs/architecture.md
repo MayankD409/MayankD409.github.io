@@ -81,10 +81,10 @@ didn't change shape; the components and the tokens did.
 │   │   ├── about/              Intro, Publications, Education, Elsewhere
 │   │   ├── experience/         Work.astro, JobRow.astro
 │   │   ├── projects/           Projects.astro, ProjectRow.astro (the hover preview)
-│   │   ├── writing/            PostList.astro
+│   │   ├── writing/            PostList.astro, PostRow.astro
 │   │   ├── labs/               LabGrid.astro, LabEmbed.astro
 │   │   ├── palette/            CommandPalette.tsx, palette.css   (the one React island)
-│   │   ├── ui/                 Section, Row, PageHead: the ledger every page uses
+│   │   ├── ui/                 Section, Row, PageHead, Preview: the ledger every page uses
 │   │   └── Footer.astro
 │   ├── lib/                    plain TypeScript with unit tests
 │   │   ├── content.ts          getJobs(), getProjects(), getHomeProjects(),
@@ -106,7 +106,7 @@ didn't change shape; the components and the tokens did.
 │   ├── unit/                   vitest, for src/lib
 │   ├── content/                vitest, rules every entry has to pass
 │   ├── build/                  vitest, reads dist/ after a build: routes, redirects, metas
-│   ├── e2e/                    playwright: theme, palette, nav, motion, 360px, axe
+│   ├── e2e/                    playwright: theme, palette, nav, motion, print, 360px, axe
 │   └── setup/                  puts the synced content where vitest can see it
 ├── scripts/
 │   ├── favicons.mjs            renders favicon.svg into the .ico and apple-touch png
@@ -357,12 +357,18 @@ Astro ships no JavaScript unless a component asks. Here is everything that asks:
 | Theme: pre-paint + toggle | inline script in head; ten lines in `ThemeToggle.astro` | has to run before first paint; nothing to share |
 | Copy email | `<script>` in Elsewhere | without it, the address is a plain mailto |
 | Palette button | five lines in Header; works even before the island loads | |
+| Printing | `beforeprint`/`afterprint` in Work.astro open every job, then put them back | CSS does it alone where `::details-content` works |
 | Command palette | **React island**, `cmdk`, `client:idle` | the one place a library earns its keep |
 | Lab embeds | iframe, or a React island per data lab, `client:visible` | Phase 2+ |
 
 And what looks like it runs but doesn't: jobs open with `<details>`, the project
-preview is `:hover` and `:focus-within`, the fade-in and the scanning mark are CSS
-animations. None of it needs a script.
+and post previews (Preview.astro) are `:hover` and `:focus-within`, the fade-in
+and the scanning mark are CSS animations. None of it needs a script.
+
+Printed or saved as a PDF, the homepage is a résumé: a contact line under the
+name, every job open, the buttons gone, black on white whatever the theme. The
+rules live in `@media print` blocks next to what they change, and the colours
+in tokens.css like every other colour.
 
 The old table had more rows. The point cloud, the active-section highlight, the
 card spotlight and "show all projects" went with the old look.
