@@ -6,17 +6,7 @@
 import { readFile } from 'node:fs/promises'
 import { chromium } from '@playwright/test'
 import { site } from '../src/site.ts'
-
-const tokens = await readFile('src/styles/tokens.css', 'utf8')
-const light = tokens.slice(tokens.indexOf(':root'), tokens.indexOf('[data-theme'))
-
-function token(name) {
-  const match = light.match(new RegExp(`--${name}:\\s*(#[0-9a-f]{6})`, 'i'))
-  if (!match) {
-    throw new Error(`tokens.css has no light --${name}`)
-  }
-  return match[1]
-}
+import { token } from './tokens.mjs'
 
 const font = await readFile('src/assets/fonts/instrument-sans-latin.woff2')
 const mark = (await readFile('src/components/nav/Mark.astro', 'utf8')).match(/d="([^"]+)"/)[1]
