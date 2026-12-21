@@ -22,7 +22,7 @@ const host = new URL(url).hostname.replace(/^www\./, '')
   <summary class="line">
     <span class="what">
       <Image class="logo" src={logo} alt="" width={32} /><span class="company">{company}</span><span
-        class="text-muted">, {role}</span
+        class="role text-muted">, {role}</span
       >
     </span>
     <span class="when">{formatRange(start, end)}</span>
@@ -43,6 +43,8 @@ const host = new URL(url).hostname.replace(/^www\./, '')
 
 <style>
   .job {
+    --logo: 1rem;
+    --logo-gap: 0.5rem;
     interpolate-size: allow-keywords;
   }
 
@@ -58,18 +60,22 @@ const host = new URL(url).hostname.replace(/^www\./, '')
     display: none;
   }
 
+  /* The logo is inline, so a role that wraps would start its second line under
+     the logo. Hanging the wrap by the logo and its gap puts it under the name. */
   .what {
     flex: 1;
     min-width: 0;
+    padding-left: calc(var(--logo) + var(--logo-gap));
+    text-indent: calc(-1 * (var(--logo) + var(--logo-gap)));
   }
 
   /* The company's own mark, tiny, on the white it was drawn for. The alt is
      empty because the name is right next to it. */
   .logo {
     display: inline-block;
-    width: 1rem;
-    height: 1rem;
-    margin-right: 0.5rem;
+    width: var(--logo);
+    height: var(--logo);
+    margin-right: var(--logo-gap);
     border-radius: 0.25rem;
     background: var(--logo-tile);
     box-shadow: 0 0 0 1px var(--line);

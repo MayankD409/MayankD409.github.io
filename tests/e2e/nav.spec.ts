@@ -54,6 +54,41 @@ test('a job opens into its write-up and closes again', async ({ page }) => {
   await expect(writeUp).toBeHidden()
 })
 
+test('a job line that wraps lines up under the company name, not the logo', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 })
+  await page.goto('/')
+  // Measure in the real font: the fallback wraps in different places.
+  await page.evaluate(async () => {
+    await document.fonts.ready
+  })
+  const rows = await page.locator('[data-job] .what').evaluateAll((whats) =>
+    whats.map((what) => {
+      const left = (selector: string) =>
+        what.querySelector(selector)?.getBoundingClientRect().left ?? Number.NaN
+      const role = what.querySelector('.role')
+      const rects = role ? [...role.getClientRects()].filter((rect) => rect.width > 0) : []
+      return {
+        edge: Math.round(what.getBoundingClientRect().left),
+        logo: Math.round(left('.logo')),
+        company: Math.round(left('.company')),
+        lines: rects.map((rect) => Math.round(rect.left)),
+      }
+    }),
+  )
+  // The first line still starts with the logo, at the row's edge.
+  for (const row of rows) {
+    expect(Math.abs(row.logo - row.edge)).toBeLessThanOrEqual(1)
+  }
+  const wrapped = rows.filter((row) => row.lines.length > 1)
+  // At 360px some role always runs onto a second line; without one this proves nothing.
+  expect(wrapped.length).toBeGreaterThan(0)
+  for (const row of wrapped) {
+    for (const left of row.lines.slice(1)) {
+      expect(Math.abs(left - row.company)).toBeLessThanOrEqual(1)
+    }
+  }
+})
+
 test('a project shows its cover when you hover it on a wide screen', async ({ page, isMobile }) => {
   test.skip(isMobile, 'no hover on a phone, so no preview either')
   await page.setViewportSize({ width: 1440, height: 900 })
