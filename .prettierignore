@@ -7,3 +7,5 @@ package-lock.json
 content
 src/content
 docs
+# this machine's Claude settings, not the site's
+.claude

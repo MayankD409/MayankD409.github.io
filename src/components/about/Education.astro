@@ -15,8 +15,7 @@ const { order } = Astro.props
   {
     site.education.map((school) => (
       <Row when={school.years}>
-        {/* prettier-ignore */}
-        <span>{school.short}</span><span class="text-muted">, {school.degree}</span>
+        {[<span set:text={school.short} />, <span class="text-muted">, {school.degree}</span>]}
       </Row>
     ))
   }

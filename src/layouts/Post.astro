@@ -24,8 +24,12 @@ const { title, description, date, tags } = post.data
       <p class="meta">
         <time datetime={isoDate(date)}>{formatLongDate(date)}</time>
         {tags.length > 0 && ' · '}
-        {/* prettier-ignore */}
-        {tags.map((tag, index) => <><a href={`/blog/tags/${tagSlug(tag)}`}>{tag}</a>{index < tags.length - 1 && ', '}</>)}
+        {
+          tags.map((tag, index) => [
+            index > 0 && ', ',
+            <a href={`/blog/tags/${tagSlug(tag)}`} set:text={tag} />,
+          ])
+        }
       </p>
     </header>
 

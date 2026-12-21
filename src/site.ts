@@ -54,7 +54,11 @@ export const site = {
 
   socials: [
     { name: 'GitHub', handle: '@MayankD409', url: 'https://github.com/MayankD409' },
-    { name: 'LinkedIn', handle: 'msdeshpande04', url: 'https://www.linkedin.com/in/msdeshpande04/' },
+    {
+      name: 'LinkedIn',
+      handle: 'msdeshpande04',
+      url: 'https://www.linkedin.com/in/msdeshpande04/',
+    },
     { name: 'X', handle: '@Mayank_D04', url: 'https://x.com/Mayank_D04' },
     { name: 'Medium', handle: '@deshpandemayank5', url: 'https://medium.com/@deshpandemayank5' },
   ],

@@ -78,6 +78,9 @@ test('a post shows its figure when you hover it on a wide screen', async ({ page
 
 test('the project list ends in a link to every project', async ({ page }) => {
   await page.goto('/')
-  await page.locator('#projects').getByRole('link', { name: /^All \d+ projects$/ }).click()
+  await page
+    .locator('#projects')
+    .getByRole('link', { name: /^All \d+ projects$/ })
+    .click()
   await expect(page).toHaveURL(/\/archive\/?$/)
 })

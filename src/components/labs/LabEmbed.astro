@@ -34,8 +34,7 @@ const appUrl = `/labs/${lab.id}/app/`
 {
   embed.kind === 'link' && (
     <p>
-      {/* prettier-ignore */}
-      <a href={embed.url} target="_blank" rel="noopener noreferrer">Open the lab</a>
+      <a href={embed.url} target="_blank" rel="noopener noreferrer" set:text="Open the lab" />
     </p>
   )
 }
@@ -45,8 +44,7 @@ const appUrl = `/labs/${lab.id}/app/`
     <div>
       <iframe class="frame" src={appUrl} title={lab.data.title} loading="lazy" allow="camera" />
       <p class="full">
-        {/* prettier-ignore */}
-        <a href={appUrl} target="_blank" rel="noopener">Open it full screen</a>
+        <a href={appUrl} target="_blank" rel="noopener" set:text="Open it full screen" />
       </p>
     </div>
   )

@@ -17,8 +17,10 @@ const labs = await getLabs()
   {
     labs.map((lab) => (
       <Row>
-        {/* prettier-ignore */}
-        <a href={`/labs/${lab.id}`}>{lab.data.title}</a><span class="text-muted">, {lab.data.summary}</span>
+        {[
+          <a href={`/labs/${lab.id}`} set:text={lab.data.title} />,
+          <span class="text-muted">, {lab.data.summary}</span>,
+        ]}
       </Row>
     ))
   }

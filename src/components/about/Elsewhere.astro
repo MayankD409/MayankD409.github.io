@@ -16,8 +16,10 @@ const { order } = Astro.props
   {
     site.socials.map((social) => (
       <Row>
-        {/* prettier-ignore */}
-        <a href={social.url} target="_blank" rel="noopener noreferrer">{social.name}</a><span class="text-muted">, {social.handle}</span>
+        {[
+          <a href={social.url} target="_blank" rel="noopener noreferrer" set:text={social.name} />,
+          <span class="text-muted">, {social.handle}</span>,
+        ]}
       </Row>
     ))
   }
@@ -52,7 +54,7 @@ const { order } = Astro.props
       await navigator.clipboard.writeText(link.textContent?.trim() ?? '')
       say('copied')
     } catch {
-      say("couldn’t copy, sorry")
+      say('couldn’t copy, sorry')
     }
   })
 </script>

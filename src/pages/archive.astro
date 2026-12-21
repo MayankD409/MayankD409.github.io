@@ -29,8 +29,11 @@ const years = [...new Set(projects.map((project) => year(project.data.date)))]
               const href = external ?? github
               return (
                 <Row when={madeAt}>
-                  {/* prettier-ignore */}
-                  {href ? <a href={href} target="_blank" rel="noopener noreferrer">{title}</a> : <span>{title}</span>}
+                  {href ? (
+                    <a href={href} target="_blank" rel="noopener noreferrer" set:text={title} />
+                  ) : (
+                    <span set:text={title} />
+                  )}
                   <span class="detail">
                     {summary}
                     {unpublished && ' No public code.'}

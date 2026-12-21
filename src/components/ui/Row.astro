@@ -14,8 +14,7 @@ const When = datetime ? 'time' : 'span'
 
 <div class:list={['row', className]}>
   <span class="what"><slot /></span>
-  {/* prettier-ignore */}
-  {when && <When class="when" datetime={datetime}>{when}</When>}
+  {when && <When class="when" datetime={datetime} set:text={when} />}
   <slot name="aside" />
 </div>
 

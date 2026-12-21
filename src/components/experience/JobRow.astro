@@ -21,8 +21,9 @@ const host = new URL(url).hostname.replace(/^www\./, '')
 <details class="job" data-job={job.id}>
   <summary class="line">
     <span class="what">
-      {/* prettier-ignore */}
-      <Image class="logo" src={logo} alt="" width={32} /><span class="company">{company}</span><span class="text-muted">, {role}</span>
+      <Image class="logo" src={logo} alt="" width={32} /><span class="company">{company}</span><span
+        class="text-muted">, {role}</span
+      >
     </span>
     <span class="when">{formatRange(start, end)}</span>
     <svg class="toggle" width="9" height="9" viewBox="0 0 9 9" aria-hidden="true" focusable="false">

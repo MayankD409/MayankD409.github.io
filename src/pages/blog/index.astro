@@ -35,8 +35,12 @@ const years = [...new Set(posts.map((post) => year(post.data.date)))]
 
     <Section id="tags" label="Tags" order={years.length + 2}>
       <p>
-        {/* prettier-ignore */}
-        {tags.map(({ tag, slug }, index) => <><a href={`/blog/tags/${slug}`}>{tag}</a>{index < tags.length - 1 && <span class="text-muted">, </span>}</>)}
+        {
+          tags.map(({ tag, slug }, index) => [
+            index > 0 && <span class="text-muted">, </span>,
+            <a href={`/blog/tags/${slug}`} set:text={tag} />,
+          ])
+        }
       </p>
     </Section>
   </main>

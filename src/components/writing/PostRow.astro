@@ -19,7 +19,6 @@ const { title, date, cover } = post.data
   when={formatMonthYear(date)}
   datetime={isoDate(date)}
 >
-  {/* prettier-ignore */}
   <a href={`/blog/${post.id}`}>{title}</a>
   {cover && <Preview slot="aside" src={cover} />}
 </Row>

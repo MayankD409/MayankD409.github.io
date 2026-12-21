@@ -21,7 +21,12 @@ const href = external ?? github
   when={String(year(date))}
   datetime={isoDate(date)}
 >
-  {/* prettier-ignore */}
-  {href ? <a href={href} target="_blank" rel="noopener noreferrer">{title}</a> : <span>{title}</span>}{blurb && <span class="text-muted">, {blurb}</span>}
+  {
+    href ? (
+      <a href={href} target="_blank" rel="noopener noreferrer" set:text={title} />
+    ) : (
+      <span set:text={title} />
+    )
+  }{blurb && <span class="text-muted">, {blurb}</span>}
   {cover && <Preview slot="aside" src={cover} />}
 </Row>
