@@ -1,0 +1,67 @@
+---
+// /archive. Every project, newest first, grouped by year down the gutter.
+// Same page the old site had, kept because people link to it.
+import Base from '../layouts/Base.astro'
+import PageHead from '../components/ui/PageHead.astro'
+import Row from '../components/ui/Row.astro'
+import Section from '../components/ui/Section.astro'
+import { getProjects } from '../lib/content'
+import { year } from '../lib/dates'
+import { pageTitle } from '../lib/seo'
+
+const projects = await getProjects()
+const years = [...new Set(projects.map((project) => year(project.data.date)))]
+---
+
+<Base title={pageTitle('Archive')} description="Every project, newest first.">
+  <main id="main">
+    <PageHead title="Archive">
+      Everything I’ve built, newest first. The ones with no public code say so.
+    </PageHead>
+
+    {
+      years.map((when, index) => (
+        <Section id={`y${when}`} label={String(when)} order={index + 2}>
+          {projects
+            .filter((project) => year(project.data.date) === when)
+            .map((project) => {
+              const { title, summary, tech, github, external, madeAt, unpublished } = project.data
+              const href = external ?? github
+              return (
+                <Row when={madeAt}>
+                  {href ? (
+                    <a href={href} target="_blank" rel="noopener noreferrer" set:text={title} />
+                  ) : (
+                    <span set:text={title} />
+                  )}
+                  <span class="detail">
+                    {summary}
+                    {unpublished && ' No public code.'}
+                  </span>
+                  <span class="detail stack">{tech.join(', ')}</span>
+                </Row>
+              )
+            })}
+        </Section>
+      ))
+    }
+  </main>
+</Base>
+
+<style>
+  .detail {
+    display: block;
+    margin-top: 0.125rem;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  .stack {
+    font-size: var(--text-xs);
+  }
+
+  /* Rows here are a few lines tall, so they need more air between them. */
+  main :global(.rows) {
+    gap: 1.125rem;
+  }
+</style>

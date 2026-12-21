@@ -1,0 +1,77 @@
+---
+// The shell every page shares: head, header, the page, footer, and the
+// command palette, which is the one React island on the site. Pages bring
+// their own <main id="main">.
+import Head from '../components/head/Head.astro'
+import Header from '../components/nav/Header.astro'
+import Footer from '../components/Footer.astro'
+import CommandPalette from '../components/palette/CommandPalette'
+import { buildCommands } from '../lib/commands'
+import '../styles/global.css'
+
+interface Props {
+  title: string
+  description?: string
+  type?: 'website' | 'article'
+  published?: Date
+  home?: boolean
+}
+
+const { title, description, type, published, home = false } = Astro.props
+const commands = await buildCommands()
+---
+
+<html lang="en" data-theme="light">
+  <head>
+    <Head title={title} description={description} type={type} published={published} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap page">
+      <div class="rise" style="--i: 0">
+        <Header home={home} />
+      </div>
+      <slot />
+      <Footer />
+    </div>
+    <CommandPalette client:idle commands={commands} />
+  </body>
+</html>
+
+<style>
+  .page {
+    padding-top: 7rem;
+    padding-bottom: 5.5rem;
+  }
+
+  @media (width < 40rem) {
+    .page {
+      padding-top: 3rem;
+      padding-bottom: 3.5rem;
+    }
+  }
+
+  @media print {
+    .page {
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+  }
+
+  /* Off screen until it gets keyboard focus. */
+  .skip {
+    position: absolute;
+    top: 0;
+    left: -999px;
+    z-index: 100;
+    padding: 0.5rem 0.875rem;
+    border-radius: 0 0 0.375rem 0;
+    background: var(--fg);
+    color: var(--bg);
+    text-decoration: none;
+  }
+
+  .skip:focus {
+    left: 0;
+  }
+</style>

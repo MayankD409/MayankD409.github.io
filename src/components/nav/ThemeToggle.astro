@@ -1,0 +1,60 @@
+---
+// One button. Its label names the action, not the state, so a screen reader
+// hears "switch to dark theme" rather than "light".
+---
+
+<button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+  <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+    <circle cx="7" cy="7" r="5.75" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+    <path d="M7 1.25 A5.75 5.75 0 0 1 7 12.75 Z" fill="currentColor"></path>
+  </svg>
+</button>
+
+<script>
+  import { applyTheme, currentTheme } from '../../lib/theme'
+
+  const button = document.querySelector<HTMLButtonElement>('.theme-toggle')
+
+  function relabel() {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark'
+    button?.setAttribute('aria-label', `Switch to ${next} theme`)
+  }
+
+  button?.addEventListener('click', () => {
+    applyTheme(currentTheme() === 'dark' ? 'light' : 'dark')
+  })
+
+  // The palette can switch the theme too, so watch the attribute rather than
+  // only our own clicks.
+  new MutationObserver(relabel).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  })
+  relabel()
+</script>
+
+<style>
+  .theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1px solid var(--line);
+    border-radius: 0.375rem;
+    color: var(--muted);
+    cursor: pointer;
+    transition:
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--underline);
+    color: var(--fg);
+  }
+
+  /* The half that's filled flips with the theme. */
+  :global([data-theme='dark']) .theme-toggle svg {
+    transform: scaleX(-1);
+  }
+</style>

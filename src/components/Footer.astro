@@ -1,0 +1,31 @@
+---
+// The bottom of every page. Contact lives on the homepage, under Elsewhere;
+// this just closes the page.
+import { site } from '../site'
+
+const year = new Date().getFullYear()
+---
+
+<footer class="site-footer">
+  <span>© {year} {site.name}</span>
+  <span>{site.location}</span>
+</footer>
+
+<style>
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-top: 6rem;
+    padding-top: 1.125rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+  }
+
+  @media print {
+    .site-footer {
+      margin-top: 2.5rem;
+    }
+  }
+</style>

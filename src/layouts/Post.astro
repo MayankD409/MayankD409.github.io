@@ -1,0 +1,70 @@
+---
+// A blog post: the shell, a small header with the date and tags, then the
+// prose. Same column as everything else.
+import type { CollectionEntry } from 'astro:content'
+import Base from './Base.astro'
+import { formatLongDate, isoDate } from '../lib/dates'
+import { pageTitle } from '../lib/seo'
+import { tagSlug } from '../lib/slugs'
+import '../styles/prose.css'
+
+interface Props {
+  post: CollectionEntry<'posts'>
+}
+
+const { post } = Astro.props
+const { title, description, date, tags } = post.data
+---
+
+<Base title={pageTitle(title)} description={description} type="article" published={date}>
+  <main id="main">
+    <header class="post-header rise" style="--i: 1">
+      <p class="crumb"><a href="/blog">Writing</a></p>
+      <h1 class="title">{title}</h1>
+      <p class="meta">
+        <time datetime={isoDate(date)}>{formatLongDate(date)}</time>
+        {tags.length > 0 && ' · '}
+        {
+          tags.map((tag, index) => [
+            index > 0 && ', ',
+            <a href={`/blog/tags/${tagSlug(tag)}`} set:text={tag} />,
+          ])
+        }
+      </p>
+    </header>
+
+    <article class="prose rise" style="--i: 2">
+      <slot />
+    </article>
+  </main>
+</Base>
+
+<style>
+  .post-header {
+    margin: 4.5rem 0 2.5rem;
+  }
+
+  .crumb,
+  .meta {
+    color: var(--muted);
+  }
+
+  .title {
+    margin-top: 0.5rem;
+    font-size: var(--text-lg);
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+
+  .meta {
+    margin-top: 0.5rem;
+  }
+
+  @media (width < 40rem) {
+    .post-header {
+      margin-top: 3rem;
+    }
+  }
+</style>

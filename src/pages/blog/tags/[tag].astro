@@ -1,0 +1,31 @@
+---
+// /blog/tags/<tag>. Same slugs the old site used, so old links keep working.
+import Base from '../../../layouts/Base.astro'
+import PageHead from '../../../components/ui/PageHead.astro'
+import PostRow from '../../../components/writing/PostRow.astro'
+import Section from '../../../components/ui/Section.astro'
+import { getPosts, getTags } from '../../../lib/content'
+import { pageTitle } from '../../../lib/seo'
+
+export async function getStaticPaths() {
+  const tags = await getTags()
+  const posts = await getPosts()
+  return tags.map(({ tag, slug }) => ({
+    params: { tag: slug },
+    props: { tag, slug, posts: posts.filter((post) => post.data.tags.includes(tag)) },
+  }))
+}
+
+const { tag, slug, posts } = Astro.props
+const count = posts.length === 1 ? 'One post' : `${posts.length} posts`
+---
+
+<Base title={pageTitle(tag)} description={`Posts tagged ${tag}.`}>
+  <main id="main">
+    <PageHead title={tag}>{count} tagged {tag}. <a href="/blog">All writing</a></PageHead>
+
+    <Section id={`tag-${slug}`} label="Posts" order={2}>
+      {posts.map((post) => <PostRow post={post} />)}
+    </Section>
+  </main>
+</Base>

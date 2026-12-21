@@ -1,0 +1,33 @@
+---
+// The projects marked for the homepage, newest first, then a way into the
+// archive, which has the rest.
+import ProjectRow from './ProjectRow.astro'
+import Section from '../ui/Section.astro'
+import { getHomeProjects, getProjects } from '../../lib/content'
+
+interface Props {
+  order: number
+}
+
+const { order } = Astro.props
+const projects = await getHomeProjects()
+const all = await getProjects()
+---
+
+<Section id="projects" label="Projects" order={order}>
+  {projects.map((project) => <ProjectRow project={project} />)}
+  <p class="archive"><a href="/archive">All {all.length} projects</a></p>
+</Section>
+
+<style>
+  .archive {
+    margin-top: 0.25rem;
+    color: var(--muted);
+  }
+
+  @media print {
+    .archive {
+      display: none;
+    }
+  }
+</style>

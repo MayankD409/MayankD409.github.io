@@ -1,0 +1,15 @@
+---
+// GitHub Pages serves 404.html for anything that doesn't exist.
+import Base from '../layouts/Base.astro'
+import PageHead from '../components/ui/PageHead.astro'
+import { pageTitle } from '../lib/seo'
+---
+
+<Base title={pageTitle('Not found')} description="That page isn't here.">
+  <main id="main">
+    <PageHead title="Nothing here.">
+      Either the link is old or I moved something. <a href="/">The homepage</a> has everything, and ⌘K
+      searches it.
+    </PageHead>
+  </main>
+</Base>

@@ -1,0 +1,73 @@
+---
+// A row's picture, floating in the margin while you hover the row or tab into
+// it, on a wide screen. Shown at its own shape and never cropped, since half
+// these pictures are figures with text in them. Goes in a Row's "aside" slot;
+// the Row needs the has-preview class.
+import type { ImageMetadata } from 'astro'
+import { Image } from 'astro:assets'
+
+interface Props {
+  src: ImageMetadata
+}
+
+const { src } = Astro.props
+---
+
+<figure class="preview" aria-hidden="true">
+  <Image src={src} alt="" widths={[240, 480]} sizes="240px" />
+</figure>
+
+<style>
+  .preview {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 2.75rem);
+    width: 15rem;
+    margin: 0;
+    padding: 0.375rem;
+    border-radius: 0.625rem;
+    background: var(--card);
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 18px 40px -12px var(--shadow);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-50%) rotate(1.5deg) scale(0.97);
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s ease;
+  }
+
+  .preview :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.3rem;
+  }
+
+  :global(.has-preview:hover) .preview,
+  :global(.has-preview:focus-within) .preview {
+    opacity: 1;
+    transform: translateY(-50%) rotate(1.5deg) scale(1);
+  }
+
+  /* Only where there's a pointer to hover with and a margin wide enough to
+     hold the picture without pushing the page sideways. Never on paper. */
+  @media not ((hover: hover) and (width >= 78rem)) {
+    .preview {
+      display: none;
+    }
+  }
+
+  @media print {
+    .preview {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .preview {
+      transition: none;
+    }
+  }
+</style>

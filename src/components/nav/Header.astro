@@ -1,0 +1,220 @@
+---
+// The top of every page: the mark, the name and what I do on the left; the
+// resume, the palette and the theme on the right. On the homepage the name is
+// the page's h1; everywhere else it's the way home.
+import Mark from './Mark.astro'
+import ThemeToggle from './ThemeToggle.astro'
+import { site } from '../../site'
+
+interface Props {
+  home?: boolean
+}
+
+const { home = false } = Astro.props
+const NameTag = home ? 'h1' : 'p'
+const host = new URL(site.url).host
+const github = site.socials.find((social) => social.name === 'GitHub')?.url.replace('https://', '')
+---
+
+<header class="site-header">
+  <div class="who">
+    <Mark />
+    <div class="lines">
+      <NameTag class="name"><a href="/">{site.name}</a></NameTag>
+      <p class="role">{site.roleLine}</p>
+    </div>
+  </div>
+
+  <!-- Only on paper, where the buttons below mean nothing. -->
+  <p class="contact">
+    {site.email} · {host} · {github}
+  </p>
+
+  <nav class="actions" aria-label="Site">
+    <a class="resume" href={site.resume} target="_blank" rel="noopener noreferrer">Resume</a>
+    <!-- The visible text has to be part of the accessible name, so the label
+         is hidden text next to it rather than an aria-label over it. -->
+    <button class="palette-button" type="button" id="palette-button">
+      <span class="sr-only">Open the command palette,</span>
+      <kbd class="keys">⌘K</kbd>
+      <span class="menu">Menu</span>
+    </button>
+    <ThemeToggle />
+  </nav>
+</header>
+
+<script>
+  // The palette island listens for this. Same name as OPEN_EVENT in
+  // CommandPalette.tsx, spelled out here so this script stays tiny. The
+  // attribute covers a click that lands before the island has hydrated: the
+  // island checks for it when it mounts.
+  const paletteButton = document.querySelector<HTMLButtonElement>('#palette-button')
+  paletteButton?.addEventListener('click', () => {
+    paletteButton.dataset.clicked = 'true'
+    document.dispatchEvent(new Event('palette:open'))
+  })
+</script>
+
+<style>
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  /* On a phone the name gets the whole line, and the actions sit under it,
+     lined up with the name rather than the mark. */
+  @media (width < 30rem) {
+    .site-header {
+      row-gap: 0.875rem;
+    }
+
+    .actions {
+      width: 100%;
+      padding-left: 2.625rem;
+    }
+  }
+
+  .who {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .lines {
+    line-height: 1.45;
+  }
+
+  /* Point at the name and the box's points crawl along its edges, like a
+     scan in progress, while the strays flicker. Decoration only, so it
+     never runs for anyone who asked for less motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .who:hover :global(.mark .edges),
+    .who:focus-within :global(.mark .edges) {
+      animation: crawl 0.55s linear infinite;
+    }
+
+    .who:hover :global(.mark .strays circle),
+    .who:focus-within :global(.mark .strays circle) {
+      animation: flicker 0.9s steps(4) infinite;
+    }
+
+    .who:hover :global(.mark .strays circle:nth-child(2)),
+    .who:focus-within :global(.mark .strays circle:nth-child(2)) {
+      animation-delay: -0.3s;
+    }
+
+    .who:hover :global(.mark .strays circle:nth-child(3)),
+    .who:focus-within :global(.mark .strays circle:nth-child(3)) {
+      animation-delay: -0.6s;
+    }
+  }
+
+  /* Exactly one dash period of the dotted stroke, so the loop has no jump. */
+  @keyframes crawl {
+    to {
+      stroke-dashoffset: -2.75;
+    }
+  }
+
+  @keyframes flicker {
+    25% {
+      transform: translate(0.6px, -0.4px);
+    }
+
+    50% {
+      transform: translate(-0.5px, 0.5px);
+    }
+
+    75% {
+      transform: translate(0.4px, 0.6px);
+    }
+  }
+
+  .name {
+    font-size: inherit;
+    font-weight: 500;
+  }
+
+  .name a {
+    text-decoration: none;
+  }
+
+  .name a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--underline);
+  }
+
+  .role {
+    color: var(--muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.875rem;
+  }
+
+  .resume {
+    color: var(--muted);
+  }
+
+  .resume:hover {
+    color: var(--fg);
+  }
+
+  .palette-button {
+    padding: 0.125rem 0.45rem;
+    border: 1px solid var(--line);
+    border-radius: 0.375rem;
+    color: var(--muted);
+    font-size: var(--text-xs);
+    cursor: pointer;
+    transition:
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .palette-button:hover {
+    border-color: var(--underline);
+    color: var(--fg);
+  }
+
+  .keys {
+    font-family: inherit;
+  }
+
+  .contact {
+    display: none;
+    color: var(--muted);
+  }
+
+  @media print {
+    .actions {
+      display: none;
+    }
+
+    .contact {
+      display: block;
+    }
+  }
+
+  /* A phone has no ⌘, so it gets a word instead. */
+  .menu {
+    display: none;
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    .keys {
+      display: none;
+    }
+
+    .menu {
+      display: inline;
+    }
+  }
+</style>

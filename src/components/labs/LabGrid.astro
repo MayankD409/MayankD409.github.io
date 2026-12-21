@@ -1,0 +1,27 @@
+---
+// Live labs, once there are any: one line each, like everything else on the
+// homepage. The homepage leaves this out entirely while none are live.
+import Row from '../ui/Row.astro'
+import Section from '../ui/Section.astro'
+import { getLabs } from '../../lib/content'
+
+interface Props {
+  order: number
+}
+
+const { order } = Astro.props
+const labs = await getLabs()
+---
+
+<Section id="labs" label="Labs" order={order}>
+  {
+    labs.map((lab) => (
+      <Row>
+        {[
+          <a href={`/labs/${lab.id}`} set:text={lab.data.title} />,
+          <span class="text-muted">, {lab.data.summary}</span>,
+        ]}
+      </Row>
+    ))
+  }
+</Section>

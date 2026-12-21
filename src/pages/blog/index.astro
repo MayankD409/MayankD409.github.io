@@ -1,0 +1,47 @@
+---
+// /blog. Every published post, newest first, grouped by year the same way
+// the homepage groups everything, then the tags.
+import Base from '../../layouts/Base.astro'
+import PageHead from '../../components/ui/PageHead.astro'
+import PostRow from '../../components/writing/PostRow.astro'
+import Section from '../../components/ui/Section.astro'
+import { getPosts, getTags } from '../../lib/content'
+import { year } from '../../lib/dates'
+import { pageTitle } from '../../lib/seo'
+
+const posts = await getPosts()
+const tags = await getTags()
+const years = [...new Set(posts.map((post) => year(post.data.date)))]
+---
+
+<Base
+  title={pageTitle('Writing')}
+  description="Long-form posts by Mayank Deshpande on robotics, perception, and reinforcement learning."
+>
+  <main id="main">
+    <PageHead title="Writing">Long-form stuff on robotics, perception, and learning.</PageHead>
+
+    {
+      years.map((when, index) => (
+        <Section id={`y${when}`} label={String(when)} order={index + 2}>
+          {posts
+            .filter((post) => year(post.data.date) === when)
+            .map((post) => (
+              <PostRow post={post} />
+            ))}
+        </Section>
+      ))
+    }
+
+    <Section id="tags" label="Tags" order={years.length + 2}>
+      <p>
+        {
+          tags.map(({ tag, slug }, index) => [
+            index > 0 && <span class="text-muted">, </span>,
+            <a href={`/blog/tags/${slug}`} set:text={tag} />,
+          ])
+        }
+      </p>
+    </Section>
+  </main>
+</Base>

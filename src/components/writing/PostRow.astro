@@ -1,0 +1,24 @@
+---
+// One post in a list: its title and the month it came out. Hover it on a wide
+// screen and its cover figure floats in the margin, if it has one.
+import type { CollectionEntry } from 'astro:content'
+import Preview from '../ui/Preview.astro'
+import Row from '../ui/Row.astro'
+import { formatMonthYear, isoDate } from '../../lib/dates'
+
+interface Props {
+  post: CollectionEntry<'posts'>
+}
+
+const { post } = Astro.props
+const { title, date, cover } = post.data
+---
+
+<Row
+  class:list={['post', { 'has-preview': cover }]}
+  when={formatMonthYear(date)}
+  datetime={isoDate(date)}
+>
+  <a href={`/blog/${post.id}`}>{title}</a>
+  {cover && <Preview slot="aside" src={cover} />}
+</Row>

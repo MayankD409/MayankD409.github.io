@@ -1,0 +1,75 @@
+/* The palette dialog and cmdk's parts. cmdk marks its elements with
+   cmdk-* attributes, which is what the selectors below hang off. Same two
+   greys as the page, on a raised card. */
+
+.palette {
+  width: min(32rem, calc(100vw - 2rem));
+  margin: 14vh auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--fg);
+  font-size: var(--text-sm);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 24px 60px -12px var(--shadow);
+  overflow: hidden;
+}
+
+.palette::backdrop {
+  background: rgb(0 0 0 / 28%);
+}
+
+.palette [cmdk-input] {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  outline: 0;
+}
+
+.palette [cmdk-input]::placeholder {
+  color: var(--muted);
+}
+
+.palette [cmdk-list] {
+  max-height: 20rem;
+  padding: 0.375rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.palette [cmdk-group-heading] {
+  padding: 0.5rem 0.625rem 0.25rem;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.palette [cmdk-item] {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+}
+
+.palette [cmdk-item][data-selected='true'] {
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.palette [cmdk-item] .hint {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.palette [cmdk-empty] {
+  padding: 0.875rem 0.625rem;
+  color: var(--muted);
+}

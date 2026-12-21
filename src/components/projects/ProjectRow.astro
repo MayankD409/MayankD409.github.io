@@ -1,0 +1,32 @@
+---
+// One project on the homepage: "Structure from Motion, the classic pipeline
+// from scratch", and the year. Hover it (or tab to it) on a wide screen and
+// its cover floats in the margin.
+import type { CollectionEntry } from 'astro:content'
+import Preview from '../ui/Preview.astro'
+import Row from '../ui/Row.astro'
+import { isoDate, year } from '../../lib/dates'
+
+interface Props {
+  project: CollectionEntry<'projects'>
+}
+
+const { project } = Astro.props
+const { title, blurb, date, github, external, cover } = project.data
+const href = external ?? github
+---
+
+<Row
+  class:list={['project', { 'has-preview': cover }]}
+  when={String(year(date))}
+  datetime={isoDate(date)}
+>
+  {
+    href ? (
+      <a href={href} target="_blank" rel="noopener noreferrer" set:text={title} />
+    ) : (
+      <span set:text={title} />
+    )
+  }{blurb && <span class="text-muted">, {blurb}</span>}
+  {cover && <Preview slot="aside" src={cover} />}
+</Row>

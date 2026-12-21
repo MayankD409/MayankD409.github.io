@@ -1,0 +1,60 @@
+---
+// Where else to find me, and how to reach me. The email address copies itself
+// when you click it and the browser lets us; otherwise it's a plain mailto.
+import Row from '../ui/Row.astro'
+import Section from '../ui/Section.astro'
+import { site } from '../../site'
+
+interface Props {
+  order: number
+}
+
+const { order } = Astro.props
+---
+
+<Section id="contact" label="Elsewhere" order={order}>
+  {
+    site.socials.map((social) => (
+      <Row>
+        {[
+          <a href={social.url} target="_blank" rel="noopener noreferrer" set:text={social.name} />,
+          <span class="text-muted">, {social.handle}</span>,
+        ]}
+      </Row>
+    ))
+  }
+  <Row>
+    Email<span class="text-muted"
+      >, <a class="email" href={`mailto:${site.email}`} data-copy-email>{site.email}</a></span
+    >
+    <span class="copied text-muted" aria-live="polite" data-copied></span>
+  </Row>
+</Section>
+
+<script>
+  const link = document.querySelector<HTMLAnchorElement>('[data-copy-email]')
+  const status = document.querySelector<HTMLElement>('[data-copied]')
+
+  function say(text: string) {
+    if (!status) {
+      return
+    }
+    status.textContent = text
+    setTimeout(() => {
+      status.textContent = ''
+    }, 1600)
+  }
+
+  link?.addEventListener('click', async (event) => {
+    if (!navigator.clipboard) {
+      return // no clipboard API, so let the mailto happen
+    }
+    event.preventDefault()
+    try {
+      await navigator.clipboard.writeText(link.textContent?.trim() ?? '')
+      say('copied')
+    } catch {
+      say('couldn’t copy, sorry')
+    }
+  })
+</script>

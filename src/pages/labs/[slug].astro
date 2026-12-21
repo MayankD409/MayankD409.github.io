@@ -1,0 +1,62 @@
+---
+// /labs/<slug>. Title and what it is, the lab itself (if it runs yet), then
+// the writeup from the markdown body.
+import { render } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import LabEmbed from '../../components/labs/LabEmbed.astro'
+import PageHead from '../../components/ui/PageHead.astro'
+import { getLabs } from '../../lib/content'
+import { pageTitle } from '../../lib/seo'
+import '../../styles/prose.css'
+
+export async function getStaticPaths() {
+  const labs = await getLabs()
+  return labs.map((lab) => ({ params: { slug: lab.id }, props: { lab } }))
+}
+
+const { lab } = Astro.props
+const { title, summary, stack, repo } = lab.data
+const { Content } = await render(lab)
+---
+
+<Base title={pageTitle(title)} description={summary}>
+  <main id="main">
+    <PageHead title={title}>{summary}</PageHead>
+    <p class="meta rise" style="--i: 2">
+      {stack.join(', ')}
+      {
+        repo && (
+          <>
+            {' · '}
+            <a href={repo} target="_blank" rel="noopener noreferrer">
+              Source
+            </a>
+          </>
+        )
+      }
+    </p>
+
+    <div class="embed rise" style="--i: 3">
+      <LabEmbed lab={lab} />
+    </div>
+
+    <article class="prose rise" style="--i: 4">
+      <Content />
+    </article>
+  </main>
+</Base>
+
+<style>
+  .meta {
+    margin-top: 0.375rem;
+    color: var(--muted);
+  }
+
+  .embed {
+    margin-top: 2.5rem;
+  }
+
+  .prose {
+    margin-top: 2.5rem;
+  }
+</style>

@@ -1,0 +1,82 @@
+/* Every colour on the site, both themes, plus the type scale. Nothing else in
+   the codebase is allowed to contain a hex value. Light is the default; dark
+   comes from the OS or the toggle. Hierarchy is two colours, the text and the
+   grey, so there is no accent at all. axe checks every pair on every build. */
+
+:root {
+  --bg: #fbfbf9;
+  --fg: #111110;
+  /* 5.2:1 on the page, 5.4:1 on a card. The grey does what bold used to. */
+  --muted: #6b6b66;
+  --line: #e6e6e1;
+  /* Link underlines: there, but quieter than the words they sit under. */
+  --underline: #c9c9c2;
+  /* Anything raised: the project preview, code blocks, the palette. */
+  --card: #ffffff;
+  --shadow: rgb(0 0 0 / 18%);
+  /* Behind company logos. White in both themes, since that's what logos are
+     drawn for. */
+  --logo-tile: #ffffff;
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #111110;
+  --fg: #ededea;
+  /* 6.8:1 on the page, 6.2:1 on a card. */
+  --muted: #9c9c95;
+  --line: #2a2a27;
+  --underline: #4a4a45;
+  --card: #1c1c1a;
+  --shadow: rgb(0 0 0 / 55%);
+
+  color-scheme: dark;
+}
+
+/* Paper is white whatever the screen was. The grey goes a little darker so
+   it survives a laser printer. */
+@media print {
+  :root,
+  [data-theme='dark'] {
+    --bg: #ffffff;
+    --fg: #000000;
+    --muted: #55554f;
+    --line: #d9d9d3;
+    --underline: #b3b3ab;
+
+    color-scheme: light;
+  }
+}
+
+/* Hand the tokens to Tailwind. `inline` matters: it makes bg-card compile to
+   background: var(--card), which resolves where it's used, so flipping
+   data-theme on <html> re-themes everything with no dark: prefixes anywhere.
+   Wiping --color-* first means the only colour utilities that exist are ours;
+   text-red-500 is a build error, not a review comment. */
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-card: var(--card);
+
+  --font-sans: var(--font-instrument-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Four sizes. Almost everything is sm; base is for reading a post; lg is
+     the intro and post titles. */
+  --text-*: initial;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.90625rem;
+  --text-sm--line-height: 1.6;
+  --text-base: 1rem;
+  --text-base--line-height: 1.7;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.5;
+
+  /* The one column every page sits in: 600px of text. */
+  --container-wrap: 37.5rem;
+}

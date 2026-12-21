@@ -1,0 +1,33 @@
+---
+// One paper so far. Its own section because /#publications is a URL the old
+// site handed out.
+import Row from '../ui/Row.astro'
+import Section from '../ui/Section.astro'
+import { site } from '../../site'
+
+interface Props {
+  order: number
+}
+
+const { order } = Astro.props
+const label = site.publications.length === 1 ? 'Paper' : 'Papers'
+---
+
+<Section id="publications" label={label} order={order}>
+  {
+    site.publications.map((paper) => (
+      <Row when={String(paper.year)}>
+        {[
+          <a
+            class="print-address"
+            href={paper.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            set:text={paper.title}
+          />,
+          <span class="text-muted">, {paper.venue}</span>,
+        ]}
+      </Row>
+    ))
+  }
+</Section>

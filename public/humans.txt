@@ -1,0 +1,14 @@
+/* SITE */
+Name: Mayank Deshpande
+URL: https://mayankd.me
+Author: Mayank Deshpande
+Contact: deshpandemayank5 [at] gmail.com
+GitHub: https://github.com/MayankD409
+LinkedIn: https://www.linkedin.com/in/msdeshpande04/
+X: @Mayank_D04
+
+/* TECHNOLOGY */
+Built with: Astro, TypeScript, Tailwind CSS
+Type: Instrument Sans, Geist Mono for code
+Hosting: GitHub Pages
+Last updated: 2026-12
