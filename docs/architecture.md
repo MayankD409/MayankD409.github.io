@@ -490,6 +490,10 @@ The rules, so the review can point at a line:
 - **Comments explain why, never what.** If the code needs a comment to say what it
   does, fix the code. Casual is fine. No banners, no docblocks that restate the
   signature.
+- **A line break between tags is a space.** Astro prints it, and Prettier adds
+  them inside JSX. So link text goes in through `set:text`, and a link with its
+  grey trailer goes in as an array, where a line break is code, not text. Then
+  formatting can never put a space inside a link or before a comma.
 - **Small files.** A component is one thing. Around 100 lines for a component,
   200 for a lib file; if it needs a scrollbar to read, split it.
 - **Errors are handled where a visitor would notice.** Fetches in islands show a
