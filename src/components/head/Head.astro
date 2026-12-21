@@ -1,7 +1,7 @@
 ---
 // The <head> every page shares: title, description, canonical, the social
-// card tags, the search-console tag, structured data, analytics, fonts, and
-// the theme script that has to run before first paint.
+// card tags, the search-console tag, structured data, analytics, fonts, the
+// theme script that has to run before first paint, and the favicon's fist bump.
 import { Font } from 'astro:assets'
 import Analytics from './Analytics.astro'
 import JsonLd from './JsonLd.astro'
@@ -57,8 +57,9 @@ const imageUrl = new URL(image, site.url).href
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageUrl} />
 
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<!-- The Memoji. scripts/favicons.mjs renders all three from brand/memoji.png. -->
 <link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
 <!-- Only the upright face is worth a preload: italic turns up in posts, and
@@ -84,4 +85,10 @@ const imageUrl = new URL(image, site.url).href
     // no storage, so no stored choice; light it is
   }
   document.documentElement.dataset.theme = theme
+</script>
+
+<script>
+  import { playFaviconBump } from '../../lib/favicon-bump'
+
+  playFaviconBump()
 </script>

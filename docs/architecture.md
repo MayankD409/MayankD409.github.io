@@ -35,7 +35,8 @@ column, Instrument Sans, two greys and no accent, and every section laid out as 
 ledger, a grey label in the gutter and one line per thing. The four directions it
 was picked from, and the eleven portfolios they came out of, are on the design
 canvas: https://claude.ai/artifact/3pe8BiKoXjiFMQBgxh8AJt. The architecture below
-didn't change shape; the components and the tokens did.
+didn't change shape; the components and the tokens did. The favicon is the
+Memoji again, as on the Gatsby site, and gives a fist bump when a page opens.
 
 ## 1. The shape of the repo
 
@@ -50,12 +51,15 @@ didn't change shape; the components and the tokens did.
 ├── astro.config.ts
 ├── package.json / package-lock.json / tsconfig.json
 ├── vitest.config.ts / playwright.config.ts
+├── brand/                      the Memoji, and profile pictures of it for other sites
 │
 ├── public/                     copied to the site root untouched
 │   ├── CNAME                   mayankd.me. The build has to emit this. Test checks it.
 │   ├── resume.pdf              same path as before, linked from the header and palette
 │   ├── og.png                  the share card; scripts/og.mjs renders it
-│   ├── robots.txt, humans.txt, favicons
+│   ├── robots.txt, humans.txt
+│   ├── favicon.ico, favicon.png, apple-touch-icon.png
+│   │                           the Memoji; scripts/favicons.mjs renders all three
 │   └── labs/                   gitignored. Lab bundles get unpacked here at build time.
 │
 ├── src/
@@ -91,6 +95,7 @@ didn't change shape; the components and the tokens did.
 │   │   │                       getPosts(), getTags(), getLabs()
 │   │   ├── commands.ts         buildCommands(): everything the palette can do
 │   │   ├── dates.ts            formatRange(), formatMonthYear(), formatLongDate(), isoDate()
+│   │   ├── favicon-bump.ts     poseAt(), drawPose(), playFaviconBump(): the favicon's bump
 │   │   ├── slugs.ts            tagSlug()
 │   │   ├── seo.ts              pageTitle(), canonicalUrl(), personJsonLd(), websiteJsonLd()
 │   │   └── theme.ts            the storage key, applyTheme(), currentTheme()
@@ -106,13 +111,15 @@ didn't change shape; the components and the tokens did.
 │   ├── unit/                   vitest, for src/lib
 │   ├── content/                vitest, rules every entry has to pass
 │   ├── build/                  vitest, reads dist/ after a build: routes, redirects, metas
-│   ├── e2e/                    playwright: theme, palette, nav, motion, print, 360px, axe
+│   ├── e2e/                    playwright: theme, palette, nav, motion, favicon, print, 360px, axe
 │   └── setup/                  puts the synced content where vitest can see it
 ├── scripts/
-│   ├── favicons.mjs            renders favicon.svg into the .ico and apple-touch png
+│   ├── favicons.mjs            renders brand/memoji.png into the favicons and brand/'s
+│   │                           profile pictures, the bump GIF among them
 │   ├── og.mjs                  renders the share card from the mark, font and tokens
 │   ├── serve-dist.mjs          serves dist/ the way GitHub Pages does, for the tests
-│   └── slop-check.sh           grep for words that have no business here
+│   ├── slop-check.sh           grep for words that have no business here
+│   └── tokens.mjs              the light theme's colours, for og.mjs and favicons.mjs
 └── docs/                       this folder
 ```
 
@@ -340,10 +347,12 @@ Vendored rather than fetched at build time so a CI run never depends on a font
 CDN being up.
 
 Motion: the blocks of a page fade up in order on first load (the `rise` utility,
-each block's place in the queue in `--i`), and the mark's points crawl along the
-box while you point at the name. Both are CSS and both are off under reduced
-motion. The browser tests run with motion off, so a row still sliding up can't
-slip out from under a click; `motion.spec.ts` checks the fade itself.
+each block's place in the queue in `--i`), the mark's points crawl along the box
+while you point at the name, and the favicon, the Memoji, gives a fist bump when
+a page opens. The first two are CSS; the bump needs a script (§5). All three are
+off under reduced motion. The browser tests run with motion off, so a row still
+sliding up can't slip out from under a click; `motion.spec.ts` checks the fade
+and `favicon.spec.ts` the bump.
 
 Contrast: `@axe-core/playwright` runs on every page in CI and fails the build on a
 pair under 4.5:1. The old site's chronic disease, now a failing test.
@@ -358,6 +367,7 @@ Astro ships no JavaScript unless a component asks. Here is everything that asks:
 | Copy email | `<script>` in Elsewhere | without it, the address is a plain mailto |
 | Palette button | five lines in Header; works even before the island loads | |
 | Printing | `beforeprint`/`afterprint` in Work.astro open every job, then put them back | CSS does it alone where `::details-content` works |
+| Favicon bump | `<script>` in Head: 32 frames drawn on a canvas and swapped into the icon links, then the files go back | no browser animates a favicon by itself |
 | Command palette | **React island**, `cmdk`, `client:idle` | the one place a library earns its keep |
 | Lab embeds | iframe, or a React island per data lab, `client:visible` | Phase 2+ |
 
@@ -375,7 +385,7 @@ card spotlight and "show all projects" went with the old look.
 
 React only loads for the palette. Homepage budget is under 100 KB hydrated; it's
 React and cmdk plus a few hundred bytes of inline scripts, now that the point
-cloud is gone. Three.js never appears outside a lab iframe.
+cloud is gone, and the favicon's bump: 1.6 KB inline, under 1 KB gzipped. Three.js never appears outside a lab iframe.
 
 Deferred, on purpose: `<ClientRouter />` (view transitions) and the Motion library.
 Both are in the plan's stack table and both cost more than they give in Phase 1.
@@ -468,8 +478,8 @@ A static site doesn't need mocks and fixtures. It needs four kinds of checks:
    Escape closes; nothing overflows at 360 px; the skip link works; the old
    anchors land; axe passes on every page type in both themes; a job opens and
    closes; hovering a project on a wide screen shows its cover; the project list
-   ends in a link to the archive; the page fades in, and doesn't under reduced
-   motion.
+   ends in a link to the archive; the page fades in and the favicon bumps, and
+   neither happens under reduced motion.
 
 Lighthouse stays out of CI, since performance scores wobble on shared runners.
 The README has the command; on 2026-08-28 the homepage scored 96/100/100/100 on

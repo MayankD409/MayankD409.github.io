@@ -23,7 +23,16 @@ const pages = [
   '404.html',
 ]
 
-const files = ['CNAME', 'resume.pdf', 'robots.txt', 'humans.txt', 'favicon.svg', 'og.png']
+const files = [
+  'CNAME',
+  'resume.pdf',
+  'robots.txt',
+  'humans.txt',
+  'favicon.ico',
+  'favicon.png',
+  'apple-touch-icon.png',
+  'og.png',
+]
 
 const redirects = [
   'blog-tags/index.html',
