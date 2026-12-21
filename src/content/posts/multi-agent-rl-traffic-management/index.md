@@ -15,9 +15,9 @@ _Cities keep growing, and so does the traffic. Now picture traffic lights and ca
 
 # **Introduction**
 
-Autonomous driving systems are grabbing tons of attention and millions in funding from Industry, academia in recent years. The goal of such systems is to develop an efficient transportation system capable of replacing human drivers in order to reduce workload and improve safety and economy as a whole. We have already started to see commercial institutions like Waymo, Cruise, Zoox, Tesla etc. deploying their fully autonomous vehicle fleet on the roads of cities like San Francisco, Las Vegas, Dallas etc. and it's not long before we start to encounter these system in our daily commute all over the world.
+Autonomous driving systems are grabbing tons of attention and millions in funding from industry and academia in recent years. The goal of such systems is to develop an efficient transportation system capable of replacing human drivers in order to reduce workload and improve safety and economy as a whole. We have already started to see commercial institutions like Waymo, Cruise, Zoox, Tesla etc. deploying their fully autonomous vehicle fleet on the roads of cities like San Francisco, Las Vegas, Dallas etc. and it's not long before we start to encounter these systems in our daily commute all over the world.
 
-Even though the present system can be termed as operationally safe they are far from being perfect and there have been Multiple cases of mishaps recorded in the past involving these cars. Improving traffic control is still a very active area of research and thanks to the advancement in Multi-Agent reinforcement Learning (MARL) we have achieved substantial breakthroughs in the area. MARL lets the different parts of a traffic system talk to each other and learn together, which holds up far better than any one of them working alone.
+Even though the present systems can be termed as operationally safe, they are far from being perfect and there have been multiple cases of mishaps recorded in the past involving these cars. Improving traffic control is still a very active area of research and thanks to the advancement in Multi-Agent Reinforcement Learning (MARL) we have achieved substantial breakthroughs in the area. MARL lets the different parts of a traffic system talk to each other and learn together, which holds up far better than any one of them working alone.
 
 # Problem Statement
 
@@ -35,11 +35,11 @@ Multi-Agent Reinforcement Learning (MARL) extends the concepts of traditional RL
 
 ## Markov Game (Stochastic Game)
 
-MARL is often modeled as a Markov Game, an extension of the Markov Decision Process (MDP) for multi-agent systems. Each agent (i) has its own policy (πi), which maps states to actions. The environment's state is influenced by the actions of all agents, and each agent receives individual rewards based on the joint action of all agents and the resulting state. This scenario becomes increasingly complicated when we are dealing with limited or incomplete information about the overall system. More particularly, an agent may not even be aware of the presence of other agents, making the environment non-stationary. Even in the case of complete information, learning a fully joint state-action space can be computational intractable with respect to the number of agents and the level of coordination required between them. There are many categorization schemes of Markov Games: independent learning versus joint action learning, general Markov games versus normal form games, continuous action space versus discrete action space etc.
+MARL is often modeled as a Markov Game, an extension of the Markov Decision Process (MDP) for multi-agent systems. Each agent (i) has its own policy (πi), which maps states to actions. The environment's state is influenced by the actions of all agents, and each agent receives individual rewards based on the joint action of all agents and the resulting state. This scenario becomes increasingly complicated when we are dealing with limited or incomplete information about the overall system. More particularly, an agent may not even be aware of the presence of other agents, making the environment non-stationary. Even in the case of complete information, learning a fully joint state-action space can be computationally intractable with respect to the number of agents and the level of coordination required between them. There are many categorization schemes of Markov Games: independent learning versus joint action learning, general Markov games versus normal form games, continuous action space versus discrete action space etc.
 
 ![MDP vs Markov Game](./images/mdp-vs-markov-game.png)
 
-*Illustration of the difference between a Markov Decision Process and a Markov Game. In (a) one agent and one environment are seen. The agent interacts with the environment by sending a tubule of actions and receiving one reward and the states of the environment. In (b) multiple agents and one environment are seen. The action space is split into i number of actions. Each agent receives a reward and the states of the environment.*
+*Illustration of the difference between a Markov Decision Process and a Markov Game. In (a) one agent and one environment are seen. The agent interacts with the environment by sending a tuple of actions and receiving one reward and the states of the environment. In (b) multiple agents and one environment are seen. The action space is split into i number of actions. Each agent receives a reward and the states of the environment.*
 
 ## Joint Policy and Interaction
 
@@ -61,11 +61,11 @@ As in single-agent RL, each agent in MARL must explore the environment to discov
 
 # MARL for Traffic Management
 
-Now that the fundamentals of MARL have been established, lets look at how we can utilise it for the purpose of traffic control. Like mentioned earlier traffic management involves multiple subsystems like vehicles, traffic lights, pedestrians, signposts etc. making this an extremely non-linear problem. Sub-optimal decisions of any sort can easily have disastrous results and hence we cannot rely on heuristics based control approaches.
+Now that the fundamentals of MARL have been established, let's look at how we can utilise it for the purpose of traffic control. Like mentioned earlier, traffic management involves multiple subsystems like vehicles, traffic lights, pedestrians, signposts etc. making this an extremely non-linear problem. Sub-optimal decisions of any sort can easily have disastrous results and hence we cannot rely on heuristics based control approaches.
 
 MARL is highly applicable to autonomous traffic management because the traffic environment involves multiple interacting agents, such as vehicles, pedestrians, and traffic lights. Each agent has its own goal (e.g., minimizing travel time), but they also have to coordinate so the whole system keeps moving.
 
-There are multiple ways we could approach this problem and there have been multiple attempts involving MADDPG with recurrent actor critic, MA3C, PRIMAL etc. but two of the most popular algorithms are Multi-Agent Advantage Actor-Critic (MA2C) and Multi-Agent Proximal Policy optimization.
+There are multiple ways we could approach this problem and there have been multiple attempts involving MADDPG with recurrent actor critic, MA3C, PRIMAL etc. but two of the most popular algorithms are Multi-Agent Advantage Actor-Critic (MA2C) and Multi-Agent Proximal Policy Optimization.
 
 The **Multi-Agent Advantage Actor-Critic (MA2C)** algorithm adapts the traditional actor-critic reinforcement learning framework to environments with multiple interacting agents. Each agent — whether a traffic light or a vehicle — functions with its own "actor" and "critic." The actor decides on the best action to take (like adjusting signal timing or changing lanes) based on current observations, while the critic evaluates the action by estimating an "advantage" function, which reflects the expected improvement over the average outcome. Fig. below shows the MA2C algorithm for traffic control.
 
@@ -91,13 +91,13 @@ MA2C and MAPPO are two ways of bending MARL to fit traffic. Agents learn and ada
 
 The paper ["Multi-Agent Reinforcement Learning for Autonomous Driving: A Survey" by Ruiqi Zhang et al. (2024)](https://arxiv.org/html/2408.09675v1#S6) is a good overview of where multi-agent reinforcement learning (MARL) stands in autonomous driving. The paper takes an example scenario where multiple autonomous vehicles are approaching an intersection. Each vehicle has its own goals and constraints, such as reaching its destination quickly while avoiding collisions with other vehicles. The environment is dynamic, with other vehicles and pedestrians entering and exiting the intersection. Using MARL, we can develop a control policy for each vehicle that takes into account the actions of other vehicles and pedestrians. The policy can be trained using a combination of centralized and decentralized training methods.
 
-The paper introduces two approaches namely Central Training and Decentralized Execution (CTDE) and Decentralized training Decentralized Execution (DTDE). To keep things simple CTDE basically means single policy is trained for all vehicles where as DTDE means individual policies are trained for each vehicle. Advantages of this approaches include but not limited to: Scalability, Partial Observability and Non-stationarity.
+The paper introduces two approaches, namely Centralized Training and Decentralized Execution (CTDE) and Decentralized Training and Decentralized Execution (DTDE). To keep things simple, CTDE basically means a single policy is trained for all vehicles, whereas DTDE means individual policies are trained for each vehicle. Advantages of these approaches include, but are not limited to: Scalability, Partial Observability and Non-stationarity.
 
 ![CTDE and DTDE Visualization](./images/ctde-dtde.png)
 
 *The above figure makes it easy to visualize CTDE and DTDE. ([Ruiqi Zhang et al. (2024)](https://arxiv.org/html/2408.09675v1#S6))*
 
-Some alternative algorithms that can also be applied to autonomous traffic management, though they may be more complex or condition-dependent are listed below:
+Some alternative algorithms that can also be applied to autonomous traffic management, though they may be more complex or condition-dependent, are listed below:
 
 1. **MADDPG (Multi-Agent Deep Deterministic Policy Gradient)**
 
@@ -111,7 +111,7 @@ The MADDPG algorithm begins with agents randomly exploring their actions, with s
 
 One of the distinguishing features of MADDPG is its use of centralized training and decentralized execution. During training, the critic sees information from all agents, so it has a view of the whole network. However, during real-time execution, each agent makes decisions independently based on its learned policy. This balance of centralized and decentralized strategies makes MADDPG well-suited for highly dynamic traffic systems, where agents have to coordinate in real time but can't all talk to each other directly. As agents keep refining their policies, traffic gets more coordinated: less congestion, smoother flow.
 
-**2\. Independent Advantageous Actor-Critic (IA2C) Algorithm for MARL**
+**2\. Independent Advantage Actor-Critic (IA2C) Algorithm for MARL**
 
 ![IA2C Algorithm](./images/ia2c-algorithm.png)
 
@@ -119,13 +119,13 @@ One of the distinguishing features of MADDPG is its use of centralized training 
 
 This algorithm is an extension of the actor-critic method, where each agent learns independently but still benefits from the feedback of a critic to improve decision-making.
 
-In the Independent Advantageous Actor-Critic (IA2C) algorithm, the process begins by initializing key parameters, including the actor's policy parameters θaθa and the critic's value function parameters ψaψa, along with an entropy term to promote exploration. In this project, **Simulation of Urban Mobility (SUMO)** is used to create a realistic traffic environment where each vehicle, acting as an independent agent, navigates through traffic with the goal of optimizing flow and reducing congestion. Each vehicle learns independently, which means it doesn't rely on centralized coordination and can adapt to its own local environment, allowing the system to scale effectively.
+In the Independent Advantage Actor-Critic (IA2C) algorithm, the process begins by initializing key parameters, including the actor's policy parameters θa and the critic's value function parameters ψa, along with an entropy term to promote exploration. In this project, **Simulation of Urban Mobility (SUMO)** is used to create a realistic traffic environment where each vehicle, acting as an independent agent, navigates through traffic with the goal of optimizing flow and reducing congestion. Each vehicle learns independently, which means it doesn't rely on centralized coordination and can adapt to its own local environment, allowing the system to scale effectively.
 
 During training, a memory buffer stores each agent's experiences, which consist of the actions they take, the states they observe, and the rewards they receive. At every time step, the agents use their current policy to select an action based on the state of the environment. After performing the action, the agent observes the new state and receives feedback in the form of a reward, which indicates how well the action reduced traffic congestion or achieved other desired outcomes.
 
 The critic then steps in to evaluate the action by calculating the **Temporal Difference (TD) error**, which measures the difference between the predicted reward and the actual reward the agent received. That feedback is the whole point: it tells the actor how well its actions line up with long-term reward. To encourage exploration, the algorithm uses an entropy term. That keeps agents from getting stuck in a local optimum, picking the same actions every time, and pushes them to try other strategies.
 
-The actor's loss is then computed based on how well its chosen action maximized rewards, which is used to update its policy parameters θaθa for better future decision-making. Simultaneously, the critic's loss is calculated by comparing the TD error, and the critic's parameters ψaψa are updated to improve its estimation of future rewards. This dual update of both actor and critic parameters enables each agent to continuously refine its strategies.
+The actor's loss is then computed based on how well its chosen action maximized rewards, which is used to update its policy parameters θa for better future decision-making. Simultaneously, the critic's loss is calculated by comparing the TD error, and the critic's parameters ψa are updated to improve its estimation of future rewards. This dual update of both actor and critic parameters enables each agent to continuously refine its strategies.
 
 Over multiple episodes, this iterative learning process allows the agents to converge toward optimal policies. By interacting with the dynamic traffic environment, observing outcomes, and adjusting their actions, the agents eventually learn effective strategies for managing traffic autonomously, improving flow, and reducing congestion over time. This decentralized approach, using IA2C, is particularly effective for real-time, large-scale environments like traffic management.
 
@@ -133,11 +133,11 @@ Over multiple episodes, this iterative learning process allows the agents to con
 
 So that's MARL for traffic: instead of fixed rules and timed signals, a system that adapts. Vehicles and traffic lights learn from the environment on their own but cooperate with each other, and algorithms like MA2C, MAPPO and MADDPG are how you get there. If it works at city scale, it means less congestion, shorter trips and safer streets.
 
-I would like to thank Suraj Kalwaghe and Tanmay Pancholi for contributing in writing of this article.
+I would like to thank Suraj Kalwaghe and Tanmay Pancholi for contributing to the writing of this article.
 
 # References
 
-1. M. Brittain and P. Wei, "Autonomous separation assurance in an high density enroute sector: A deep multi-agent reinforcement learning approach," in 2019 IEEE Intelligent transportation Systems Conference (ITSC), pp. 3256–3262, 2019.
+1. M. Brittain and P. Wei, "Autonomous separation assurance in an high density enroute sector: A deep multi-agent reinforcement learning approach," in 2019 IEEE Intelligent Transportation Systems Conference (ITSC), pp. 3256–3262, 2019.
 
 2. J. Yang, J. Zhang, and H. Wang, "Urban traffic control in software defined internet of things via a multi-agent deep reinforcement learning approach," IEEE Transactions on Intelligent Transportation Systems, vol. 22, no. 6, pp. 3742–3754, 2021.
 
