@@ -80,6 +80,45 @@ describe('posts', () => {
   })
 })
 
+describe('copy', () => {
+  // Markdown bodies come out with curly quotes on their own, but frontmatter is
+  // printed as typed, so a straight apostrophe there shows on the page.
+  test('frontmatter uses curly apostrophes, like the rest of the site', async () => {
+    const [projects, jobs, posts, labs] = await Promise.all([
+      getCollection('projects'),
+      getCollection('jobs'),
+      getCollection('posts'),
+      getCollection('labs'),
+    ])
+    const copy = [
+      ...projects.map(({ id, data }) => [
+        id,
+        data.title,
+        data.blurb,
+        data.summary,
+        data.madeAt,
+        ...data.tech,
+      ]),
+      ...jobs.map(({ id, data }) => [
+        id,
+        data.company,
+        data.title,
+        data.role,
+        data.location,
+        data.summary,
+        ...data.stack,
+      ]),
+      ...posts.map(({ id, data }) => [id, data.title, data.description, ...data.tags]),
+      ...labs.map(({ id, data }) => [id, data.title, data.summary, ...data.stack]),
+    ]
+    // Any straight apostrophe against a letter or digit: it's, robots', '90s.
+    const straight = /[\p{L}\p{N}]'|'[\p{L}\p{N}]/u
+    for (const [id, ...text] of copy) {
+      expect(text.join(' '), id).not.toMatch(straight)
+    }
+  })
+})
+
 describe('labs', () => {
   test('orders are unique', async () => {
     const labs = await getCollection('labs')

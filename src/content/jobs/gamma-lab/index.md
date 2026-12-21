@@ -7,7 +7,7 @@ url: https://gamma.umd.edu/
 start: 2024-01-01
 end: 2024-05-01
 logo: ./logo.png
-summary: Human trajectory prediction for robot navigation in crowds. Built a spatio-temporal graph network conditioned on the robot's planned path, about 8% more accurate than the baseline at under 2 ms inference, validated on a real robot.
+summary: Human trajectory prediction for robot navigation in crowds. Built a spatio-temporal graph network conditioned on the robot’s planned path, about 8% more accurate than the baseline at under 2 ms inference, validated on a real robot.
 stack: [ST-GCNN, PyTorch, MPC, ROS]
 ---
 

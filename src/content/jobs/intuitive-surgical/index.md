@@ -7,7 +7,7 @@ url: https://www.intuitive.com/en-us/products-and-services/ion
 start: 2024-05-01
 end: 2024-12-01
 logo: ./logo.png
-summary: Computer vision on Ion, Intuitive's robotic platform for lung biopsy. Fine-tuned RAFT optical flow on kinematics-labeled endoscope data for visual-motion verification, and automated the robot's life-test pipeline and analysis.
+summary: Computer vision on Ion, Intuitive’s robotic platform for lung biopsy. Fine-tuned RAFT optical flow on kinematics-labeled endoscope data for visual-motion verification, and automated the robot’s life-test pipeline and analysis.
 stack: [Optical Flow, RAFT, Python, MATLAB]
 ---
 
